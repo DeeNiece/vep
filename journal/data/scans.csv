@@ -1,0 +1,43 @@
+date,scan_time_hk,group,symbol,verdict,dir,entry,stop,target,rr,price,levels_source,reason
+2026-11-02,21:17,Metals,XAUUSD,No trade,Sell,3898.44,3920.62,3842.99,2.5,3898.99,Alert 19:00 T2,PEP short on M30 but conflict on 4H; ADX 25; after 21:00
+2026-11-02,21:17,Metals,XAGUSD,No trade,Sell,50.336,50.620,49.553,2.8,49.946,Chart label,About half way to target; CVD supported; late
+2026-11-02,21:17,Crypto,BTCUSD,No trade,Sell,78266.25,79352,75549.89,2.5,77531.90,4H chart label,Broke below PC; signal expired; short bias
+2026-11-02,21:17,JPY,AUDJPY,Open trade,Sell,110.756,111.035,110.059,2.5,110.610,Alert 13:30 T3,In profit; closed later at 110.636
+2026-11-02,21:17,JPY,USDJPY,No trade,Sell,157.908,158.011,157.649,2.5,157.875,Alert 19:30 T1,Sell against bullish 4H HTF and PEP long
+2026-11-02,21:17,JPY,CADJPY,No trade,Sell,112.970,113.129,112.573,2.5,112.944,Alert 19:00 T1,Sell against bullish 4H HTF; CVD against; ADX 11.7
+2026-11-02,21:17,JPY,GBPJPY,No trade,,,,,,211.834,n/a,PEP CONFLICT - SKIP
+2026-11-02,21:17,USD and others,EURUSD,No trade,Sell,1.12180,1.12380,1.11679,2.5,1.12146,Alert 18:00 T1,Tier 1 sell against bullish 4H and M30; ADX 30
+2026-11-02,21:17,USD and others,GBPUSD,No trade,,,,,,1.34175,n/a,M30 PEP CONFLICT - SKIP; CVD fading
+2026-11-02,21:17,USD and others,AUDUSD,No trade,Sell,0.70268,0.70355,0.70051,2.5,0.70061,M30 chart label,Price almost at target; fresh 4H buy label at the low
+2026-11-02,21:17,USD and others,USDCHF,No trade,Sell,0.82384,0.82546,0.81980,2.5,0.81938,Alert 14:30 T2,Price below target; fresh 4H buy label; CVD against
+2026-11-02,21:17,USD and others,USDCAD,No trade,Buy,1.39789,1.39495,1.40522,2.5,1.39785,Alert 19:00 T3,PEP CONFLICT - SKIP on both timeframes
+2026-11-20,14:26,Forex,USDCAD,No trade,,,,,,1.43202,n/a,M30 PEP conflict-skip; M30 EDGE EXH sell label 1.43397 has run to its target 1.43188. 4H long vs M30 sell: no trade
+2026-11-20,14:26,JPY crosses,GBPJPY,No trade,,,,,,208.723,n/a,M30 PEP conflict-skip; M30 PC 208.990 is the bounce level. Do not chase the low
+2026-11-20,14:26,JPY crosses,CADJPY,No trade,,,,,,111.170,n/a,M30 PEP conflict-skip; M30 PC 111.368 is the bounce level
+2026-11-20,14:26,JPY crosses,AUDJPY,No trade,,,,,,106.243,n/a,M30 PEP conflict-skip; price is already at M30 PC 106.314
+2026-11-20,14:26,Forex,USDJPY,No trade,,,,,,159.199,n/a,4H range; M30 PEP conflict-skip. M30 sell label 159.577 has run to its target 159.189
+2026-11-20,14:26,Forex,AUDUSD,No trade,,,,,,0.66740,n/a,M30 PEP conflict-skip; last M30 alert T3 BUY GO 4 bars ago. M30 sell label 0.66738 target 0.66468
+2026-11-20,14:26,Forex,GBPUSD,No trade,,,,,,1.31118,n/a,M30 PEP conflict-skip. 4H bullish CVD divergence is against sells
+2026-11-20,14:26,Forex,EURUSD,No trade,,,,,,1.09840,n/a,Both timeframes conflict-skip; M30 ranging ADX 18
+2026-11-20,14:26,Metals,XAGUSD,No trade,,,,,,42.058,n/a,M30 PEP conflict-skip; M30 PC 42.853 is the bounce level. Down about 20 percent from 10 Nov
+2026-11-20,14:26,Metals,XAUUSD,No trade,,,,,,3552.89,n/a,M30 PEP conflict-skip; M30 PC 3625.26 is the bounce level (+73)
+2026-11-20,22:50,Forex,USDCAD,No trade,,,,,,1.43262,n/a,4H CVD bearish divergence against buys; M30 buy label already ran 19 pips
+2026-11-20,22:50,JPY crosses,GBPJPY,No trade,,,,,,208.176,n/a,"At the 4H low, M30 PEP neutral (avoid zone); wait for bounce to 208.99"
+2026-11-20,22:50,JPY crosses,CADJPY,No trade,,,,,,110.865,n/a,At the 4H low; wait for bounce to M30 PC 111.37
+2026-11-20,22:50,JPY crosses,AUDJPY,No trade,,,,,,105.8,n/a,"At the 4H low, M30 PEP neutral (avoid zone); wait for bounce to 106.31"
+2026-11-20,22:50,Forex,USDJPY,No trade,,,,,,158.842,n/a,4H range (ADX 19); M30 buy label bouncing; no clear 4H direction
+2026-11-20,22:50,Forex,AUDUSD,No trade,,,,,,0.66605,n/a,"M30 PEP conflict-skip; at the low, no bounce"
+2026-11-20,22:50,Forex,GBPUSD,No trade,,,,,,1.31081,n/a,4H PEP neutral; 4H bullish CVD divergence against sells
+2026-11-20,22:50,Forex,EURUSD,No trade,,,,,,1.09839,n/a,M30 sell label fired but M30 PEP conflict-skip
+2026-11-20,22:50,Metals,XAGUSD,No trade,,,,,,42.134,n/a,M30 PEP conflict-skip; bounce level 42.85
+2026-11-20,22:50,Metals,XAUUSD,No trade,,,,,,3572.98,n/a,Inside M30 avoid zone; bounce level 3625
+2026-11-23,10:08,Forex,USDCAD,No trade,,,,,,1.43328,n/a,4H PEP neutral; expected bearish cross not printed
+2026-11-23,10:08,JPY crosses,GBPJPY,No trade,,,,,,208.388,n/a,"4H bounce, M30 conflict-skip"
+2026-11-23,10:08,JPY crosses,CADJPY,No trade,,,,,,110.9,n/a,"4H bounce, M30 conflict-skip"
+2026-11-23,10:08,JPY crosses,AUDJPY,No trade,,,,,,105.574,n/a,M30 sell and 4H buy at the same price: conflict
+2026-11-23,10:08,Forex,USDJPY,No trade,,,,,,158.958,n/a,Both timeframes lean buy; bearish cross not confirmed
+2026-11-23,10:08,Forex,AUDUSD,No trade,,,,,,0.66419,n/a,4H PEP neutral in avoid zone; provisional sell dropped
+2026-11-23,10:08,Forex,GBPUSD,No trade,,,,,,1.31107,n/a,4H PEP neutral; no direction
+2026-11-23,10:08,Forex,EURUSD,No trade,,,,,,1.09838,n/a,4H PEP conflict-skip
+2026-11-23,10:08,Metals,XAGUSD,No trade,,,,,,41.905,n/a,4H PEP neutral in avoid zone
+2026-11-23,10:08,Metals,XAUUSD,No trade,,,,,,3589.37,n/a,4H PEP neutral in avoid zone; M30 conflict-skip

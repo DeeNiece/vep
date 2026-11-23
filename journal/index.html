@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEPS Trading Journal</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#14181f;--muted:#5b6573;--line:#e1e5ea;--good:#117a45;--bad:#b3261e;--warn:#9a6700;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#171c23;--text:#e8ecf1;--muted:#9aa5b3;--line:#27303b;--good:#4cc38a;--bad:#ff7b72;--warn:#e3b341;--accent:#6ea8fe}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:28px 0 8px}
+.sub{color:var(--muted);margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.tile b{display:block;font-size:22px}
+.tile span{color:var(--muted);font-size:12px}
+@media (min-width:641px){.wrap.scrolly{max-height:62vh;overflow-y:auto}.wrap.scrolly thead th{position:sticky;top:0;z-index:2;background:var(--card);box-shadow:0 1px 0 var(--line)}}
+details.sec>summary{font-size:1.2em;font-weight:700;cursor:pointer;margin:22px 0 10px}
+.wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.buy,.long,.win{color:var(--good)}
+.sell,.short,.loss{color:var(--bad)}
+.watch,.wait,.hold{color:var(--warn)}
+select,input{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit}
+.note{color:var(--muted);font-size:13px}
+.err{color:var(--bad)}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+@media (min-width:760px){.tabs{grid-template-columns:repeat(6,1fr)}}
+.tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 6px;min-height:54px;font:inherit;font-weight:600;cursor:pointer;text-align:center;line-height:1.25;display:flex;align-items:center;justify-content:center}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 12px}
+.ctl label{color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.card h3{font-size:14px;margin:0 0 4px}
+.card p{margin:0;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:6px;color:var(--muted)}
+.tag.fact{color:var(--accent)}.tag.warning{color:var(--bad)}.tag.rule{color:var(--warn)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tp{color:var(--good)}.sl{color:var(--bad)}.open{color:var(--warn)}
+[hidden]{display:none!important}
+
+@media (max-width:640px){
+ main{padding:12px 12px 48px}
+ h1{font-size:19px}
+ .tiles{grid-template-columns:repeat(2,1fr)}
+ .tile b{font-size:18px;overflow-wrap:anywhere}
+ select,input{font-size:16px;min-height:40px;max-width:100%}
+ .ctl{flex-direction:column;gap:10px}.ctl label{width:100%}.ctl select{width:100%}
+ h2 select{display:block;width:100%;margin-top:6px}
+ .wrap.cards{background:transparent;border:0;overflow:visible}
+ table.cards{min-width:0;display:block}
+ table.cards thead{display:none}
+ table.cards tbody{display:block}
+ table.cards tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+ table.cards td{display:block;border:0;padding:0;text-align:left;font-size:14px;overflow-wrap:anywhere;min-width:0}
+ table.cards td::before{content:attr(data-label);display:block;color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+ table.cards td:empty{display:none}
+ table.cards td.num{white-space:normal}
+ table.cards td[data-label="Note"],table.cards td[data-label="Notes"],table.cards td[data-label="Reason"],table.cards td[data-label="Alert issue"],table.cards td[data-label="Profile"]{grid-column:1/-1}
+ .card{padding:10px 12px}
+ #btc{min-width:0}
+}
+.mini{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer;margin-left:6px}
+tr.grp{cursor:pointer}@media (hover:hover){tr.grp:hover td{background:var(--bg)}}tr.grp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.chev{display:inline-block;width:1em;color:var(--muted)}
+.warnx{color:var(--amber,#e0a030);font-weight:600}
+tr.det>td{padding:0;background:var(--bg)}
+.dl{padding:8px 12px;display:grid;gap:8px}
+.it{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:13px}
+.it .b{font-weight:600;min-width:5.5em}.mut{color:var(--muted)}
+@media (max-width:640px){
+ table.cards tr.grp{cursor:pointer}
+ table.cards tr.grp td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}
+ table.cards tr.det{display:block;padding:0;margin:-6px 0 10px;border-top:0;border-radius:0 0 10px 10px}
+ table.cards tr.det td{display:block;padding:0}
+ table.cards tr.det td::before{content:none}
+ table.cards tr.det[hidden]{display:none}
+}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:11px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin:6px 0 0}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.pa{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:4px 10px;align-items:center;font-size:12px;margin:3px 0}
+.pa .tr{display:flex;flex-direction:column;gap:2px}
+.pa .tr b{display:block;height:7px;border-radius:2px}
+.pa .l{color:var(--muted)}
+@media (max-width:640px){.pa{grid-template-columns:1fr}}
+details.bn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+details.bn summary{cursor:pointer;font-weight:600;line-height:1.4}
+details.bn h3{font-size:13px;margin:12px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+details.bn ul{margin:0;padding-left:18px}details.bn li{margin:3px 0}
+#st-edge .wrap.scrolly{max-height:60vh;overflow-y:auto}details.sub2>summary{font-size:1.05em;font-weight:700;cursor:pointer;margin:14px 0 6px;padding:6px 0;border-bottom:1px solid var(--line)}details.sub>summary{font-weight:600;cursor:pointer;margin:10px 0 4px;padding:4px 0}details.sub{margin-left:6px;padding-left:10px;border-left:3px solid var(--line)}#st-edge button{font:inherit;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>VEPS Trading Journal</h1>
+<p class="sub">Intraday routine on VolumeEdge Pro Session v2.30. 4H sets direction, M30 times the entry. Times are Hong Kong (UTC+8). Personal log, not advice.</p>
+
+<div class="tabs" role="tablist" aria-label="Sections">
+<button role="tab" data-tab="bias" aria-selected="true">Bias</button>
+<button role="tab" data-tab="alerts" aria-selected="false">Alerts</button>
+<button role="tab" data-tab="4h" aria-selected="false">4H alerts</button>
+<button role="tab" data-tab="btc" aria-selected="false">BTCUSD</button>
+<button role="tab" data-tab="trades" aria-selected="false">Trades</button>
+<button role="tab" data-tab="analysis" aria-selected="false">Analysis</button>
+<button role="tab" data-tab="study" aria-selected="false">Study</button>
+</div>
+<section id="tab-bias" data-panel>
+<h2 style="margin-top:0">Bias scan <select id="biasPick" aria-label="Choose scan"></select></h2>
+<div class="wrap cards scrolly"><table id="bias" class="cards"></table></div>
+<h2>IA vs CS vs Results <span class="note" id="fhAsOf"></span></h2>
+<p class="note"><b>IA</b> = Indicator Alert (the 4H alert from VEPS). <b>CS</b> = Claude Scan (my call at the scans). <b>Results</b> = what price did after.</p>
+<div class="wrap cards scrolly"><table id="fhRecent" class="cards"></table></div>
+<p class="note">IA = Indicator Alert (the 4H alert from VEPS). CS = Claude Scan (my call at the scan before and after the alert). Results = what price did. Read each row left to right. Best and Worst are the biggest moves for and against since the alert fired. Worst vs stop shows how close the stop was: 100% means stopped. Metals are in dollars, not pips. A buy that never filled would not count, but every alert here traded through its entry. Only alerts fired since the market reopened on Monday 16 Nov count, because the alerts were updated over the weekend.</p>
+<h2>All scan calls vs what happened <select id="scDay" aria-label="Choose day"></select></h2>
+<p class="note" id="scSum"></p>
+<details><summary style="cursor:pointer;margin:8px 0">Show every scan call</summary><div class="wrap cards scrolly"><table id="score" class="cards"></table></div></details>
+<p class="note">Aligned is my judgment of whether price moved the way the call implied. A Wait or Skip that avoided a losing move counts as yes, so this shows if the calls were sensible, not if they would have made money. Every 4H-alert row above is a Wait or Skip, so Call helped only means I stayed out of a losing buy. Calls made after an alert had already run for hours saw the price move.</p>
+<p class="note">Levels marked "Chart label" in the scan files are read off screenshots and are approximate. Alert levels are exact. No result here proves a rule works.</p>
+</section>
+<section id="tab-alerts" data-panel hidden>
+<h2 style="margin-top:0">Alerts <select id="alertDay" aria-label="Choose day"></select> <select id="alertSym" aria-label="Filter by symbol"></select></h2>
+<div class="wrap cards scrolly"><table id="alerts" class="cards"></table></div>
+<p class="note" id="alertMore"></p>
+</section>
+<section id="tab-trades" data-panel hidden>
+<h2 style="margin-top:0">Trades</h2>
+<div class="tiles" id="tiles"></div>
+<h2>Trade log</h2>
+<div class="wrap cards"><table id="trades" class="cards"></table></div>
+</section>
+<section id="tab-btc" data-panel hidden>
+<h2 style="margin-top:0">BTCUSD bias and news</h2>
+<p class="note">My read of your BTCUSD D1 and W1 charts plus news and macro context, newest first. Spot only, so no shorts. Times are Hong Kong.</p>
+<div id="btc-notes"><p class="note">Loading.</p></div>
+<h2>BTC price reference <label class="note">USDHKD <input id="fx" type="number" step="0.001" value="7.846" style="width:6em" aria-label="USDHKD rate"></label></h2>
+<div class="wrap"><table id="btc"></table></div>
+<p class="note">BTCHKD = BTCUSD x USDHKD. Default rate 7.846, read on 4 Nov 2026 at 21:40 HK. Type a new rate above and the table updates. A real exchange quote can differ a little because of spread.</p>
+<p class="note">Spot buy-zone alerts set on 13 Nov: 71,500 (cross up), 69,000 (61.8% retracement), 64,000 (78.6%), 60,000. They are price alerts, so they fire on a touch, not on a daily close.</p>
+</section>
+<section id="tab-4h" data-panel hidden>
+<h2 style="margin-top:0">4H alerts: what the price did</h2>
+<p class="sub" id="f-sub">Loading.</p>
+<div class="ctl">
+ <label>Group by<select id="f-group" aria-label="Group by">
+  <option value="tier" selected>Tier</option><option value="dir">Direction</option><option value="sym">Symbol</option>
+  <option value="ctx">Context (with or against the prior 24h move)</option><option value="hour">Alert time (HK)</option>
+  <option value="tierdir">Tier and direction</option><option value="all">All alerts</option></select></label>
+</div>
+<div class="tiles" id="f-tiles"></div>
+<h2>Price behaviour by group</h2>
+<p class="note">Each alert is followed until the next alert of the same tier, same symbol, opposite direction. No stop, no target, no win or loss. Tap a row to see every alert. Pips.
+ <button id="f-expall" class="mini">Expand all</button> <button id="f-colall" class="mini">Collapse all</button></p>
+<div class="wrap cards"><table id="f-groups" class="cards"></table></div>
+<p class="note" id="f-gnote"></p>
+
+<details class="sec"><summary>What the 4H alerts are telling us</summary>
+<div id="f-find"></div>
+</details>
+
+<h2>Every 4H alert</h2>
+<div class="wrap cards scrolly"><table id="f-all" class="cards"></table></div>
+<p class="note" id="f-allmore"></p>
+
+<details class="sec"><summary>Archive: 22 alerts before the weekend update</summary>
+<p class="note">These alerts fired from 6 to 13 Nov, before the alerts were updated. They are not counted in the numbers above. Prices end Sat 14 Nov 05:50 HK, and most were still running then.</p>
+<div class="wrap cards scrolly"><table id="f-arch" class="cards"></table></div>
+</details>
+
+<h2>How to read this</h2>
+<p class="note">Source: the TradingView alert log (alerts on the 4H chart only) and 1-minute prices from the same feed. Times are Hong Kong. Only alerts since the market reopened on Monday 16 Nov are counted, because the alerts were updated over the weekend. The older 22 alerts are in the archive below.</p>
+<p class="note">Entry is the first 1-minute price after the alert. Best in favour: the largest move in favour before the opposite alert. Worst against: the largest move against over the whole period. Now / at close: where price is now, or where it was when the opposite alert fired. Metals: 1 pip is $1.00 for gold and $0.10 for silver, my choice so they sit on a similar scale to forex pips.</p>
+</section>
+<section id="tab-study" data-panel hidden>
+<h2 style="margin-top:0">Study: which 4H alert wins most</h2>
+<p class="sub">Confirmed 4H alerts only, T1, T2 and T3 kept apart. Small sample, so read it as a scoreboard that grows, not a verdict.</p>
+<div id="st-edge"><p class="note">Loading.</p></div>
+</section>
+<section id="tab-analysis" data-panel hidden>
+<h2 style="margin-top:0">Analysis</h2>
+<p class="sub">Charts of how the alerts behave. Small sample: 22 alerts on 4H (mostly one USDJPY trend week) and about 500 on M30. Read the shapes, not the exact numbers.</p>
+<details class="sec"><summary>Riding a trend that already started (study, 17 Nov)</summary>
+<p class="note">Question: when a 4H trend is already running, which M30 entry works better? Test: 10 symbols, 14 Sep to 17 Nov, 15-minute prices. A 4H trend counts as running when price is above (or below) the 9 and 26 average, for at least 6 bars in a row. Stop is 0.75 of an average 4H candle. Target is 2 times the stop. Held up to 24 hours. Spreads not included.</p>
+<div class="wrap"><table>
+<thead><tr><th>Entry style</th><th>Trades</th><th>Win %</th><th>Avg R</th></tr></thead>
+<tbody>
+<tr><td>Any entry in the trend (baseline)</td><td>208</td><td>39</td><td>+0.11</td></tr>
+<tr><td>Chase: break of last 8 M30 highs/lows</td><td>136</td><td>41</td><td>+0.14</td></tr>
+<tr><td>Pullback: touch M30 20-average and turn</td><td>155</td><td>41</td><td>+0.12</td></tr>
+</tbody></table></div>
+<p class="note"><b>What it says.</b> 1) Chase and pullback are about equal. Neither style beats the baseline in a way I can trust. 2) Trend age matters. Chasing in bars 6 to 11 gave +0.27R. Chasing from bar 12 on gave -0.12R. 3) Extension matters. When price is more than 3 average candles from the 4H slow average, chasing lost (-0.11R) and pullbacks lost (-0.04R). 4) In this window shorts did far better than longs (+0.3R vs -0.1R). That is the market of these weeks, not a rule. 5) Symbols differ a lot (AUDUSD, GBPUSD, USDCAD good; USDJPY, AUDJPY bad). <b>Caution:</b> about 150 trades, many overlapping across correlated pairs. Treat this as a hint, not proof.</p>
+<p class="note"><b>Working rule for now.</b> Join a running trend early (4H bars 6 to 11), not late. Skip when price is more than 3 average candles from the 4H slow average. Prefer the pullback when price is already stretched.</p>
+</details>
+<div id="an-body"><p class="note">Loading.</p></div>
+</section>
+</main>
+<script>
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}else f+=c}
+if(f!==''||r.length){r.push(f);rows.push(r)}
+const h=rows.shift()||[];return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]||''])))}
+async function load(p){const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw new Error(p+' '+r.status);return parseCSV(await r.text())}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function cls(v){return esc(String(v).toLowerCase().split(' ')[0])}
+function table(el,cols,rows){
+ el.innerHTML='<thead><tr>'+cols.map(c=>'<th>'+esc(c[1])+'</th>').join('')+'</tr></thead><tbody>'+
+ (rows.length?rows.map(r=>'<tr>'+cols.map(c=>{const v=r[c[0]]||'';return '<td data-label="'+esc(c[1])+'"'+(c[2]?' class="'+cls(v)+'"':'')+'>'+esc(v)+'</td>'}).join('')+'</tr>').join(''):'<tr><td colspan="'+cols.length+'">No rows</td></tr>')+'</tbody>'}
+(async()=>{
+ try{
+  const man=await (await fetch('data/manifest.json',{cache:'no-store'})).json();
+  const trades=await load('data/trades.csv');
+  const alerts=await load('data/alerts.csv');
+  // tiles by latest trade day
+  const days=[...new Set(trades.map(t=>t.date))].sort();
+  const day=days[days.length-1]||'';
+  const today=trades.filter(t=>t.date===day);
+  const wins=today.filter(t=>t.result==='Win').length,losses=today.filter(t=>t.result==='Loss').length;
+  const R=today.reduce((a,t)=>a+(parseFloat(t.r_multiple)||0),0);
+  document.getElementById('tiles').innerHTML=[['Last trade day',day||'none'],['Entries (max 2)',today.length],['Wins',wins],['Losses',losses],['Total R',(R>=0?'+':'')+R.toFixed(2)]].map(x=>'<div class="tile"><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>').join('');
+  // bias
+  const bp=document.getElementById('biasPick');
+  bp.innerHTML=man.bias.map(f=>'<option value="'+esc(f)+'">'+esc(f.replace('bias_','').replace('.csv','').replace('_',' '))+'</option>').join('');
+  const bcols=[['group','Group'],['symbol','Symbol'],['verdict','Verdict',1],['bias_for_next_day','Bias',1],['four_h_state','4H state'],['cvd_shape','CVD'],['profile_read','Profile'],['trend_tag','Trend already running?'],['reason','Reason']];
+  async function showBias(){table(document.getElementById('bias'),bcols,await load('data/'+bp.value))}
+  bp.onchange=showBias;await showBias();
+  // 4H recent + scorecard
+  try{const r=await fetch('data/fourh_recent.json',{cache:'no-store'});const j=await r.json();
+   document.getElementById('fhAsOf').textContent='as of '+j.as_of;
+   table(document.getElementById('fhRecent'),[['fired_hk','Fired (HK)'],['symbol','Symbol'],['alert','IA (4H alert)'],['call_before','CS before'],['call_after','CS after'],['pl_now','Results: now'],['best','Best'],['worst','Worst'],['worst_vs_stop','Worst vs stop'],['status','Status'],['verdict','CS vs IA']],j.rows)}catch(e){document.getElementById('fhRecent').innerHTML='<tr><td>Could not load 4H recent data.</td></tr>'}
+  try{const sc=await load('data/scorecard.csv');
+   const cls=v=>{v=(v||'').toLowerCase();return v.startsWith('yes')?'yes':(v.startsWith('part'))?'partly':v==='no'?'no':'other'};
+   const sd=document.getElementById('scDay');const dys=[...new Set(sc.map(x=>x.date))].sort().reverse();
+   sd.innerHTML='<option value="">All days</option>'+dys.map(d=>'<option>'+esc(d)+'</option>').join('');
+   const showSc=()=>{const rows=sc.filter(x=>!sd.value||x.date===sd.value).sort((a,b)=>b.date.localeCompare(a.date));
+    const c={yes:0,partly:0,no:0,other:0};rows.forEach(x=>c[cls(x.aligned)]++);
+    document.getElementById('scSum').textContent=rows.length+' calls: '+c.yes+' yes, '+c.partly+' partly, '+c.no+' no'+(c.other?', '+c.other+' other':'')+'. Early read only.';
+    table(document.getElementById('score'),[['date','Date'],['symbol','Symbol'],['morning_call','Call'],['what_happened','What happened'],['aligned','Aligned',1],['note','Note']],rows)};
+   sd.onchange=showSc;showSc()}catch(e){document.getElementById('score').innerHTML='<tr><td>Could not load the scorecard.</td></tr>'}
+  // alerts
+  const ad=document.getElementById('alertDay');
+  const ds=[...new Set(alerts.map(a=>a.date))].sort().reverse();
+  ad.innerHTML=ds.map(d=>'<option>'+esc(d)+'</option>').join('');
+  const acols=[['fired_hk','Time'],['tier','Tier'],['symbol','Symbol'],['dir','Dir',1],['entry','Entry'],['stop','Stop'],['target','Target'],['note','Note']];
+  const asy=document.getElementById('alertSym');
+  asy.innerHTML='<option value="">All symbols</option>'+[...new Set(alerts.map(a=>a.symbol))].sort().map(x=>'<option>'+esc(x)+'</option>').join('');
+  let alertAll=false;
+  function showAlerts(){
+   const rows=alerts.filter(a=>a.date===ad.value&&(!asy.value||a.symbol===asy.value)).sort((a,b)=>b.fired_hk.localeCompare(a.fired_hk));
+   const cap=window.innerWidth<=640&&!alertAll?20:rows.length;
+   table(document.getElementById('alerts'),acols,rows.slice(0,cap));
+   const m=document.getElementById('alertMore');
+   if(rows.length>cap){m.innerHTML='Showing '+cap+' of '+rows.length+'. <button id="alertAll" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)">Show all</button>';document.getElementById('alertAll').onclick=()=>{alertAll=true;showAlerts()}}
+   else m.textContent=rows.length+' alerts'}
+  ad.onchange=()=>{alertAll=false;showAlerts()};asy.onchange=()=>{alertAll=false;showAlerts()};showAlerts();
+  // trades
+  table(document.getElementById('trades'),[['date','Date'],['entry_time_hk','In'],['symbol','Symbol'],['dir','Dir',1],['tier','Tier'],['entry','Entry'],['stop','Stop'],['target','Target'],['exit_price','Exit'],['pips','Pips'],['r_multiple','R'],['result','Result',1],['notes','Notes']],trades.slice().reverse());
+ }catch(e){document.querySelector('main').insertAdjacentHTML('beforeend','<p class="err">Could not load data: '+esc(e.message)+'</p>')}
+})();
+</script>
+<script>
+(function(){
+ const fx=document.getElementById('fx'),t=document.getElementById('btc');
+ const f=n=>Math.round(n).toLocaleString('en-US');
+ const levels=[];for(let v=60000;v<=90000;v+=500)levels.push(v);
+ let lastP=0;
+ function render(){
+  const r=parseFloat(fx.value)||7.846;
+  const P=window.innerWidth<=640?2:4,R=Math.ceil(levels.length/P);
+  let h='<thead><tr>'+'<th>BTCUSD</th><th>BTCHKD</th>'.repeat(P)+'</tr></thead><tbody>';
+  for(let i=0;i<R;i++){
+   h+='<tr>';
+   for(let c=0;c<P;c++){
+    const v=levels[c*R+i];
+    h+=v!==undefined?'<td>'+f(v)+'</td><td>'+f(v*r)+'</td>':'<td></td><td></td>';
+   }
+   h+='</tr>';
+  }
+  t.innerHTML=h+'</tbody>';
+ }
+ fx.addEventListener('input',render);window.addEventListener('resize',()=>{const P=window.innerWidth<=640?2:4;if(P!==lastP){lastP=P;render()}});lastP=window.innerWidth<=640?2:4;render();
+})();
+</script>
+<script>
+(function(){
+ const btns=[...document.querySelectorAll('.tabs button')];
+ const KEYS=btns.map(b=>b.dataset.tab);
+ function show(k){if(!KEYS.includes(k))k='bias';
+  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.id!=='tab-'+k);
+  btns.forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-selected',on?'true':'false');if(on)b.scrollIntoView({block:'nearest',inline:'center'})});
+  try{history.replaceState(null,'',k==='bias'?location.pathname+location.search:'#'+k)}catch(e){}
+  if(k==='4h')init4h();if(k==='btc')btcNotes();if(k==='analysis')initAn();if(k==='study')edgeStudy();window.dispatchEvent(new Event('resize'))}
+ btns.forEach(b=>b.onclick=()=>show(b.dataset.tab));
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let DATA=null,started=false;const EXP=new Set();
+ const f1=x=>x==null?'':(Math.round(x*10)/10).toFixed(1);
+ const sg=x=>x==null?'':(x>0?'+':'')+f1(x);
+ const TIER={1:'T1 Edge Exhaustion confirmed',2:'T2 MA cross',3:'T3 PC cross'};
+ const mean=x=>x.length?x.reduce((p,c)=>p+c,0)/x.length:null;
+ function agg(G){const v=k=>G.map(a=>a[k]).filter(x=>x!=null);
+  return{n:G.length,closed:G.filter(a=>!a.flip_open).length,run:G.filter(a=>a.flip_open).length,fe:mean(v('mfe_flip')),pre:mean(v('mae_pre_flip')),ad:mean(v('mae_flip')),net:mean(v('mv_flip')),hrs:mean(v('flip_hours')),up:G.filter(a=>a.mv_flip>0).length}}
+ function keyOf(a,g){
+  if(g==='tier')return TIER[a.tier];if(g==='dir')return a.dir==='buy'?'Buy':'Sell';if(g==='sym')return a.sym;
+  if(g==='ctx')return a.context==='with the prior 24h move'?'With the prior 24h move':a.context==='against the prior 24h move'?'Against the prior 24h move':'Not measured yet';
+  if(g==='hour')return a.hk.slice(11,13)+':00 HK';if(g==='tierdir')return 'T'+a.tier+' '+(a.dir==='buy'?'Buy':'Sell');return 'All 4H alerts'}
+ function story(a){
+  return 'went '+f1(a.mfe_flip)+' in favour at best. Worst against '+f1(a.mae_flip)+'. '+(a.flip_open?'Still running, no opposite alert yet ('+f1(a.flip_hours)+'h so far); now '+sg(a.mv_flip)+' pips.':'Closed by the opposite alert at '+esc(a.flip_end)+' HK after '+f1(a.flip_hours)+'h; at that point '+sg(a.mv_flip)+' pips.')}
+ function render(){
+  const gb=document.getElementById('f-group').value,A=DATA.alerts,T=agg(A);
+  const tiles=[['4H alerts',A.length],['Avg best move in favour',f1(T.fe)+' pips'],['Avg worst move against',f1(T.ad)+' pips'],['Closed / still running',T.closed+' / '+T.run]];
+  document.getElementById('f-tiles').innerHTML=tiles.map(x=>'<div class="tile"><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>').join('');
+  const groups={};for(const a of A){(groups[keyOf(a,gb)]=groups[keyOf(a,gb)]||[]).push(a)}
+  const head=['Group','Alerts','Closed','Still running','Avg best in favour','Avg worst against','Avg now / at close','Avg hours'];
+  let h='<thead><tr>'+head.map((x,i)=>'<th'+(i?' class="num"':'')+'>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>';
+  for(const k of Object.keys(groups).sort()){const G=groups[k],g=agg(G),id=gb+'|'+k,isOpen=EXP.has(id);
+   const cells=[k,g.n,g.closed,g.run,f1(g.fe),f1(g.ad),sg(g.net),f1(g.hrs)];
+   h+='<tr class="grp" tabindex="0" role="button" aria-expanded="'+isOpen+'" data-id="'+esc(id)+'">'+cells.map((v,i)=>'<td data-label="'+esc(head[i])+'" class="'+(i?'num':'')+'">'+(i===0?'<span class="chev">'+(isOpen?'&#9662;':'&#9656;')+'</span> '+esc(v):esc(v))+'</td>').join('')+'</tr>';
+   const items=G.slice().sort((x,y)=>y.hk.localeCompare(x.hk));
+   h+='<tr class="det"'+(isOpen?'':' hidden')+'><td colspan="8"><div class="dl">'+items.map(a=>'<div class="it"><span class="b '+(a.mv_flip>0?'tp':'sl')+'">'+sg(a.mv_flip)+'</span><span>'+esc(a.hk)+' HK</span><span><b>'+esc(a.sym)+'</b> T'+a.tier+' '+esc(a.dir)+'</span><span class="mut">'+story(a)+'</span></div>').join('')+'</div></td></tr>'}
+  document.getElementById('f-groups').innerHTML=h+'</tbody>';
+  document.getElementById('f-gnote').textContent='Most alerts are still running and are marked to the latest price ('+DATA.meta.price_end+'), so the numbers will change. A group with fewer than 5 alerts is noise.';
+  const cols=['Time (HK)','Symbol','Tier','Dir','Best in favour','Worst against','Now / at close','Status','Hours','Verdict'];
+  let t='<thead><tr>'+cols.map((x,i)=>'<th'+(i>3&&i!==7?' class="num"':'')+'>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>';
+  const capN=window.innerWidth<=640&&!window.__f4all?8:A.length;
+  for(const a of A.slice().reverse().slice(0,capN)){
+   t+='<tr><td data-label="Time (HK)">'+esc(a.hk)+'</td><td data-label="Symbol">'+esc(a.sym)+'</td><td data-label="Tier">T'+a.tier+'</td><td data-label="Dir" class="'+(a.dir==='buy'?'buy':'sell')+'">'+esc(a.dir)+'</td><td data-label="Best in favour" class="num">'+f1(a.mfe_flip)+'</td><td data-label="Worst against" class="num">'+f1(a.mae_flip)+'</td><td data-label="Now / at close" class="num '+(a.mv_flip>0?'tp':'sl')+'">'+sg(a.mv_flip)+'</td><td data-label="Status">'+(a.flip_open?'Running':'Closed')+'</td><td data-label="Hours" class="num">'+f1(a.flip_hours)+'</td><td data-label="Verdict" class="num">'+(a.verdict?'<span style="color:'+(a.verdict==='CAUTION'?'#ff9800':'#3fb950')+';font-weight:600">'+esc(a.verdict)+'</span>':'<span style="color:var(--muted,#8b949e)" title="Alert from the older script, no verdict label">n/a</span>')+'</td></tr>'}
+  document.getElementById('f-all').innerHTML=t+'</tbody>';const fm=document.getElementById('f-allmore');if(capN<A.length){fm.innerHTML='Showing '+capN+' of '+A.length+'. <button id="f-allbtn" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)">Show all</button>';document.getElementById('f-allbtn').onclick=()=>{window.__f4all=true;render()}}else fm.textContent=A.length+' alerts';
+ }
+ let anStarted=false;
+ const COL={1:'#4c8dff',2:'#e3b341',3:'#9aa5b3'};
+ function cols(groups,series,stack){
+  const W=640,H=250,L=36,B=34,T=14,w=W-L-8,h=H-B-T;
+  const mx=Math.max(1,...groups.map(g=>stack?g.v.reduce((p,c)=>p+c,0):Math.max(...g.v)));
+  const step=w/groups.length,bw=stack?Math.min(40,step*.7):Math.min(34,step/(series.length+1));
+  let o='<svg viewBox="0 0 '+W+' '+H+'" role="img">';
+  for(let i=0;i<=4;i++){const y=T+h-h*i/4;o+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+y+'" y2="'+y+'" style="stroke:var(--line)"/><text x="'+(L-4)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(mx*i/4)+'</text>'}
+  groups.forEach((g,gi)=>{const cx=L+step*gi+step/2;let acc=0;
+   g.v.forEach((v,si)=>{const bh=h*v/mx;let x,y;
+    if(stack){x=cx-bw/2;y=T+h-h*(acc+v)/mx;acc+=v}else{x=cx-bw*series.length/2+si*bw;y=T+h-bh}
+    o+='<rect x="'+x+'" y="'+y+'" width="'+(bw-1)+'" height="'+bh+'" rx="2" style="fill:'+series[si].c+'"/>';
+    if(!stack&&groups.length<=8)o+='<text x="'+(x+bw/2)+'" y="'+(y-3)+'" text-anchor="middle">'+Math.round(v)+'</text>'});
+   o+='<text x="'+cx+'" y="'+(H-14)+'" text-anchor="middle">'+esc(g.l)+'</text>'});
+  return o+'</svg><div class="lg">'+series.map(s=>'<span><i style="background:'+s.c+'"></i>'+esc(s.n)+'</span>').join('')+'</div>'}
+ function donut(parts){
+  const tot=parts.reduce((p,c)=>p+c.v,0)||1,R=60,C=2*Math.PI*R;let off=0,o='<svg viewBox="0 0 160 160" style="max-width:190px" role="img"><g transform="rotate(-90 80 80)">';
+  for(const p of parts){const d=C*p.v/tot;o+='<circle cx="80" cy="80" r="'+R+'" fill="none" stroke-width="26" stroke-dasharray="'+d+' '+(C-d)+'" stroke-dashoffset="'+(-off)+'" style="stroke:'+p.c+'"/>';off+=d}
+  return o+'</g><text x="80" y="84" text-anchor="middle" style="font-size:16px;font-weight:600;fill:var(--text)">'+tot+'</text></svg><div class="lg">'+parts.map(p=>'<span><i style="background:'+p.c+'"></i>'+esc(p.n)+' '+p.v+' ('+Math.round(p.v*100/tot)+'%)</span>').join('')+'</div>'}
+ let stDone=false;
+ async function edgeStudy(){
+  const el=document.getElementById('st-edge');if(!el||stDone)return;
+  try{
+   const S=await (await fetch('data/study_4h.json',{cache:'no-store'})).json();const MO={Nov:11,Dec:12};const tk=t=>{const m=/^(\d+) (\w+) (\d+):(\d+)/.exec(t||'');return m?(MO[m[2]]||0)*1e6+(+m[1])*1e4+(+m[3])*100+(+m[4]):0};const AL=S.alerts.slice().sort((a,b)=>tk(b.t)-tk(a.t));
+   const col={target:'var(--good)',stop:'var(--bad)',open:'var(--warn)',unclear:'var(--muted)'};
+   const nm={target:'Hit target',stop:'Hit stop',open:'Still open',unclear:'Unclear'};
+   const cnt=(A,o)=>A.filter(x=>x.out===o).length;
+   const rr=x=>x.sl?Math.abs(x.tp-x.entry)/Math.abs(x.entry-x.sl):3;
+   const lg='<div class="lg">'+['target','stop','open','unclear'].map(o=>'<span><i style="background:'+col[o]+'"></i>'+nm[o]+'</span>').join('')+'</div>';
+   const bar=A=>'<div style="display:flex;height:14px;min-width:90px;border-radius:4px;overflow:hidden;background:var(--line)">'+['target','stop','open','unclear'].map(o=>{const n=cnt(A,o);return n?'<div style="flex:'+n+';background:'+col[o]+'" title="'+nm[o]+' '+n+'"></div>':''}).join('')+'</div>';
+   const stats=A=>{const t=cnt(A,'target'),s=cnt(A,'stop'),d=t+s;const r=A.filter(x=>x.out==='target').reduce((a,x)=>a+rr(x),0)-s;return{n:A.length,t,s,o:cnt(A,'open')+cnt(A,'unclear'),win:d?Math.round(100*t/d)+'%':'-',r:d?(r/d>=0?'+':'')+(r/d).toFixed(2):'-',d}};
+   let h='<p class="note">'+esc(S.method)+'</p><p class="note">As of '+esc(S.asof)+'. '+AL.length+' alerts.</p>';
+   // 1 scoreboard
+   const rows=[];
+   for(const T of ['T1','T2','T3']){const A=AL.filter(x=>x.tier===T);rows.push([T,A,false]);for(const sd of ['buy','sell']){const B=A.filter(x=>x.dir===sd);if(B.length)rows.push([T+' '+sd,B,true])}}
+   let u='<thead><tr>'+['Alert','Alerts','Target','Stop','Open or unclear','Win % (decided)','Avg R (decided)','Result'].map((x,i)=>'<th'+(i>0&&i<7?' class="num"':'')+'>'+x+'</th>').join('')+'</tr></thead><tbody>';
+   const tn={T1:'T1 EDGE EXH confirmed',T2:'T2 MA cross',T3:'T3 PC cross'};
+   for(const [k,A,sub] of rows){const s=stats(A);const tc=k.slice(0,2);u+='<tr class="'+(sub?'sbsub':'sbtier')+'" data-tier="'+tc+'"'+(sub?' style="color:var(--muted)"':' style="font-weight:700;cursor:pointer" title="Tap to fold or unfold the buy and sell rows"')+'><td data-label="Alert">'+(sub?'&nbsp;&nbsp;&nbsp;'+esc(k):'<span class="sbar">&#9662;</span> '+esc(tn[k]))+'</td><td data-label="Alerts" class="num">'+s.n+'</td><td data-label="Target" class="num">'+s.t+'</td><td data-label="Stop" class="num">'+s.s+'</td><td data-label="Open or unclear" class="num">'+s.o+'</td><td data-label="Win % (decided)" class="num">'+s.win+'</td><td data-label="Avg R (decided)" class="num">'+s.r+'</td><td data-label="Result">'+bar(A)+'</td></tr>'}
+   h+='<h2>1. Scoreboard by tier</h2><p class="note">Tap a tier row to fold or unfold its buy and sell rows.</p><div class="wrap cards"><table class="cards">'+u+'</tbody></table></div>'+lg+'<p class="note">Decided = hit target or hit stop. Avg R: a win counts the target distance in R (about 2.3 to 3), a loss counts minus 1. Open and unclear alerts are not counted. With these sample sizes one trade moves the numbers a lot.</p>';
+   // 2 tier blocks
+   const tierBlock=(code,title,desc)=>{
+    const A=AL.filter(x=>x.tier===code),s=stats(A);
+    let b='<p class="note">'+desc+'</p>';
+    if(!A.length)return'<details class="sub" open><summary>'+title+' (0)</summary>'+b+'<p class="note">None yet.</p></details>';
+    b+='<div class="tiles"><div class="tile"><b>'+s.n+'</b><span>Alerts</span></div><div class="tile"><b class="win">'+s.t+'</b><span>Hit target</span></div><div class="tile"><b class="loss">'+s.s+'</b><span>Hit stop</span></div><div class="tile"><b class="watch">'+cnt(A,'open')+'</b><span>Still open</span></div><div class="tile"><b>'+cnt(A,'unclear')+'</b><span>Unclear</span></div></div>';
+    const ys=[...new Set(A.map(x=>x.sym))];
+    b+='<div class="chart">'+ys.map(s2=>{const B=A.filter(x=>x.sym===s2);return'<div class="pa"><span class="l">'+esc(s2)+' ('+B.length+')</span><span>'+B.map(x=>'<span title="'+esc(code+' '+x.dir+' '+x.t+' entry '+x.entry+' - '+nm[x.out])+'" style="display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;font-size:10px;font-weight:700;color:#fff;border-radius:4px;margin:2px;padding:0 3px;background:'+col[x.out]+'">'+(x.dir==='buy'?'B':'S')+'</span>').join('')+'</span></div>'}).join('')+lg+'</div><p class="note">Each square is one alert. B = buy, S = sell. Hover or tap for time and entry.</p>';
+    const cols=code==='T1'?['Time (HK)','Symbol','Side','Entry','Target','Stop','Result','Source','M30 PEP then','Note']:['Time (HK)','Symbol','Side','After the EDGE EXH','Entry','Target','Stop','Result','M30 PEP then','Note'];
+    let t2='<thead><tr>'+cols.map(x=>'<th'+(['Entry','Target','Stop'].includes(x)?' class="num"':'')+'>'+x+'</th>').join('')+'</tr></thead><tbody>';
+    for(const x of A)t2+='<tr><td data-label="Time (HK)">'+esc(x.t)+'</td><td data-label="Symbol">'+esc(x.sym)+'</td><td data-label="Side" class="'+x.dir+'">'+x.dir+'</td>'+(code==='T1'?'':'<td data-label="After the EDGE EXH">'+esc(x.lag||'')+'</td>')+'<td data-label="Entry" class="num">'+x.entry+'</td><td data-label="Target" class="num">'+x.tp+'</td><td data-label="Stop" class="num">'+(x.sl==null?'?':x.sl)+'</td><td data-label="Result" style="color:'+col[x.out]+'">'+nm[x.out]+'</td>'+(code==='T1'?'<td data-label="Source">'+(x.src==='log'?'Alert log':'Discord screenshot')+'</td>':'')+'<td data-label="M30 PEP then">'+esc(x.m30||'Not logged')+'</td><td data-label="Note">'+esc(x.note||'')+'</td></tr>';
+    return'<details class="sub" open><summary>'+title+' ('+s.n+')</summary>'+b+'<div class="wrap cards scrolly"><table class="cards">'+t2+'</tbody></table></div><p class="note">M30 PEP then = what the M30 dashboard showed when the alert fired, taken from my scan logs. Not logged means I have no M30 chart from that time. It lets us compare alerts that fired with the M30 aligned against those that did not.</p></details>'};
+   h+='<h2>2. Each tier on its own</h2>'+tierBlock('T1','T1 EDGE EXH confirmed','The first signal. It goes out after the next bar passes the follow-through, size and gate checks. It usually fires against the MAs.')+tierBlock('T2','T2 MA cross','The MA cross that follows an EDGE EXH, before or after the PC cross.')+tierBlock('T3','T3 PC cross','The price-channel cross that follows an EDGE EXH, before or after the MA cross.');
+   let SS=null;try{SS=await (await fetch('data/study_stops.json',{cache:'no-store'})).json()}catch(e){}
+   let stopsRender=null;
+   if(SS){
+    const g=G=>{let t='<thead><tr><th>Rule</th>'+[1,1.5,2,3].map(k=>'<th class="num">Stop '+k+'x</th>').join('')+'</tr></thead><tbody>';for(const r of G)t+='<tr><td data-label="Rule">'+esc(r.rule)+'</td>'+r.cells.map(c=>'<td data-label="Stop '+c.k+'x" class="num">'+(c.avgR>0?'+':'')+c.avgR.toFixed(2)+' ('+c.win+'%)</td>').join('')+'</tr>';return'<div class="wrap cards"><table class="cards">'+t+'</tbody></table></div>'};
+    const lab={'5':'5 days','10':'10 days','21':'3 weeks'};
+    stopsRender=hz=>{
+     const D=SS.horizons[hz],m=D.mae_before,gb=D.giveback,sp=SS.stop;
+     let b='<div class="note" style="margin:6px 0">Hold up to: '+Object.keys(SS.horizons).map(k=>'<button type="button" class="hzb" data-h="'+k+'" style="margin-right:6px;'+(k===String(hz)?'font-weight:700;border-color:var(--accent,#4a8)':'')+'">'+lab[k]+'</button>').join('')+'</div>';
+     b+='<div class="tiles"><div class="tile"><b>'+D.n_all+'</b><span>Trades ('+D.n_alerts+' alerts, '+D.n_labels+' labels)</span></div><div class="tile"><b>'+D.reached['2R']+'</b><span>Reached +2R</span></div><div class="tile"><b>'+D.reached['3R']+'</b><span>Reached +3R</span></div><div class="tile"><b>'+D.reached['4R']+'</b><span>Reached +4R</span></div><div class="tile"><b>'+D.median_days_followed+' d</b><span>Median days followed</span></div></div>';
+     b+='<details class="sub" open><summary>Average R per trade (win %) by stop width and exit rule</summary>'+g(D.grid_all)+'<p class="note">Average R is measured against the stop you actually use, so a wider stop shrinks each trade in R while the dollar risk stays the same. Win % counts trades that ended in profit, including trades still open at the end of the window. Compare rows and columns with each other. Do not read the absolute numbers: labels flatter them.</p></details>';
+     b+='<details class="sub"><summary>Same table, real alerts only ('+D.n_alerts+' trades)</summary>'+g(D.grid_alerts)+'<p class="note">Only a few real alerts won, so this table cannot test winners yet.</p></details>';
+     b+='<details class="sub" open><summary>How far trades pull back</summary><div class="wrap cards"><table class="cards"><thead><tr><th>Measure</th><th class="num">Trades</th><th class="num">Median</th><th class="num">75th</th><th class="num">90th</th><th class="num">Worst</th></tr></thead><tbody>'+['1','2','3'].map(k=>'<tr><td data-label="Measure">Pullback before the trade first reaches +'+k+'R</td><td data-label="Trades" class="num">'+m[k].n+'</td><td data-label="Median" class="num">'+m[k].median+'R</td><td data-label="75th" class="num">'+m[k].p75+'R</td><td data-label="90th" class="num">'+m[k].p90+'R</td><td data-label="Worst" class="num">'+m[k].max+'R</td></tr>').join('')+'<tr><td data-label="Measure">Largest pullback from the peak, after +2R</td><td data-label="Trades" class="num">'+gb.n+'</td><td data-label="Median" class="num">'+gb.median+'R</td><td data-label="75th" class="num">'+gb.p75+'R</td><td data-label="90th" class="num">'+gb.p90+'R</td><td data-label="Worst" class="num">'+gb.max+'R</td></tr></tbody></table></div></details>';
+     const box=document.getElementById('stp');box.innerHTML=b;
+     box.querySelectorAll('.hzb').forEach(x=>x.onclick=()=>stopsRender(x.dataset.h));
+    };
+    const sp=SS.stop;
+    h+='<h2>3. Stops, breakeven and trailing (4H swing)</h2><p class="note">Question: how wide should a 4H stop be, when can breakeven (BE) move the stop, and how much room does a trailing stop need? A 4H trade is a swing trade held for days to weeks, so each trade is followed on 1, 5 or 15 minute prices for up to 3 weeks (or until the price data ends). Alerts that fire between 23:00 and 06:30 HK are left out, because no new trade is taken then. R is the indicator stop distance for that trade (median '+sp.median_atr+' 4H ATR, '+sp.median_pct+'% of price; gold '+sp.by_symbol.XAUUSD+'%, silver '+sp.by_symbol.XAGUSD+'%, forex 0.3 to 0.8%). A wider stop means a smaller lot, so the risk stays $50.</p><div class="card"><h3><span class="tag fact">3-week read</span>What the numbers say</h3><p>1) Swing trades need weeks. With 5 days only 18 trades reach +2R. With 3 weeks, 34 do. 2) BE hurts. BE at +1R cuts the win rate from 45% to 30%, and BE at +2R to 39%, because a swing pulls back a lot. BE at +3R is about the same as no BE. 3) A trailing stop needs a lot of room. After +2R the largest pullback from the peak has a median of 2.1R, 75th percentile 3.4R, 90th 4.8R. A trail of 3R behind the peak after +4R gives the same result as no trail. Tighter trails win more often but give smaller winners (average R 0.67 with a 1R trail against 0.89 with none). 4) Stop width is a trade-off. 1.5 times the indicator stop lifts the win rate from 45% to 52% but cuts average R from 0.89 to 0.69. Wider than 1.5 times adds almost nothing. Before reaching +1R, 1 trade in 10 pulled back more than 1.4R.</p></div><div id="stp"></div><p class="note"><b>Rule to test on new alerts:</b> keep the indicator stop (or 1.5 times if you prefer fewer shake-outs), no BE until +3R, and either hold without a trail or trail 3R behind the peak after +4R. Small sample: most winners are labels read by eye, and the real alerts alone won only 3 of 19. Prices mix two brokers in a few gaps.</p>';
+   }
+   h+='<h2>4. What it says so far</h2>'+(S.findings||[]).map(f=>{const c=f.tag==='Fact'?'fact':f.tag==='Warning'?'warning':'rule';return'<div class="card"><h3><span class="tag '+c+'">'+esc(f.tag)+'</span>'+esc(f.title)+'</h3><p>'+esc(f.body)+'</p></div>'}).join('');
+   h+='<h2>5. What is missing</h2><ul>'+(S.gaps||[]).map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>';
+   h=h.replace(/<h2>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2>|$)/g,(m,tt,bb)=>'<details class="sub2" open><summary>'+tt+'</summary>'+bb+'</details>');
+   el.innerHTML='<div class="note" style="margin:6px 0"><button type="button" id="st-ex" style="margin-right:8px">Expand all</button><button type="button" id="st-co">Collapse all</button></div>'+h;
+   const setAll=v=>el.querySelectorAll('details').forEach(d=>d.open=v);
+   document.getElementById('st-ex').onclick=()=>setAll(true);document.getElementById('st-co').onclick=()=>setAll(false);
+   el.querySelectorAll('tr.sbtier').forEach(r=>r.onclick=()=>{const c=r.classList.toggle('folded');r.querySelector('.sbar').innerHTML=c?'&#9656;':'&#9662;';el.querySelectorAll('tr.sbsub[data-tier="'+r.dataset.tier+'"]').forEach(x=>x.style.display=c?'none':'')});
+   if(stopsRender)stopsRender(String(SS.default));
+   stDone=true;
+  }catch(e){el.innerHTML='<p class="err">Could not load the study: '+esc(e.message)+'</p>'}
+ }
+ async function initAn(){
+  if(anStarted)return;anStarted=true;const el=document.getElementById('an-body');
+  try{
+   const F=(await (await fetch('data/fourh.json',{cache:'no-store'})).json()).alerts;
+   const M=(await load('data/alerts.csv')).map(r=>({d:r.date,t:+((r.tier||'').match(/T(\d)/)||[0,0])[1],s:r.symbol}));
+   const mean=x=>x.length?x.reduce((p,c)=>p+c,0)/x.length:0;
+   let o='';
+   // 1 tiers
+   const tg=[1,2,3].map(t=>{const G=F.filter(a=>a.tier===t);return{l:'T'+t+' ('+G.length+')',v:[mean(G.map(a=>a.mfe_flip)),mean(G.map(a=>a.mae_flip))]}});
+   o+='<h2>1. The three tiers side by side (4H, pips)</h2><div class="chart">'+cols(tg,[{n:'Best move in favour',c:'#4cc38a'},{n:'Worst move against',c:'#ff7b72'}])+'</div><p class="note">How to read: a good tier has a tall green column and a short red column. Tiers with no alerts show zero. Only alerts since the Monday reopen are counted, so the sample is small and this is an early read.</p>';
+   // 2 per alert
+   const mxv=Math.max(...F.map(a=>Math.max(a.mfe_flip,a.mae_flip)));
+   o+='<h2>2. Every 4H alert: how far for, how far against (pips)</h2><div class="chart">'+F.slice().sort((a,b)=>b.hk.localeCompare(a.hk)).map(a=>'<div class="pa"><span class="l">'+esc(a.hk.slice(5))+' '+esc(a.sym)+' T'+a.tier+' '+esc(a.dir)+(a.flip_open?' (running)':'')+'</span><span class="tr"><b style="width:'+Math.max(1,a.mfe_flip/mxv*100)+'%;background:#4cc38a" title="best in favour '+a.mfe_flip+'"></b><b style="width:'+Math.max(1,a.mae_flip/mxv*100)+'%;background:#ff7b72" title="worst against '+a.mae_flip+'"></b></span></div>').join('')+'<div class="lg"><span><i style="background:#4cc38a"></i>Best in favour</span><span><i style="background:#ff7b72"></i>Worst against</span></div></div><p class="note">How to read: green longer than red is a good alert. Look for tiers or symbols where red is often longer.</p>';
+   // 3 by symbol net
+   const sy=[...new Set(F.map(a=>a.sym))].sort().map(s=>{const G=F.filter(a=>a.sym===s);return{l:s,v:[mean(G.map(a=>a.mfe_flip)),mean(G.map(a=>a.mae_flip))]}});
+   o+='<h2>3. By symbol (4H, pips)</h2><div class="chart">'+cols(sy,[{n:'Avg best in favour',c:'#4cc38a'},{n:'Avg worst against',c:'#ff7b72'}])+'</div><p class="note">Most symbols have only 1 to 3 alerts, so this is a rough look.</p>';
+   // 4 M30 per day stacked
+   const days=[...new Set(M.map(x=>x.d))].sort();
+   const dg=days.map(d=>({l:d.slice(5),v:[1,2,3].map(t=>M.filter(x=>x.d===d&&x.t===t).length)}));
+   o+='<h2>4. M30 alerts per day, by tier</h2><div class="chart">'+cols(dg,[1,2,3].map(t=>({n:'T'+t,c:COL[t]})),true)+'</div><p class="note">How to read: this shows how noisy M30 is. You get about 30 to 70 alerts a day in total, but your rule allows at most 2 entries a day.</p>';
+   // 5 donut
+   const cnt=t=>M.filter(x=>x.t===t).length,c4=t=>F.filter(a=>a.tier===t).length;
+   o+='<h2>5. Share of alerts by tier</h2><div class="ctl"><div class="chart"><b style="font-size:13px">M30 ('+M.length+')</b>'+donut([1,2,3].map(t=>({n:'T'+t,v:cnt(t),c:COL[t]})))+'</div><div class="chart"><b style="font-size:13px">4H ('+F.length+')</b>'+donut([1,2,3].map(t=>({n:'T'+t,v:c4(t),c:COL[t]})))+'</div></div><p class="note">On M30, T1 fires most (about 42%), then T3 and T2. The 4H donut counts alerts since the Monday reopen.</p>';
+   el.innerHTML=o;
+  }catch(e){el.innerHTML='<span class="err">Could not load: '+esc(e.message)+'</span>'}
+ }
+ async function btcNotes(){
+  const el=document.getElementById('btc-notes');
+  try{
+   const N=(await (await fetch('data/btc_notes.json',{cache:'no-store'})).json()).entries;
+   const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+   el.innerHTML=N.map((e,i)=>'<details class="bn"'+(i?'':' open')+'><summary>'+esc(e.date)+' '+esc(e.time_hk)+' HK · '+esc(e.bias)+' · price '+esc(e.price)+'</summary>'
+    +'<h3>Chart</h3>'+ul(e.chart)+'<p style="margin:6px 0 0"><span class="note">Levels:</span> '+esc(e.levels)+'</p><h3>Plan</h3>'+ul(e.plan)
+    +'<h3>News and macro</h3>'+(e.news.length?'<ul>'+e.news.map(n=>'<li>'+esc(n.t)+' '+(/^https:\/\//.test(n.u)?'<a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.s)+'</a>':esc(n.s))+'</li>').join('')+'</ul>':'<p class="note">None in this entry.</p>')
+    +'<p class="note" style="margin-top:8px">'+esc(e.caveat)+'</p></details>').join('');
+  }catch(x){el.innerHTML='<span class="err">Could not load: '+esc(x.message)+'</span>'}
+ }
+ async function init4h(){
+  if(started)return;started=true;
+  try{
+   const r=await fetch('data/fourh.json',{cache:'no-store'});if(!r.ok)throw new Error('fourh.json '+r.status);DATA=await r.json();
+   document.getElementById('f-sub').textContent=DATA.alerts.length+' alerts in this table, fired on the 4H chart, '+DATA.meta.window+'. Early read only: the sample is small. Built '+DATA.meta.generated+'. '+(DATA.meta.verified||'');
+   ['f-group'].forEach(i=>document.getElementById(i).onchange=render);render();
+   const gt=document.getElementById('f-groups');
+   const tog=tr=>{const id=tr.dataset.id;EXP.has(id)?EXP.delete(id):EXP.add(id);render()};
+   gt.addEventListener('click',e=>{const tr=e.target.closest('tr.grp');if(tr)tog(tr)});
+   gt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const tr=e.target.closest('tr.grp');if(tr){e.preventDefault();const id=tr.dataset.id;tog(tr);const n=gt.querySelector('tr.grp[data-id="'+CSS.escape(id)+'"]');if(n)n.focus()}}});
+   document.getElementById('f-expall').onclick=()=>{gt.querySelectorAll('tr.grp').forEach(t=>EXP.add(t.dataset.id));render()};
+   document.getElementById('f-colall').onclick=()=>{EXP.clear();render()};
+   document.getElementById('f-find').innerHTML=DATA.findings.map(f=>{const c=f.tag==='Fact'?'fact':f.tag==='Warning'?'warning':f.tag==='Rule to test'?'rule':'';return'<div class="card"><h3><span class="tag '+c+'">'+esc(f.tag)+'</span>'+esc(f.title)+'</h3><p>'+esc(f.body)+'</p></div>'}).join('');
+   let c='<thead><tr><th>Symbol</th><th>4H alert set up</th><th class="num">4H alerts fired</th><th>Last fired (HK)</th><th>Note</th></tr></thead><tbody>';
+   for(const x of DATA.coverage)c+='<tr><td data-label="Symbol">'+esc(x.sym)+'</td><td data-label="4H alert set up" class="'+(x.has_4h?'win':'loss')+'">'+(x.has_4h?'Yes':'No')+'</td><td data-label="4H alerts fired" class="num">'+x.alerts+'</td><td data-label="Last fired (HK)">'+esc(x.last)+'</td><td data-label="Note">'+esc(x.note)+'</td></tr>';
+   const fcv=document.getElementById('f-cov');if(fcv)fcv.innerHTML=c+'</tbody>';
+   try{const ar=(await (await fetch('data/fourh_archive_pre_weekend.json',{cache:'no-store'})).json()).alerts;
+    let at='<thead><tr>'+['Time (HK)','Symbol','Tier','Dir','Best in favour','Worst against','Now / at close','Status'].map((x,i)=>'<th'+(i>3&&i!==7?' class="num"':'')+'>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>';
+    for(const a of ar.slice().reverse())at+='<tr><td data-label="Time (HK)">'+esc(a.hk)+'</td><td data-label="Symbol">'+esc(a.sym)+'</td><td data-label="Tier">T'+a.tier+'</td><td data-label="Dir" class="'+(a.dir==='buy'?'buy':'sell')+'">'+esc(a.dir)+'</td><td data-label="Best in favour" class="num">'+f1(a.mfe_flip)+'</td><td data-label="Worst against" class="num">'+f1(a.mae_flip)+'</td><td data-label="Now / at close" class="num '+(a.mv_flip>0?'tp':'sl')+'">'+sg(a.mv_flip)+'</td><td data-label="Status">'+(a.flip_open?'Running':'Closed')+'</td></tr>';
+    document.getElementById('f-arch').innerHTML=at+'</tbody>'}catch(e){document.getElementById('f-arch').innerHTML='<tr><td>Could not load the archive.</td></tr>'}
+  }catch(e){document.getElementById('f-sub').innerHTML='<span class="err">Could not load 4H data: '+esc(e.message)+'</span>'}
+ }
+ show(location.hash.slice(1)||'bias');
+})();
+</script>
+</body>
+</html>
