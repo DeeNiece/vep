@@ -982,16 +982,16 @@
    "tp": 161.065,
    "sl": 158.168,
    "out": "open",
-   "note": "AVOID, counter-trend (close 158.892 below slow MA 159.279). CVD delta +4.693K. Alert PEP neutral, inside VA.",
+   "note": "AVOID, counter-trend (close 158.892 below slow MA 159.279). CVD delta +4.693K. Alert PEP neutral, inside VA. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "discord",
    "m30": "M30 T3 buy 07:30 and T2 buy 09:30 agree. M30 PEP not in alert text",
    "scored": true,
    "r": -0.08,
-   "peak": 0.85,
-   "now": 0.57,
+   "peak": 1.5,
+   "now": 1.22,
    "gb30": 0.28,
    "gb30k": "open",
-   "pips": 41.3,
+   "pips": 88.3,
    "tradable": true
   },
   {
@@ -1152,17 +1152,17 @@
    "entry": 208.163,
    "tp": 204.168,
    "sl": 209.495,
-   "out": "open",
-   "note": "With trend (slow MA 209.250). CVD delta -4.748K. Alert PEP short trending. 1 confirming bar.",
+   "out": "stop",
+   "note": "With trend (slow MA 209.250). CVD delta -4.748K. Alert PEP short trending. 1 confirming bar. Re-marked 1 Dec 15:50 HK from ohlc. MARGINAL: Stop touched by 0.1 pip only (high 209.496 vs stop 209.495), so it depends on the price feed.",
    "src": "discord",
    "m30": "M30 not loaded at 22:58",
    "scored": true,
-   "r": 0.78,
+   "r": -1.0,
    "peak": 0.88,
-   "now": -0.68,
+   "now": -1.0,
    "gb30": -0.32,
    "gb30k": "open",
-   "pips": -90.6,
+   "pips": -133.2,
    "tradable": true
   },
   {
@@ -1239,17 +1239,17 @@
    "entry": 159.277,
    "tp": 157.176,
    "sl": 159.977,
-   "out": "open",
-   "note": "CAUTION: counter-trend (close above slow MA 159.264). CVD falling, agrees with SELL, bearish divergence. 1 confirming bar. Alert PEP neutral inside VA.",
+   "out": "stop",
+   "note": "CAUTION: counter-trend (close above slow MA 159.264). CVD falling, agrees with SELL, bearish divergence. 1 confirming bar. Alert PEP neutral inside VA. Re-marked 1 Dec 15:50 HK from ohlc. MARGINAL: Stop touched by 0.3 pip only (high 159.98 vs stop 159.977), so it depends on the price feed.",
    "src": "discord",
    "m30": "M30 PEP lean long at 07:03",
    "scored": true,
-   "r": 0.63,
+   "r": -1.0,
    "peak": 0.71,
-   "now": -0.04,
+   "now": -1.0,
    "gb30": 0.26,
    "gb30k": "open",
-   "pips": -2.8,
+   "pips": -70.0,
    "tradable": false
   },
   {
@@ -1262,15 +1262,17 @@
    "tp": 51782.36,
    "sl": 64844.76,
    "out": "open",
-   "note": "CAUTION: counter-trend (slow MA 60661.38) and oversized confirming bar (2.47x). CVD falling, agrees with SELL. Spot only, not traded.",
+   "note": "CAUTION: counter-trend (slow MA 60661.38) and oversized confirming bar (2.47x). CVD falling, agrees with SELL. Spot only, not traded. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "discord",
    "m30": "M30 PEP long range at 07:04",
    "scored": false,
    "why": "no M30 data",
    "tradable": false,
-   "now": -0.06,
-   "pips": -195.9,
-   "peak": 0.34
+   "now": 0.31,
+   "pips": 1005.8,
+   "peak": 1.34,
+   "gb30k": "exit",
+   "gb30": 0.94
   },
   {
    "t": "24 Nov 03:00",
@@ -1322,11 +1324,11 @@
    "m30": "Not logged",
    "scored": true,
    "r": 0.0,
-   "peak": 1.17,
-   "now": 1.17,
-   "gb30": 0.79,
-   "gb30k": "open",
-   "pips": 153.5,
+   "peak": 1.49,
+   "now": 0.92,
+   "gb30": 1.04,
+   "gb30k": "exit",
+   "pips": 121.2,
    "t": "24 Nov 14:00",
    "sym": "GBPJPY",
    "tier": "T3",
@@ -1334,7 +1336,7 @@
    "entry": 207.545,
    "tp": 211.481,
    "sl": 206.233,
-   "note": "PC cross buy, 13.1p buffer. CVD falling, against the buy. Empty bins 1. Opposes the 10:00 T3 sell and the 22:00 T1 sell.",
+   "note": "PC cross buy, 13.1p buffer. CVD falling, against the buy. Empty bins 1. Opposes the 10:00 T3 sell and the 22:00 T1 sell. Re-marked 1 Dec 15:50 HK from ohlc.",
    "tradable": true
   },
   {
@@ -1344,11 +1346,11 @@
    "m30": "Not logged",
    "scored": true,
    "r": 0.0,
-   "peak": 1.09,
-   "now": 1.09,
-   "gb30": 0.72,
-   "gb30k": "open",
-   "pips": 143.0,
+   "peak": 1.41,
+   "now": 0.85,
+   "gb30": 0.99,
+   "gb30k": "exit",
+   "pips": 111.6,
    "t": "24 Nov 14:00",
    "sym": "GBPJPY",
    "tier": "T1",
@@ -1356,29 +1358,29 @@
    "entry": 207.641,
    "tp": 211.577,
    "sl": 206.329,
-   "note": "CAUTION: counter-trend (close below slow MA 208.797). CVD falling, against the buy. Gate open, PEP long trending.",
+   "note": "CAUTION: counter-trend (close below slow MA 208.797). CVD falling, against the buy. Gate open, PEP long trending. Re-marked 1 Dec 15:50 HK from ohlc.",
    "tradable": true
   },
   {
    "dir": "sell",
    "tier": "T1",
    "lag": "",
-   "out": "open",
+   "out": "stop",
    "src": "discord",
    "m30": "Not logged",
    "scored": true,
-   "r": 0.0,
+   "r": -1.0,
    "peak": 0.01,
-   "now": -0.27,
+   "now": -1.0,
    "gb30": 0.01,
    "gb30k": "open",
-   "pips": -20.7,
+   "pips": -76.5,
    "t": "24 Nov 22:00",
    "sym": "USDJPY",
    "entry": 159.104,
    "tp": 156.809,
    "sl": 159.869,
-   "note": "With trend (slow MA 159.226). CVD falling, agrees with SELL, no clear signal. Gate open, PEP conflict-skip.",
+   "note": "With trend (slow MA 159.226). CVD falling, agrees with SELL, no clear signal. Gate open, PEP conflict-skip. Re-marked 1 Dec 15:50 HK from ohlc.",
    "tradable": true
   },
   {
@@ -1499,16 +1501,16 @@
    "tp": 108.154,
    "sl": 103.967,
    "out": "open",
-   "note": "PC 104.909 + 10.5p buffer. EXH buy confirmed, price crossed PC after 2 candles. Counter-trend: 4H PEP short trending. Discord line says CVD falling against BUY but confirms price; last 2 bars delta +2.33K, +13.757K. First alert with the v2.41 risk line (1R 104.7 pips, target 3R).",
+   "note": "PC 104.909 + 10.5p buffer. EXH buy confirmed, price crossed PC after 2 candles. Counter-trend: 4H PEP short trending. Discord line says CVD falling against BUY but confirms price; last 2 bars delta +2.33K, +13.757K. First alert with the v2.41 risk line (1R 104.7 pips, target 3R). Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "discord",
    "m30": "M30 PEP neutral inside VA at 08:28",
    "scored": true,
    "r": 0.0,
-   "peak": 1.14,
-   "now": 1.14,
+   "peak": 1.47,
+   "now": 1.06,
    "gb30": 0.4,
    "gb30k": "open",
-   "pips": 119.4,
+   "pips": 110.8,
    "tradable": false
   },
   {
@@ -1521,13 +1523,13 @@
    "tp": 0.67986,
    "sl": 0.65893,
    "out": "open",
-   "note": "First T1 buy after the 0.65592 low; came about 82 pips after the low; 4H PEP neutral inside VA; CVD rising agrees; v2.41 Discord alert (1R = 52.3 pips).",
+   "note": "First T1 buy after the 0.65592 low; came about 82 pips after the low; 4H PEP neutral inside VA; CVD rising agrees; v2.41 Discord alert (1R = 52.3 pips). Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "discord",
    "scored": true,
    "tradable": true,
-   "now": 0.49,
-   "pips": 25.6,
-   "peak": 0.49,
+   "now": 0.0,
+   "pips": 0.2,
+   "peak": 0.77,
    "m30": null
   },
   {
@@ -1540,13 +1542,15 @@
    "tp": 108.502,
    "sl": 104.483,
    "out": "open",
-   "note": "CAUTION counter-trend (below slow MA 105.519); CVD rising agrees; gate open; PEP lean short D1 neutral",
+   "note": "CAUTION counter-trend (below slow MA 105.519); CVD rising agrees; gate open; PEP lean short D1 neutral Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "discord",
    "scored": true,
    "tradable": true,
-   "now": 0.72,
-   "peak": 0.72,
-   "pips": 72.4
+   "now": 0.63,
+   "peak": 1.06,
+   "pips": 63.4,
+   "gb30k": "exit",
+   "gb30": 0.74
   },
   {
    "t": "26 Nov 10:00",
@@ -1557,14 +1561,15 @@
    "entry": 60809.06,
    "tp": 69386.1,
    "sl": 57950.05,
-   "out": "open",
-   "note": "Spot only, not a Pick; with trend; CVD rising agrees; PEP lean long",
+   "out": "stop",
+   "note": "Spot only, not a Pick; with trend; CVD rising agrees; PEP lean long Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "discord",
    "scored": true,
    "tradable": true,
-   "now": 0.34,
+   "now": -1.0,
    "peak": 0.34,
-   "pips": 972.1
+   "pips": -2859.0,
+   "r": -1.0
   },
   {
    "t": "26 Nov 11:00",
@@ -1576,13 +1581,15 @@
    "tp": 3898.88,
    "sl": 3485.17,
    "out": "open",
-   "note": "Sent 11:00 (metals bar closes one hour later); CAUTION oversized confirming bar 2.91x; with trend; CVD rising agrees; PEP neutral inside VA",
+   "note": "Sent 11:00 (metals bar closes one hour later); CAUTION oversized confirming bar 2.91x; with trend; CVD rising agrees; PEP neutral inside VA Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "discord",
    "scored": true,
    "tradable": true,
-   "now": 0.69,
-   "peak": 0.69,
-   "pips": 713.7
+   "now": 0.58,
+   "peak": 1.12,
+   "pips": 596.6,
+   "gb30k": "exit",
+   "gb30": 0.78
   },
   {
    "t": "26 Nov 11:00",
@@ -1594,13 +1601,15 @@
    "tp": 48.174,
    "sl": 39.164,
    "out": "open",
-   "note": "Sent 11:00; PC cross buy; CVD rising agrees; while the 24 Nov T1 sell is still open",
+   "note": "Sent 11:00; PC cross buy; CVD rising agrees; while the 24 Nov T1 sell is still open Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "discord",
    "scored": true,
    "tradable": true,
-   "now": 1.24,
-   "peak": 1.24,
-   "pips": 279.2
+   "now": 1.1,
+   "peak": 1.59,
+   "pips": 246.7,
+   "gb30k": "exit",
+   "gb30": 1.11
   },
   {
    "t": "26 Nov 15:00",
@@ -1612,14 +1621,16 @@
    "tp": 48.149,
    "sl": 39.171,
    "out": "open",
-   "note": "Sent 15:00 (metals bar). Repeat of the 11:00 T3 buy: same entry within 0.001, stop 0.007 apart. Treat as one setup in totals.",
+   "note": "Sent 15:00 (metals bar). Repeat of the 11:00 T3 buy: same entry within 0.001, stop 0.007 apart. Treat as one setup in totals. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "discord",
    "scored": true,
    "tradable": true,
-   "now": 1.25,
-   "peak": 1.25,
-   "pips": 280.5,
-   "dup_of": "26 Nov 11:00 XAGUSD T3 buy"
+   "now": 1.1,
+   "peak": 1.6,
+   "pips": 246.8,
+   "dup_of": "26 Nov 11:00 XAGUSD T3 buy",
+   "gb30k": "exit",
+   "gb30": 1.12
   },
   {
    "t": "26 Nov 22:00",
@@ -1631,13 +1642,13 @@
    "tp": 1.43807,
    "sl": 1.41827,
    "out": "open",
-   "note": "CAUTION counter-trend (close below slow MA 1.42973); alert says CVD rising agrees, dashboard says delta selling since signal; 4H PEP conflict-skip. v2.41 Discord alert (1R = 49.5 pips).",
+   "note": "CAUTION counter-trend (close below slow MA 1.42973); alert says CVD rising agrees, dashboard says delta selling since signal; 4H PEP conflict-skip. v2.41 Discord alert (1R = 49.5 pips). Re-marked 1 Dec 15:50 HK from sheet last only. Peak and stop check pending: no price history for 26 Nov to 30 Nov yet, now is from the latest sheet close.",
    "src": "discord",
    "scored": true,
    "tradable": true,
-   "now": -0.07,
-   "peak": 0.19,
-   "pips": -3.5
+   "now": 0.66,
+   "peak": 0.66,
+   "pips": 32.9
   },
   {
    "t": "27 Nov 10:00",
@@ -1648,14 +1659,15 @@
    "entry": 60654.14,
    "tp": 67633.22,
    "sl": 58327.78,
-   "out": "open",
-   "note": "MA cross forward, 1/8 bar. Spot only, not a Pick. CVD rising agrees. Same bar as the M30 T2 sell fwd (60654.14).",
+   "out": "stop",
+   "note": "MA cross forward, 1/8 bar. Spot only, not a Pick. CVD rising agrees. Same bar as the M30 T2 sell fwd (60654.14). Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "discord",
    "scored": true,
    "tradable": true,
-   "now": 0.49,
+   "now": -1.0,
    "peak": 0.49,
-   "pips": 1139.9
+   "pips": -2326.4,
+   "r": -1.0
   },
   {
    "t": "30 Nov 14:00",
@@ -1666,14 +1678,15 @@
    "entry": 208.692,
    "tp": 211.408,
    "sl": 207.787,
-   "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "out": "stop",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": 0.06,
+   "now": -1.0,
    "peak": 0.34,
-   "pips": 5.4
+   "pips": -90.5,
+   "r": -1.0
   },
   {
    "t": "30 Nov 14:00",
@@ -1685,13 +1698,15 @@
    "tp": 0.85077,
    "sl": 0.83362,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from sheet closes.",
    "src": "log",
    "scored": true,
    "tradable": true,
    "now": 0.72,
    "peak": 1.1,
-   "pips": 30.9
+   "pips": 31.1,
+   "gb30k": "exit",
+   "gb30": 0.77
   },
   {
    "t": "30 Nov 14:00",
@@ -1703,13 +1718,15 @@
    "tp": 1.07872,
    "sl": 1.09631,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from sheet closes.",
    "src": "log",
    "scored": true,
    "tradable": true,
    "now": 0.61,
    "peak": 1.17,
-   "pips": 26.8
+   "pips": 26.8,
+   "gb30k": "exit",
+   "gb30": 0.82
   },
   {
    "t": "30 Nov 14:00",
@@ -1721,13 +1738,13 @@
    "tp": 113.256,
    "sl": 111.412,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from sheet closes.",
    "src": "log",
    "scored": true,
    "tradable": true,
    "now": 0.55,
    "peak": 0.55,
-   "pips": 25.4
+   "pips": 25.3
   },
   {
    "t": "30 Nov 14:00",
@@ -1757,14 +1774,15 @@
    "entry": 0.6638,
    "tp": 0.67672,
    "sl": 0.65949,
-   "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "out": "stop",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc. MARGINAL: Stop touched by 1.5 pips only (low 0.65934 vs stop 0.65949), so it depends on the price feed.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": -0.12,
+   "now": -1.0,
    "peak": 0.02,
-   "pips": -5.2
+   "pips": -43.1,
+   "r": -1.0
   },
   {
    "t": "30 Nov 14:00",
@@ -1776,13 +1794,13 @@
    "tp": 108.136,
    "sl": 105.104,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
    "now": 0.34,
-   "peak": 0.34,
-   "pips": 25.8
+   "peak": 0.36,
+   "pips": 26.0
   },
   {
    "t": "30 Nov 15:00",
@@ -1794,13 +1812,13 @@
    "tp": 50.07,
    "sl": 42.349,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": -0.24,
-   "peak": 0,
-   "pips": -46.3
+   "now": -0.21,
+   "peak": 0.02,
+   "pips": -39.7
   },
   {
    "t": "30 Nov 18:00",
@@ -1812,13 +1830,13 @@
    "tp": 161.158,
    "sl": 159.109,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": 0.65,
-   "peak": 0.65,
-   "pips": 33.3
+   "now": 0.3,
+   "peak": 0.7,
+   "pips": 15.4
   },
   {
    "t": "30 Nov 18:00",
@@ -1830,13 +1848,13 @@
    "tp": 52801.64,
    "sl": 61336.43,
    "out": "open",
-   "note": "Spot only, not a Pick. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "Spot only, not a Pick. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": -0.61,
+   "now": -0.64,
    "peak": 0.66,
-   "pips": -1301.6
+   "pips": -1370.6
   },
   {
    "t": "30 Nov 22:00",
@@ -1848,13 +1866,13 @@
    "tp": 205.068,
    "sl": 208.957,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": -0.78,
-   "peak": 0.16,
-   "pips": -75.8
+   "now": -0.79,
+   "peak": 0.31,
+   "pips": -77.2
   },
   {
    "t": "30 Nov 22:00",
@@ -1866,13 +1884,13 @@
    "tp": 52782.34,
    "sl": 61308.22,
    "out": "open",
-   "note": "Spot only, not a Pick. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "Spot only, not a Pick. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": -0.63,
-   "peak": 0.64,
-   "pips": -1342.8
+   "now": -0.66,
+   "peak": 0.65,
+   "pips": -1396.6
   },
   {
    "t": "1 Dec 02:00",
@@ -1884,13 +1902,13 @@
    "tp": 1.44313,
    "sl": 1.4221,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from sheet closes.",
    "src": "log",
    "scored": true,
    "tradable": true,
    "now": -0.16,
    "peak": 0.33,
-   "pips": -8.4
+   "pips": -8.5
   },
   {
    "t": "1 Dec 05:59",
@@ -1902,13 +1920,13 @@
    "tp": 205.359,
    "sl": 209.11,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": -0.61,
-   "peak": 0.12,
-   "pips": -57.2
+   "now": -0.62,
+   "peak": 0.13,
+   "pips": -58.5
   },
   {
    "t": "1 Dec 05:59",
@@ -1920,13 +1938,13 @@
    "tp": 0.82839,
    "sl": 0.84547,
    "out": "open",
-   "note": "CAUTION counter-trend. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "CAUTION counter-trend. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from sheet closes.",
    "src": "log",
    "scored": true,
    "tradable": true,
    "now": 0.04,
    "peak": 0.11,
-   "pips": 1.7
+   "pips": 1.8
   },
   {
    "t": "1 Dec 10:00",
@@ -1938,13 +1956,13 @@
    "tp": 65872.04,
    "sl": 57152.2,
    "out": "open",
-   "note": "Spot only, not a Pick. CAUTION counter-trend. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "Spot only, not a Pick. CAUTION counter-trend. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": 0.54,
-   "peak": 0.54,
-   "pips": 1177.2
+   "now": 0.57,
+   "peak": 0.62,
+   "pips": 1241.2
   },
   {
    "t": "1 Dec 14:00",
@@ -1956,13 +1974,13 @@
    "tp": 0.67584,
    "sl": 0.65903,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": 0.02,
-   "peak": 0.02,
-   "pips": 0.8
+   "now": 0.23,
+   "peak": 0.23,
+   "pips": 9.5
   },
   {
    "t": "1 Dec 14:00",
@@ -1974,13 +1992,13 @@
    "tp": 113.408,
    "sl": 111.567,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from sheet closes.",
    "src": "log",
    "scored": true,
    "tradable": true,
    "now": 0.22,
    "peak": 0.22,
-   "pips": 10.1
+   "pips": 9.9
   },
   {
    "t": "1 Dec 14:00",
@@ -1992,13 +2010,13 @@
    "tp": 1.1015,
    "sl": 1.08445,
    "out": "open",
-   "note": "CAUTION counter-trend. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "CAUTION counter-trend. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from sheet closes.",
    "src": "log",
    "scored": true,
    "tradable": true,
    "now": 0.12,
    "peak": 0.12,
-   "pips": 5.1
+   "pips": 5.2
   },
   {
    "t": "1 Dec 14:00",
@@ -2010,13 +2028,13 @@
    "tp": 66328.78,
    "sl": 57375.39,
    "out": "open",
-   "note": "Spot only, not a Pick. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "Spot only, not a Pick. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": true,
    "tradable": true,
-   "now": 0.4,
-   "peak": 0.4,
-   "pips": 895.3
+   "now": 0.43,
+   "peak": 0.47,
+   "pips": 959.6
   },
   {
    "t": "1 Dec 15:00",
@@ -2028,17 +2046,20 @@
    "tp": 49.156,
    "sl": 42.025,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 1 Dec 15:50 HK from ohlc.",
    "src": "log",
    "scored": false,
-   "tradable": true
+   "tradable": true,
+   "now": 0.04,
+   "peak": 0.05,
+   "pips": 7.5
   }
  ],
  "findings": [
   {
    "tag": "Fact",
-   "title": "30 Nov to 1 Dec, 21 new 4H alerts from the sheet log",
-   "body": "13 T1, 4 T2 and 4 T3 alerts. One has closed: GBPUSD buy 30 Nov 14:00, a counter-trend CAUTION T1, stopped. The other 20 are open, so there is no win rate yet. Scored on M30 closes only, so an intrabar touch can be missed. Duplicate rows in the sheet were counted once."
+   "title": "Re-marked 1 Dec: 38 running alerts on real M30 highs and lows",
+   "body": "The running rows were not refreshed after 27 Nov, so their Now R and pips were stale (the BTC buys showed profit while price was below entry). They are re-marked against M30 highs and lows (BTC from Bitstamp, others from OANDA, last price 1 Dec 15:49 HK). Result: 7 rows hit their stop, including both BTC buys of 26 and 27 Nov (low 57,794), and 9 rows are closed by the 30% giveback rule (after +1R, close when profit falls 30% below the peak). The giveback exit R is about 0.7 times the peak, an estimate because the exact exit bar is not checked. Three stops are marginal (0.1 to 1.5 pips), so they depend on the price feed. USDCHF, EURUSD, CADJPY and the 1 Dec USDCAD alert use sheet M30 closes, not highs and lows. The 26 Nov USDCAD buy still needs its peak and stop check."
   },
   {
    "tag": "Fact",
