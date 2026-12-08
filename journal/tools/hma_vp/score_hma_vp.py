@@ -32,7 +32,7 @@ def read_old(path, keyf):
     with open(path, newline="", encoding="utf-8") as f: return {keyf(r): r for r in csv.DictReader(f)}
 # ---------- HMA
 hf = os.path.join(outdir, "hma_signals.csv")
-hcols = ["signal_hkt","symbol","tf","side","price","atr_pips","zone","scored","result_ATR","pips","status","note"]
+hcols = ["signal_hkt","symbol","tf","side","price","atr_pips","zone","edge_bars","scored","result_ATR","pips","status","note"]
 old = {k: v for k, v in read_old(hf, lambda r: (r["signal_hkt"], r["symbol"], r["tf"])).items() if "result_ATR" in v}
 def hma_sim(pts, side, entry, atr, pipsz, init=2.0, tgt=3.0, trail=1.5, be_at=1.0, be_pips=2.0):
     """Stop 2 ATR from entry, target 3 ATR, a live trailing stop 1.5 ATR behind the best price, and break-even:
@@ -57,6 +57,8 @@ for r in hma_rows:
     recv, sym, tf, ev, price, atrp, zone = str(r[0]), r[2], str(int(float(r[3]))), str(r[4]), float(r[5]), float(r[12]), r[13]
     t = ts(recv); side = 1 if "BUY" in ev else -1
     shown = hk(int(round(t / 1800)) * 1800)   # signal time: the bar close, in HK time
+    em = re.search(r"after EDGE EXH \w+, (\d+)/8", str(r[15] or ""))
+    edge = int(em.group(1)) if em else ""
     key = (shown, sym, tf)
     ex = EXCL.get((recv[:16], sym))
     scope = "yes" if tf in ("30", "120", "240") and not ex else "no"
@@ -73,7 +75,7 @@ for r in hma_rows:
             if key in old and old[key]["note"] and not note: note = old[key]["note"]
         elif key in old:
             res, pips, status, note = old[key]["result_ATR"], old[key]["pips"], old[key]["status"], old[key]["note"]
-    old[key] = dict(zip(hcols, [shown, sym, tf, "BUY" if side > 0 else "SELL", price, atrp, zone, scope, res, pips, status, note]))
+    old[key] = dict(zip(hcols, [shown, sym, tf, "BUY" if side > 0 else "SELL", price, atrp, zone, edge, scope, res, pips, status, note]))
 with open(hf, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, hcols); w.writeheader()
     for k in sorted(old): w.writerow(old[k])
