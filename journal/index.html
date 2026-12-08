@@ -113,6 +113,7 @@ details.bn ul{margin:0;padding-left:18px}details.bn li{margin:3px 0}
 <button role="tab" data-tab="trades" aria-selected="false">Trades</button>
 <button role="tab" data-tab="analysis" aria-selected="false">Analysis</button>
 <button role="tab" data-tab="study" aria-selected="false">Study</button>
+<button role="tab" data-tab="hmavp" aria-selected="false">HMA and VP</button>
 <button role="tab" data-tab="legend" aria-selected="false">Legend</button>
 </div>
 <section id="tab-bias" data-panel>
@@ -180,6 +181,11 @@ details.bn ul{margin:0;padding-left:18px}details.bn li{margin:3px 0}
 <h2>How to read this</h2>
 <p class="note">Source: the TradingView alert log (alerts on the 4H chart only) and 1-minute prices from the same feed. Times are Hong Kong. Only alerts since the market reopened on Monday 16 Nov are counted, because the alerts were updated over the weekend. The older 22 alerts are in the archive below.</p>
 <p class="note">Entry is the first 1-minute price after the alert. Best in favour: the largest move in favour before the opposite alert. Worst against: the largest move against over the whole period. Now / at close: where price is now, or where it was when the opposite alert fired. Metals: 1 pip is $1.00 for gold and $0.10 for silver, my choice so they sit on a similar scale to forex pips.</p>
+</section>
+<section id="tab-hmavp" data-panel hidden>
+<h2 style="margin-top:0">HMA and VP signals</h2>
+<p class="sub">Every HMA TURN and VP STRATEGY row from the log sheet, in Hong Kong time, scored on 30m prices. Logging began on 7 Dec. One day so far, so a hypothesis only.</p>
+<div id="hv-body"><p class="note">Loading.</p></div>
 </section>
 <section id="tab-legend" data-panel hidden>
 <h2 style="margin-top:0">Legend</h2>
@@ -460,6 +466,31 @@ function table(el,cols,rows){
 })();
 </script>
 <script>
+let _hv=false;
+async function hmaVp(){
+ if(_hv)return;_hv=true;const el=document.getElementById('hv-body');
+ try{
+  const H=await load('data/hma_signals.csv'),V=await load('data/vp_signals.csv');
+  const n=x=>x===''||x==null?null:parseFloat(x);
+  const col=v=>v==null?'':'style="color:'+(v>0?'#4cc38a':v<0?'#ff7b72':'inherit')+';font-weight:600"';
+  const fmt=v=>v==null?'':(v>0?'+':'')+v.toFixed(2);
+  const sc=H.filter(r=>r.m30_in_scope==='yes');
+  const tot=k=>sc.reduce((a,r)=>a+(n(r[k])||0),0);
+  const win=k=>sc.filter(r=>(n(r[k])||0)>0).length;
+  const tile=(a,b)=>'<div class="tile"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>';
+  let h='<h2>1. HMA TURN (M30 in scope: '+sc.length+' signals)</h2><div class="tiles">'+tile(win('result_ATR_stop1.0')+' of '+sc.length,'Winners, 1.0 ATR stop')+tile(fmt(tot('result_ATR_stop1.0'))+' ATR','Net, 1.0 ATR stop')+tile(win('result_ATR_stop1.5')+' of '+sc.length,'Winners, 1.5 ATR stop')+tile(fmt(tot('result_ATR_stop1.5'))+' ATR','Net, 1.5 ATR stop')+'</div>';
+  h+='<p class="note">HMA has no stop or target. Entry is the alert price. A 30% giveback trailing stop starts after +0.5 ATR, with an initial stop of 1.0 or 1.5 ATR. Results use 30m highs and lows, and if one candle touches both the stop and the peak the stop is taken first. 2H rows are listed but not scored. Trades with no result are out of scope. A negative result in the 1.5 column can still be open.</p>';
+  h+='<div class="wrap"><table><thead><tr><th>Signal (HK)</th><th>Symbol</th><th>TF</th><th>Side</th><th>Zone</th><th>Stop 1.0</th><th>Stop 1.5</th><th>Note</th></tr></thead><tbody>'+H.slice().reverse().map(r=>{const a=n(r['result_ATR_stop1.0']),b=n(r['result_ATR_stop1.5']);return '<tr><td data-label="Signal">'+esc(r.signal_hkt)+'</td><td data-label="Symbol">'+esc(r.symbol)+'</td><td data-label="TF">'+esc(r.tf)+'</td><td data-label="Side">'+esc(r.side)+'</td><td data-label="Zone">'+esc(r.zone)+'</td><td data-label="Stop 1.0" '+col(a)+'>'+fmt(a)+'</td><td data-label="Stop 1.5" '+col(b)+'>'+fmt(b)+'</td><td data-label="Note">'+esc(r.note)+'</td></tr>'}).join('')+'</tbody></table></div>';
+  const vr=r=>n(r.result_R_or_open_R);
+  const st=V.filter(r=>r.status.indexOf('stopped')===0).length,op=V.filter(r=>r.status==='open').length,tg=V.filter(r=>r.status==='target_3R').length;
+  h+='<h2>2. VP STRATEGY ('+V.length+' signals)</h2><div class="tiles">'+tile(st,'Stopped')+tile(op,'Open')+tile(tg,'Hit 3R target')+'</div>';
+  h+='<p class="note">Each row uses the alert\'s own SL and TP. The stop moves to entry after +1R and the target is 3R. The 1.5R trail is not modelled. Open rows show the floating R. Logging of VP rows started at 23:00 HK on 7 Dec.</p>';
+  h+='<div class="wrap"><table><thead><tr><th>Signal (HK)</th><th>Symbol</th><th>TF</th><th>Side</th><th>Setup</th><th>Zone</th><th>CVD</th><th>Max run (R)</th><th>Status</th><th>R</th></tr></thead><tbody>'+V.slice().reverse().map(r=>{const v=vr(r);return '<tr><td data-label="Signal">'+esc(r.signal_hkt)+'</td><td data-label="Symbol">'+esc(r.symbol)+'</td><td data-label="TF">'+esc(r.tf)+'</td><td data-label="Side">'+esc(r.side)+'</td><td data-label="Setup">'+esc(r.setup)+'</td><td data-label="Zone">'+esc(r.zone)+'</td><td data-label="CVD">'+esc(r.cvd)+'</td><td data-label="Max run">'+esc(r.max_run_R)+'</td><td data-label="Status">'+esc(r.status.replace(/_/g,' '))+'</td><td data-label="R" '+col(v)+'>'+fmt(v)+'</td></tr>'}).join('')+'</tbody></table></div>';
+  el.innerHTML=h;
+ }catch(e){el.innerHTML='<p class="note">Could not load the HMA and VP data: '+esc(e.message)+'</p>';_hv=false}
+}
+</script>
+<script>
 (function(){
  const btns=[...document.querySelectorAll('.tabs button')];
  const KEYS=btns.map(b=>b.dataset.tab);
@@ -467,7 +498,7 @@ function table(el,cols,rows){
   document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.id!=='tab-'+k);
   btns.forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-selected',on?'true':'false');if(on)b.scrollIntoView({block:'nearest',inline:'center'})});
   try{history.replaceState(null,'',k==='bias'?location.pathname+location.search:'#'+k)}catch(e){}
-  if(k==='4h')init4h();if(k==='btc')btcNotes();if(k==='analysis')initAn();if(k==='study')edgeStudy();window.dispatchEvent(new Event('resize'))}
+  if(k==='4h')init4h();if(k==='btc')btcNotes();if(k==='analysis')initAn();if(k==='study')edgeStudy();if(k==='hmavp')hmaVp();window.dispatchEvent(new Event('resize'))}
  btns.forEach(b=>b.onclick=()=>show(b.dataset.tab));
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let DATA=null,started=false;const EXP=new Set();
