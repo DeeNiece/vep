@@ -34,16 +34,20 @@ def read_old(path, keyf):
 hf = os.path.join(outdir, "hma_signals.csv")
 hcols = ["signal_hkt","symbol","tf","side","price","atr_pips","zone","m30_in_scope","result_ATR","pips","status","note"]
 old = {k: v for k, v in read_old(hf, lambda r: (r["signal_hkt"], r["symbol"], r["tf"])).items() if "result_ATR" in v}
-def hma_sim(pts, side, entry, atr, init=2.0, tgt=3.0, trail=1.5):
-    """Stop 2 ATR from entry, target 3 ATR, and a live trailing stop 1.5 ATR behind the best price.
-    The stop is max(initial stop, best - 1.5 ATR), so it only tightens once the trade is more than 0.5 ATR in profit.
+def hma_sim(pts, side, entry, atr, pipsz, init=2.0, tgt=3.0, trail=1.5, be_at=1.0, be_pips=2.0):
+    """Stop 2 ATR from entry, target 3 ATR, a live trailing stop 1.5 ATR behind the best price, and break-even:
+    once the trade has been +1 ATR in profit the stop is at least entry +2 pips (in profit).
+    stop = max(initial stop, break-even stop, best - 1.5 ATR) for a buy, mirrored for a sell.
     30m wicks count. A bar is checked against the stop first (using the best price of the earlier bars), then the target."""
     best = entry
     for t, hi, lo in pts:
-        stop = max(entry - side * init * atr, best - side * trail * atr) if side > 0 else min(entry + init * atr, best + trail * atr)
+        move = (best - entry) * side
+        cands = [entry - side * init * atr, best - side * trail * atr]
+        if move >= be_at * atr: cands.append(entry + side * be_pips * pipsz)
+        stop = max(cands) if side > 0 else min(cands)
         if (lo <= stop) if side > 0 else (hi >= stop):
             v = (stop - entry) * side / atr
-            return v, ("trail" if v > -init + 1e-9 else "stop")
+            return v, ("stop" if v <= -init + 1e-9 else ("be" if (move >= be_at * atr and abs(v - be_pips * pipsz / atr) < 1e-9) else "trail"))
         if ((hi - entry) if side > 0 else (entry - lo)) >= tgt * atr: return tgt, "target"
         best = max(best, hi) if side > 0 else min(best, lo)
     t, hi, lo = pts[-1]
@@ -61,7 +65,7 @@ for r in rows("r_hma"):
         pts = window(sym, int(t // 1800) * 1800)
         if pts:
             a = atrp * pip(sym)
-            v, status = hma_sim(pts, side, price, a)
+            v, status = hma_sim(pts, side, price, a, pip(sym))
             res = round(v, 2); pips = round(v * atrp, 1)
             if key in old and old[key]["note"] and not note: note = old[key]["note"]
         elif key in old:
