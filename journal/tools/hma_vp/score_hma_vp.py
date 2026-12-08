@@ -32,18 +32,22 @@ def read_old(path, keyf):
     with open(path, newline="", encoding="utf-8") as f: return {keyf(r): r for r in csv.DictReader(f)}
 # ---------- HMA
 hf = os.path.join(outdir, "hma_signals.csv")
-hcols = ["signal_hkt","symbol","tf","side","price","atr_pips","zone","m30_in_scope","result_ATR_stop1.0","result_ATR_stop1.5","pips_stop1.0","pips_stop1.5","note"]
-old = read_old(hf, lambda r: (r["signal_hkt"], r["symbol"], r["tf"]))
-def hma_sim(pts, side, entry, atr, stop):
-    peak = 0.0
+hcols = ["signal_hkt","symbol","tf","side","price","atr_pips","zone","m30_in_scope","result_ATR","pips","status","note"]
+old = {k: v for k, v in read_old(hf, lambda r: (r["signal_hkt"], r["symbol"], r["tf"])).items() if "result_ATR" in v}
+def hma_sim(pts, side, entry, atr, init=2.0, tgt=3.0, trail=1.5):
+    """Stop 2 ATR from entry, target 3 ATR, and a live trailing stop 1.5 ATR behind the best price.
+    The stop is max(initial stop, best - 1.5 ATR), so it only tightens once the trade is more than 0.5 ATR in profit.
+    30m wicks count. A bar is checked against the stop first (using the best price of the earlier bars), then the target."""
+    best = entry
     for t, hi, lo in pts:
-        fav = (hi - entry) if side > 0 else (entry - lo)
-        adv = (entry - lo) if side > 0 else (hi - entry)
-        lvl = -stop * atr if peak < 0.5 * atr else max(-stop * atr, peak * 0.7)
-        if -adv <= lvl: return lvl / atr
-        peak = max(peak, fav)
+        stop = max(entry - side * init * atr, best - side * trail * atr) if side > 0 else min(entry + init * atr, best + trail * atr)
+        if (lo <= stop) if side > 0 else (hi >= stop):
+            v = (stop - entry) * side / atr
+            return v, ("trail" if v > -init + 1e-9 else "stop")
+        if ((hi - entry) if side > 0 else (entry - lo)) >= tgt * atr: return tgt, "target"
+        best = max(best, hi) if side > 0 else min(best, lo)
     t, hi, lo = pts[-1]
-    return ((hi + lo) / 2 - entry) * side / atr
+    return ((hi + lo) / 2 - entry) * side / atr, "open"
 for r in rows("r_hma"):
     recv, sym, tf, ev, price, atrp, zone = str(r[0]), r[2], str(int(float(r[3]))), str(r[4]), float(r[5]), float(r[12]), r[13]
     t = ts(recv); side = 1 if "BUY" in ev else -1
@@ -52,17 +56,17 @@ for r in rows("r_hma"):
     ex = EXCL.get((recv[:16], sym))
     scope = "yes" if tf == "30" and not ex else "no"
     note = ex or ("2H" if tf == "120" else ("4H" if tf == "240" else ""))
-    res1 = res15 = ""
+    res = pips = status = ""
     if scope == "yes":
         pts = window(sym, int(t // 1800) * 1800)
         if pts:
             a = atrp * pip(sym)
-            res1 = round(hma_sim(pts, side, price, a, 1.0), 2); res15 = round(hma_sim(pts, side, price, a, 1.5), 2)
+            v, status = hma_sim(pts, side, price, a)
+            res = round(v, 2); pips = round(v * atrp, 1)
             if key in old and old[key]["note"] and not note: note = old[key]["note"]
         elif key in old:
-            res1, res15, note = old[key]["result_ATR_stop1.0"], old[key]["result_ATR_stop1.5"], old[key]["note"]
-    pp = lambda v: "" if v == "" else round(float(v) * atrp, 1)   # result in ATR x ATR in pips = pips
-    old[key] = dict(zip(hcols, [shown, sym, tf, "BUY" if side > 0 else "SELL", price, atrp, zone, scope, res1, res15, pp(res1), pp(res15), note]))
+            res, pips, status, note = old[key]["result_ATR"], old[key]["pips"], old[key]["status"], old[key]["note"]
+    old[key] = dict(zip(hcols, [shown, sym, tf, "BUY" if side > 0 else "SELL", price, atrp, zone, scope, res, pips, status, note]))
 with open(hf, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, hcols); w.writeheader()
     for k in sorted(old): w.writerow(old[k])
