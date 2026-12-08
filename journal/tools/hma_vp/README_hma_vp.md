@@ -9,7 +9,7 @@ Steps:
 4. Commit journal/data/*.csv and push to main.
 
 Rules used (assumptions, not alert rules):
-- HMA: no stop or target in the alert. Entry is the alert price, the first bar is the one after the alert. 30% giveback trail starts after +0.5 ATR, initial stop 1.0 or 1.5 ATR. If one candle touches both the stop and the peak, the stop is taken first. Only tf 30 rows are scored. The EXCL list in the script holds rows to leave out.
+- HMA: no stop or target in the alert. Entry is the alert price, the first bar is the one after the alert. The user trades 3:2 with a live trailing stop: stop 2 ATR from entry, target 3 ATR, and a trailing stop 1.5 ATR behind the best price so far (stop = max(initial stop, best -/+ 1.5 ATR)). 30m wicks count; a bar is checked against the stop first (using the best price of earlier bars), then the target. Only tf 30 rows are scored. The EXCL list in the script holds rows to leave out. Columns: result_ATR, pips, status (target, trail, stop or open).
 - VP: the alert's own SL and TP. Stop moves to entry after +1R, target 3R. The 1.5R trail is not modelled.
 - Rows older than the candle window keep their stored result.
 - Pips: JPY pairs and XAGUSD 0.01, XAUUSD and BTCUSD 0.1, others 0.0001.
