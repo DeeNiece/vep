@@ -1,0 +1,16 @@
+# HMA and VP scoring (journal tab "HMA and VP")
+Run by the daily task (00:00 HKT). Inputs: an export of the Google Sheet "VEPS_Alert_Log_TEST" (tabs r_hma and r_vp) and 30m candles for the symbols with recent signals.
+Outputs: journal/data/hma_signals.csv and journal/data/vp_signals.csv (the tab reads them directly).
+
+Steps:
+1. Download the sheet as xlsx (Drive download_file_content, export type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet; file id 11y50cW02t040SohEx_J1STa-ywIJCLxiuVlN3KfuFWA).
+2. List the symbols in r_hma (tf 30) and r_vp rows from the last 4 days. For each, call the TradingView ohlcv tool, symbol PEPPERSTONE:<SYMBOL>, interval 30m, count 200, format columns. Keep t (unix open time), h, l. If a result is saved to a file, read it with python, do not retype it.
+3. Write candles.json as {"SYMBOL":{"t":[...],"h":[...],"l":[...]}} and run: python3 -I score_hma_vp.py SHEET.xlsx candles.json journal/data
+4. Commit journal/data/*.csv and push to main.
+
+Rules used (assumptions, not alert rules):
+- HMA: no stop or target in the alert. Entry is the alert price, the first bar is the one after the alert. 30% giveback trail starts after +0.5 ATR, initial stop 1.0 or 1.5 ATR. If one candle touches both the stop and the peak, the stop is taken first. Only tf 30 rows are scored. The EXCL list in the script holds rows to leave out.
+- VP: the alert's own SL and TP. Stop moves to entry after +1R, target 3R. The 1.5R trail is not modelled.
+- Rows older than the candle window keep their stored result.
+- Pips: JPY pairs and XAGUSD 0.01, XAUUSD and BTCUSD 0.1, others 0.0001.
+- Times in the CSVs are Hong Kong time.
