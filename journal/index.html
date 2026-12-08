@@ -110,8 +110,7 @@ details.bn ul{margin:0;padding-left:18px}details.bn li{margin:3px 0}
 <button role="tab" data-tab="alerts" aria-selected="false">Alerts</button>
 <button role="tab" data-tab="4h" aria-selected="false">4H alerts</button>
 <button role="tab" data-tab="btc" aria-selected="false">BTCUSD</button>
-<button role="tab" data-tab="trades" aria-selected="false">Trades</button>
-<button role="tab" data-tab="analysis" aria-selected="false">Analysis</button>
+<button role="tab" data-tab="trades" aria-selected="false">Trades and analysis</button>
 <button role="tab" data-tab="study" aria-selected="false">Study</button>
 <button role="tab" data-tab="hmavp" aria-selected="false">HMA and VP</button>
 <button role="tab" data-tab="legend" aria-selected="false">Legend</button>
@@ -139,6 +138,21 @@ details.bn ul{margin:0;padding-left:18px}details.bn li{margin:3px 0}
 <div class="tiles" id="tiles"></div>
 <h2>Trade log</h2>
 <div class="wrap cards"><table id="trades" class="cards"></table></div>
+<h2>Analysis</h2>
+<p class="sub">Charts of how the alerts behave. Small sample: 22 alerts on 4H (mostly one USDJPY trend week) and about 500 on M30. Read the shapes, not the exact numbers.</p>
+<details class="sec"><summary>Riding a trend that already started (study, 17 Nov)</summary>
+<p class="note">Question: when a 4H trend is already running, which M30 entry works better? Test: 10 symbols, 14 Sep to 17 Nov, 15-minute prices. A 4H trend counts as running when price is above (or below) the 9 and 26 average, for at least 6 bars in a row. Stop is 0.75 of an average 4H candle. Target is 2 times the stop. Held up to 24 hours. Spreads not included.</p>
+<div class="wrap"><table>
+<thead><tr><th>Entry style</th><th>Trades</th><th>Win %</th><th>Avg R</th></tr></thead>
+<tbody>
+<tr><td>Any entry in the trend (baseline)</td><td>208</td><td>39</td><td>+0.11</td></tr>
+<tr><td>Chase: break of last 8 M30 highs/lows</td><td>136</td><td>41</td><td>+0.14</td></tr>
+<tr><td>Pullback: touch M30 20-average and turn</td><td>155</td><td>41</td><td>+0.12</td></tr>
+</tbody></table></div>
+<p class="note"><b>What it says.</b> 1) Chase and pullback are about equal. Neither style beats the baseline in a way I can trust. 2) Trend age matters. Chasing in bars 6 to 11 gave +0.27R. Chasing from bar 12 on gave -0.12R. 3) Extension matters. When price is more than 3 average candles from the 4H slow average, chasing lost (-0.11R) and pullbacks lost (-0.04R). 4) In this window shorts did far better than longs (+0.3R vs -0.1R). That is the market of these weeks, not a rule. 5) Symbols differ a lot (AUDUSD, GBPUSD, USDCAD good; USDJPY, AUDJPY bad). <b>Caution:</b> about 150 trades, many overlapping across correlated pairs. Treat this as a hint, not proof.</p>
+<p class="note"><b>Working rule for now.</b> Join a running trend early (4H bars 6 to 11), not late. Skip when price is more than 3 average candles from the 4H slow average. Prefer the pullback when price is already stretched.</p>
+</details>
+<div id="an-body"><p class="note">Loading.</p></div>
 </section>
 <section id="tab-btc" data-panel hidden>
 <h2 style="margin-top:0">BTCUSD bias and news</h2>
@@ -362,23 +376,6 @@ details.bn ul{margin:0;padding-left:18px}details.bn li{margin:3px 0}
 <p class="sub">Confirmed 4H alerts only, T1, T2 and T3 kept apart. Small sample, so read it as a scoreboard that grows, not a verdict.</p>
 <div id="st-edge"><p class="note">Loading.</p></div>
 </section>
-<section id="tab-analysis" data-panel hidden>
-<h2 style="margin-top:0">Analysis</h2>
-<p class="sub">Charts of how the alerts behave. Small sample: 22 alerts on 4H (mostly one USDJPY trend week) and about 500 on M30. Read the shapes, not the exact numbers.</p>
-<details class="sec"><summary>Riding a trend that already started (study, 17 Nov)</summary>
-<p class="note">Question: when a 4H trend is already running, which M30 entry works better? Test: 10 symbols, 14 Sep to 17 Nov, 15-minute prices. A 4H trend counts as running when price is above (or below) the 9 and 26 average, for at least 6 bars in a row. Stop is 0.75 of an average 4H candle. Target is 2 times the stop. Held up to 24 hours. Spreads not included.</p>
-<div class="wrap"><table>
-<thead><tr><th>Entry style</th><th>Trades</th><th>Win %</th><th>Avg R</th></tr></thead>
-<tbody>
-<tr><td>Any entry in the trend (baseline)</td><td>208</td><td>39</td><td>+0.11</td></tr>
-<tr><td>Chase: break of last 8 M30 highs/lows</td><td>136</td><td>41</td><td>+0.14</td></tr>
-<tr><td>Pullback: touch M30 20-average and turn</td><td>155</td><td>41</td><td>+0.12</td></tr>
-</tbody></table></div>
-<p class="note"><b>What it says.</b> 1) Chase and pullback are about equal. Neither style beats the baseline in a way I can trust. 2) Trend age matters. Chasing in bars 6 to 11 gave +0.27R. Chasing from bar 12 on gave -0.12R. 3) Extension matters. When price is more than 3 average candles from the 4H slow average, chasing lost (-0.11R) and pullbacks lost (-0.04R). 4) In this window shorts did far better than longs (+0.3R vs -0.1R). That is the market of these weeks, not a rule. 5) Symbols differ a lot (AUDUSD, GBPUSD, USDCAD good; USDJPY, AUDJPY bad). <b>Caution:</b> about 150 trades, many overlapping across correlated pairs. Treat this as a hint, not proof.</p>
-<p class="note"><b>Working rule for now.</b> Join a running trend early (4H bars 6 to 11), not late. Skip when price is more than 3 average candles from the 4H slow average. Prefer the pullback when price is already stretched.</p>
-</details>
-<div id="an-body"><p class="note">Loading.</p></div>
-</section>
 </main>
 <script>
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}else f+=c}
@@ -494,11 +491,11 @@ async function hmaVp(){
 (function(){
  const btns=[...document.querySelectorAll('.tabs button')];
  const KEYS=btns.map(b=>b.dataset.tab);
- function show(k){if(!KEYS.includes(k))k='bias';
+ function show(k){if(k==='analysis')k='trades';if(!KEYS.includes(k))k='bias';
   document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.id!=='tab-'+k);
   btns.forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-selected',on?'true':'false');if(on)b.scrollIntoView({block:'nearest',inline:'center'})});
   try{history.replaceState(null,'',k==='bias'?location.pathname+location.search:'#'+k)}catch(e){}
-  if(k==='4h')init4h();if(k==='btc')btcNotes();if(k==='analysis')initAn();if(k==='study')edgeStudy();if(k==='hmavp')hmaVp();window.dispatchEvent(new Event('resize'))}
+  if(k==='4h')init4h();if(k==='btc')btcNotes();if(k==='trades')initAn();if(k==='study')edgeStudy();if(k==='hmavp')hmaVp();window.dispatchEvent(new Event('resize'))}
  btns.forEach(b=>b.onclick=()=>show(b.dataset.tab));
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let DATA=null,started=false;const EXP=new Set();
