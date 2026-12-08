@@ -13,4 +13,5 @@ Rules used (assumptions, not alert rules):
 - VP: the alert's own SL and TP. Stop moves to entry after +1R, target 3R. The 1.5R trail is not modelled.
 - Rows older than the candle window keep their stored result.
 - Pips: JPY pairs and XAGUSD 0.01, XAUUSD and BTCUSD 0.1, others 0.0001.
+- Pips: HMA pips = result in ATR x alert ATR in pips. VP pips = R x risk in pips.
 - Times in the CSVs are Hong Kong time.

@@ -32,7 +32,7 @@ def read_old(path, keyf):
     with open(path, newline="", encoding="utf-8") as f: return {keyf(r): r for r in csv.DictReader(f)}
 # ---------- HMA
 hf = os.path.join(outdir, "hma_signals.csv")
-hcols = ["signal_hkt","symbol","tf","side","price","atr_pips","zone","m30_in_scope","result_ATR_stop1.0","result_ATR_stop1.5","note"]
+hcols = ["signal_hkt","symbol","tf","side","price","atr_pips","zone","m30_in_scope","result_ATR_stop1.0","result_ATR_stop1.5","pips_stop1.0","pips_stop1.5","note"]
 old = read_old(hf, lambda r: (r["signal_hkt"], r["symbol"], r["tf"]))
 def hma_sim(pts, side, entry, atr, stop):
     peak = 0.0
@@ -61,13 +61,14 @@ for r in rows("r_hma"):
             if key in old and old[key]["note"] and not note: note = old[key]["note"]
         elif key in old:
             res1, res15, note = old[key]["result_ATR_stop1.0"], old[key]["result_ATR_stop1.5"], old[key]["note"]
-    old[key] = dict(zip(hcols, [shown, sym, tf, "BUY" if side > 0 else "SELL", price, atrp, zone, scope, res1, res15, note]))
+    pp = lambda v: "" if v == "" else round(float(v) * atrp, 1)   # result in ATR x ATR in pips = pips
+    old[key] = dict(zip(hcols, [shown, sym, tf, "BUY" if side > 0 else "SELL", price, atrp, zone, scope, res1, res15, pp(res1), pp(res15), note]))
 with open(hf, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, hcols); w.writeheader()
     for k in sorted(old): w.writerow(old[k])
 # ---------- VP
 vf = os.path.join(outdir, "vp_signals.csv")
-vcols = ["signal_hkt","symbol","tf","side","setup","entry","sl","tp","risk_pips","zone","cvd","d1","max_run_R","status","closed_hkt","result_R_or_open_R"]
+vcols = ["signal_hkt","symbol","tf","side","setup","entry","sl","tp","risk_pips","zone","cvd","d1","max_run_R","status","closed_hkt","result_R_or_open_R","result_pips"]
 oldv = read_old(vf, lambda r: (r["signal_hkt"], r["symbol"], r["tf"]))
 for r in rows("r_vp"):
     recv, sym, ev, desc = str(r[0]), r[2], str(r[4]), str(r[15])
@@ -90,11 +91,11 @@ for r in rows("r_vp"):
             if peak >= R: stop = 0
         if res is None:
             tt, hi, lo = pts[-1]; res = round(((hi + lo) / 2 - e) * side / R, 2)
-        row += [round(peak / R, 2), status, end, res]
+        row += [round(peak / R, 2), status, end, res, round(res * R / pip(sym), 1)]
     elif key in oldv:
-        o = oldv[key]; row += [o["max_run_R"], o["status"], o["closed_hkt"], o["result_R_or_open_R"]]
+        o = oldv[key]; row += [o["max_run_R"], o["status"], o["closed_hkt"], o["result_R_or_open_R"], o.get("result_pips", "")]
     else:
-        row += ["", "unscored", "", ""]
+        row += ["", "unscored", "", "", ""]
     oldv[key] = dict(zip(vcols, row))
 with open(vf, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, vcols); w.writeheader()
