@@ -129,6 +129,7 @@ details.bn ul{margin:0;padding-left:18px}details.bn li{margin:3px 0}
 <p class="note">Levels marked "Chart label" in the scan files are read off screenshots and are approximate. Alert levels are exact. No result here proves a rule works.</p>
 </section>
 <section id="tab-alerts" data-panel hidden>
+<div id="dr-body"><p class="note">Loading the daily report.</p></div>
 <h2 style="margin-top:0">Alerts <select id="alertDay" aria-label="Choose day"></select> <select id="alertSym" aria-label="Filter by symbol"></select></h2>
 <div class="wrap cards scrolly"><table id="alerts" class="cards"></table></div>
 <p class="note" id="alertMore"></p>
@@ -493,6 +494,34 @@ async function hmaVp(){
 }
 </script>
 <script>
+let _dr=false;
+async function dailyReport(date){
+ const el=document.getElementById('dr-body');
+ try{
+  const idx=await (await fetch('data/reports/index.json?'+Date.now())).json();
+  if(!idx.length){el.innerHTML='';return}
+  if(_dr&&!date)return;_dr=true;
+  const d=date||idx[0];
+  const R=await (await fetch('data/reports/'+d+'.json?'+Date.now())).json();
+  const col=v=>'style="color:'+(v>0?'#4cc38a':v<0?'#ff7b72':'inherit')+';font-weight:600"';
+  const fm=v=>(v>0?'+':'')+v.toFixed(2);
+  let h='<h2 style="margin-top:0">Daily report <select id="drPick" aria-label="Choose report day">'+idx.map(x=>'<option value="'+x+'"'+(x===d?' selected':'')+'>'+x+'</option>').join('')+'</select></h2>';
+  h+='<p class="note">'+esc(R.window_hkt)+' HKT'+(R.partial?' (partial day)':'')+'. Made '+esc(R.generated_hkt)+' HKT.</p>';
+  if(R.headline)h+='<p><b>'+esc(R.headline)+'</b></p>';
+  h+='<div class="wrap"><table><thead><tr><th>Alerts</th><th>Signals</th><th>In profit</th><th>Net</th><th>Status</th></tr></thead><tbody>'+R.tables.map(t=>'<tr><td data-label="Alerts">'+esc(t.name)+'</td><td data-label="Signals">'+t.signals+'</td><td data-label="In profit">'+t.in_profit+'</td><td data-label="Net" '+col(t.net)+'>'+fm(t.net)+' '+esc(t.unit)+'</td><td data-label="Status">'+Object.entries(t.status).map(e=>e[1]+' '+esc(e[0])).join(', ')+'</td></tr>').join('')+'</tbody></table></div>';
+  if(R.why&&R.why.length)h+='<h3>Why</h3><ul>'+R.why.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  if(R.market&&R.market.length)h+='<h3>Market</h3><ul>'+R.market.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  const H=R.health;
+  h+='<h3>Log health</h3><ul><li>Rejected alerts in the last 24 h: '+H.denied_rows_24h+(H.denied_rows_24h?' (receiver token problem)':'')+'</li><li>Last 30m bar row: '+esc(H.last_bar_row_hkt)+' HKT</li><li>CVD+ 4H log: last row '+esc(H.log4h_last_row_hkt||'none')+' HKT'+(H.log4h_stale?' (no rows for over 12 hours, check the CVD+ 4H alerts)':'')+'</li></ul>';
+  h+=R.tables.map(t=>'<details class="bn"><summary>'+esc(t.name)+' trades ('+t.signals+')</summary><div class="wrap"><table><thead><tr><th>Time (HK)</th><th>Symbol</th><th>Side</th><th>Result</th><th>Status</th></tr></thead><tbody>'+t.trades.map(x=>'<tr><td data-label="Time">'+esc(x.time)+'</td><td data-label="Symbol">'+esc(x.symbol)+'</td><td data-label="Side">'+esc(x.side)+'</td><td data-label="Result" '+col(x.result)+'>'+fm(x.result)+' '+esc(t.unit)+'</td><td data-label="Status">'+esc(x.status)+'</td></tr>').join('')+'</tbody></table></div></details>').join('');
+  if(R.sources&&R.sources.length)h+='<p class="note">Sources: '+R.sources.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>').join(', ')+'</p>';
+  h+='<p class="note">'+esc(R.method)+'</p><hr>';
+  el.innerHTML=h;
+  document.getElementById('drPick').onchange=e=>dailyReport(e.target.value);
+ }catch(e){el.innerHTML='<p class="note">Daily report not available yet.</p>'}
+}
+</script>
+<script>
 (function(){
  const btns=[...document.querySelectorAll('.tabs button')];
  const KEYS=btns.map(b=>b.dataset.tab);
@@ -500,7 +529,7 @@ async function hmaVp(){
   document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.id!=='tab-'+k);
   btns.forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-selected',on?'true':'false');if(on)b.scrollIntoView({block:'nearest',inline:'center'})});
   try{history.replaceState(null,'',k==='bias'?location.pathname+location.search:'#'+k)}catch(e){}
-  if(k==='4h')init4h();if(k==='btc')btcNotes();if(k==='trades')initAn();if(k==='study')edgeStudy();if(k==='hmavp')hmaVp();window.dispatchEvent(new Event('resize'))}
+  if(k==='4h')init4h();if(k==='btc')btcNotes();if(k==='trades')initAn();if(k==='study')edgeStudy();if(k==='hmavp')hmaVp();if(k==='alerts')dailyReport();window.dispatchEvent(new Event('resize'))}
  btns.forEach(b=>b.onclick=()=>show(b.dataset.tab));
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let DATA=null,started=false;const EXP=new Set();
