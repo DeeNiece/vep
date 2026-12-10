@@ -1,18 +1,19 @@
 {
  "date": "2026-12-09",
- "window_hkt": "2026-12-09 00:00 to 13:00",
- "partial": true,
- "generated_hkt": "2026-12-09 15:56",
- "headline": "M30 alerts lost money on a range day before the Fed. The 2H and 4H HMA signals are all in profit.",
+ "window_hkt": "2026-12-09 00:00 to 24:00",
+ "partial": false,
+ "generated_hkt": "2026-12-10 09:21",
+ "headline": "9 Dec was a losing day for M30 alerts (HMA M30 -14.9 ATR, VP M30 -4.8 R). The 2H and 4H HMA signals made +2.8 ATR.",
  "why": [
-  "Most losing M30 HMA and VP signals were sells on yen crosses and USDJPY in a session where the yen weakened (GBPJPY up about 90 pips from midnight).",
-  "EURUSD, USDCHF, USDCAD and gold stayed in tight ranges, which gives repeated small stop-outs.",
-  "Most tier alerts are still open and close to flat."
+  "Most M30 HMA and VP losses were sells on yen crosses and USDJPY while the yen weakened through the Asian and London sessions. 18 of 24 M30 HMA trades were stopped by the trail, many at -0.9 to -1.5 ATR.",
+  "VP M30 had 15 stops and only 3 target hits (GBPJPY 10:00 buy, BTCUSD 12:00 buy, GBPJPY 14:00 buy). The buys on yen crosses were the ones that worked.",
+  "The 2H and 4H HMA signals held up: 7 of 8 in profit, with fewer, larger moves and wider stops.",
+  "Tier 2 was slightly positive (+1.0 R) and Tier 3 slightly negative (-4.0 R), mostly small break-even exits and stops."
  ],
  "market": [
-  "The Fed decision is due at 2 pm Eastern on 9 Dec, which is 03:00 HKT on 10 Dec, with the press conference at 2:30 pm Eastern.",
-  "CME FedWatch priced about a 95% chance of a 25 bp hike as of 8 Dec (range 3.75% to 4.00%). Read from stored copies of the pages, so check the live numbers.",
-  "Keep new M30 entries clear of the announcement."
+  "The Fed decision was due at 2 pm Eastern on 9 Dec, which is 03:00 HKT on 10 Dec. I could not confirm the decision itself, so it is not stated here. Pre-meeting pricing was about a 95% chance of a 25 bp hike (stored copies of the pages, so check live).",
+  "The 30m candles show a sharp move around 03:00 HKT: USDJPY spiked to 161.68 then fell back to about 160.8, gold jumped from about 3,770 to 3,850, and BTC rallied to about 51,000. EURUSD dipped to 1.0814 then rose to about 1.0897.",
+  "Alerts that were still open at 03:00 HKT carried that spike. That is part of why the open results moved."
  ],
  "sources": [
   {
@@ -28,13 +29,12 @@
   {
    "name": "HMA M30",
    "unit": "ATR",
-   "signals": 11,
-   "in_profit": 2,
-   "net": -10.0,
+   "signals": 24,
+   "in_profit": 8,
+   "net": -14.94,
    "status": {
-    "trail": 9,
-    "open": 1,
-    "be": 1
+    "trail": 18,
+    "be": 6
    },
    "trades": [
     {
@@ -48,8 +48,8 @@
      "time": "00:30",
      "symbol": "USDCAD",
      "side": "SELL",
-     "result": 0.57,
-     "status": "open"
+     "result": 0.19,
+     "status": "be"
     },
     {
      "time": "01:00",
@@ -113,65 +113,180 @@
      "side": "SELL",
      "result": -1.08,
      "status": "trail"
+    },
+    {
+     "time": "13:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 1.3,
+     "status": "trail"
+    },
+    {
+     "time": "14:00",
+     "symbol": "EURUSD",
+     "side": "SELL",
+     "result": 0.34,
+     "status": "be"
+    },
+    {
+     "time": "14:30",
+     "symbol": "AUDUSD",
+     "side": "SELL",
+     "result": 0.33,
+     "status": "be"
+    },
+    {
+     "time": "15:00",
+     "symbol": "USDCHF",
+     "side": "BUY",
+     "result": -0.67,
+     "status": "trail"
+    },
+    {
+     "time": "15:00",
+     "symbol": "USDCAD",
+     "side": "BUY",
+     "result": -0.59,
+     "status": "trail"
+    },
+    {
+     "time": "15:00",
+     "symbol": "XAUUSD",
+     "side": "SELL",
+     "result": -1.21,
+     "status": "trail"
+    },
+    {
+     "time": "15:30",
+     "symbol": "XAGUSD",
+     "side": "SELL",
+     "result": -1.25,
+     "status": "trail"
+    },
+    {
+     "time": "17:00",
+     "symbol": "EURUSD",
+     "side": "BUY",
+     "result": 0.32,
+     "status": "be"
+    },
+    {
+     "time": "17:30",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": -1.47,
+     "status": "trail"
+    },
+    {
+     "time": "19:00",
+     "symbol": "CADJPY",
+     "side": "SELL",
+     "result": -1.1,
+     "status": "trail"
+    },
+    {
+     "time": "19:30",
+     "symbol": "AUDJPY",
+     "side": "SELL",
+     "result": -1.3,
+     "status": "trail"
+    },
+    {
+     "time": "21:00",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": 0.56,
+     "status": "trail"
+    },
+    {
+     "time": "23:00",
+     "symbol": "CADJPY",
+     "side": "SELL",
+     "result": 0.18,
+     "status": "be"
     }
    ]
   },
   {
    "name": "HMA 2H and 4H",
    "unit": "ATR",
-   "signals": 5,
-   "in_profit": 5,
-   "net": 3.18,
+   "signals": 8,
+   "in_profit": 7,
+   "net": 2.77,
    "status": {
-    "open": 5
+    "trail": 5,
+    "be": 3
    },
    "trades": [
     {
      "time": "02:00",
      "symbol": "AUDJPY",
      "side": "BUY",
-     "result": 1.23,
-     "status": "open"
+     "result": 1.1,
+     "status": "trail"
     },
     {
      "time": "02:00",
      "symbol": "USDJPY",
      "side": "BUY",
-     "result": 0.76,
-     "status": "open"
+     "result": 1.5,
+     "status": "trail"
     },
     {
      "time": "04:00",
      "symbol": "USDCAD",
      "side": "SELL",
-     "result": 0.28,
-     "status": "open"
+     "result": -0.89,
+     "status": "trail"
     },
     {
      "time": "06:00",
      "symbol": "AUDUSD",
      "side": "BUY",
-     "result": 0.6,
-     "status": "open"
+     "result": 0.1,
+     "status": "be"
     },
     {
      "time": "10:00",
      "symbol": "CADJPY",
      "side": "BUY",
-     "result": 0.31,
-     "status": "open"
+     "result": 0.15,
+     "status": "trail"
+    },
+    {
+     "time": "18:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 0.14,
+     "status": "be"
+    },
+    {
+     "time": "19:00",
+     "symbol": "XAUUSD",
+     "side": "BUY",
+     "result": 0.01,
+     "status": "be"
+    },
+    {
+     "time": "21:00",
+     "symbol": "XAGUSD",
+     "side": "BUY",
+     "result": 0.66,
+     "status": "trail"
     }
    ]
   },
   {
    "name": "VP M30",
    "unit": "R",
-   "signals": 12,
+   "signals": 24,
    "in_profit": 4,
-   "net": -5.78,
+   "net": -4.77,
    "status": {
-    "stop": 6,
-    "open": 6
+    "stop": 15,
+    "target": 3,
+    "be": 5,
+    "open": 1
    },
    "trades": [
     {
@@ -199,8 +314,8 @@
      "time": "10:00",
      "symbol": "GBPJPY",
      "side": "BUY",
-     "result": 0.05,
-     "status": "open"
+     "result": 3.0,
+     "status": "target"
     },
     {
      "time": "10:00",
@@ -213,8 +328,8 @@
      "time": "10:00",
      "symbol": "GBPUSD",
      "side": "BUY",
-     "result": -0.25,
-     "status": "open"
+     "result": -1,
+     "status": "stop"
     },
     {
      "time": "11:00",
@@ -234,28 +349,112 @@
      "time": "12:00",
      "symbol": "BTCUSD",
      "side": "BUY",
-     "result": 0.12,
-     "status": "open"
+     "result": 3.0,
+     "status": "target"
     },
     {
      "time": "12:30",
      "symbol": "CADJPY",
      "side": "BUY",
-     "result": 0.04,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "12:30",
      "symbol": "USDCAD",
      "side": "BUY",
-     "result": -0.08,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "13:00",
      "symbol": "XAUUSD",
      "side": "SELL",
-     "result": 0.34,
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "14:00",
+     "symbol": "USDCAD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "14:00",
+     "symbol": "GBPJPY",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "14:30",
+     "symbol": "XAUUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "14:30",
+     "symbol": "XAGUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "15:00",
+     "symbol": "AUDUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "15:30",
+     "symbol": "EURUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "16:30",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "18:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "18:30",
+     "symbol": "XAUUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "19:30",
+     "symbol": "AUDUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "23:00",
+     "symbol": "EURUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "23:00",
+     "symbol": "CADJPY",
+     "side": "SELL",
+     "result": 1.23,
      "status": "open"
     }
    ]
@@ -263,45 +462,54 @@
   {
    "name": "VP 2H and 4H",
    "unit": "R",
-   "signals": 3,
-   "in_profit": 2,
-   "net": 0.34,
+   "signals": 4,
+   "in_profit": 0,
+   "net": -3,
    "status": {
-    "open": 3
+    "be": 1,
+    "stop": 3
    },
    "trades": [
     {
      "time": "00:00",
      "symbol": "USDCAD",
      "side": "SELL",
-     "result": 0.46,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "02:00",
      "symbol": "USDCAD",
      "side": "SELL",
-     "result": 0.1,
-     "status": "open"
+     "result": -1,
+     "status": "stop"
     },
     {
      "time": "12:00",
      "symbol": "GBPJPY",
      "side": "SELL",
-     "result": -0.22,
-     "status": "open"
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "18:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
     }
    ]
   },
   {
    "name": "Tier 2 M30",
    "unit": "R",
-   "signals": 7,
-   "in_profit": 5,
-   "net": -0.51,
+   "signals": 14,
+   "in_profit": 2,
+   "net": 1.0,
    "status": {
-    "stop": 1,
-    "open": 6
+    "stop": 5,
+    "be": 7,
+    "target": 2
    },
    "trades": [
     {
@@ -315,63 +523,113 @@
      "time": "00:00",
      "symbol": "GBPUSD",
      "side": "BUY",
-     "result": 0.25,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "06:30",
      "symbol": "BTCUSD",
      "side": "BUY",
-     "result": 0.1,
-     "status": "open"
+     "result": 3.0,
+     "status": "target"
     },
     {
      "time": "10:30",
      "symbol": "EURUSD",
      "side": "SELL",
-     "result": 0.06,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "10:30",
      "symbol": "EURUSD",
      "side": "SELL",
-     "result": 0.06,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "11:30",
      "symbol": "EURUSD",
      "side": "SELL",
-     "result": 0.2,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "13:00",
      "symbol": "USDCHF",
      "side": "SELL",
-     "result": -0.18,
-     "status": "open"
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "14:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "14:30",
+     "symbol": "XAUUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "15:30",
+     "symbol": "GBPUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "15:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "16:00",
+     "symbol": "GBPUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "16:30",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "19:00",
+     "symbol": "EURUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
     }
    ]
   },
   {
    "name": "Tier 3 M30",
    "unit": "R",
-   "signals": 15,
-   "in_profit": 8,
-   "net": -0.2,
+   "signals": 32,
+   "in_profit": 4,
+   "net": -4.01,
    "status": {
-    "open": 13,
-    "stop": 2
+    "be": 12,
+    "stop": 16,
+    "target": 4
    },
    "trades": [
     {
      "time": "00:00",
      "symbol": "GBPUSD",
      "side": "BUY",
-     "result": 0.73,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "06:30",
@@ -384,22 +642,22 @@
      "time": "08:00",
      "symbol": "BTCUSD",
      "side": "SELL",
-     "result": -0.21,
-     "status": "open"
+     "result": -1,
+     "status": "stop"
     },
     {
      "time": "08:30",
      "symbol": "EURUSD",
      "side": "SELL",
-     "result": -0.07,
-     "status": "open"
+     "result": -1,
+     "status": "stop"
     },
     {
      "time": "09:00",
      "symbol": "USDCAD",
      "side": "SELL",
-     "result": 0.44,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "09:30",
@@ -412,71 +670,190 @@
      "time": "09:30",
      "symbol": "USDCHF",
      "side": "SELL",
-     "result": 0.22,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "10:00",
      "symbol": "USDCHF",
      "side": "SELL",
-     "result": 0.23,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "10:00",
      "symbol": "USDCAD",
      "side": "SELL",
-     "result": 0.43,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "10:00",
      "symbol": "BTCUSD",
      "side": "BUY",
-     "result": 0.01,
-     "status": "open"
+     "result": 3.0,
+     "status": "target"
     },
     {
      "time": "10:00",
      "symbol": "EURUSD",
      "side": "BUY",
-     "result": -0.14,
-     "status": "open"
+     "result": -1,
+     "status": "stop"
     },
     {
      "time": "10:30",
      "symbol": "BTCUSD",
      "side": "SELL",
-     "result": -0.21,
-     "status": "open"
+     "result": -1,
+     "status": "stop"
     },
     {
      "time": "11:30",
      "symbol": "XAUUSD",
      "side": "BUY",
-     "result": 0.43,
-     "status": "open"
+     "result": 0,
+     "status": "be"
     },
     {
      "time": "12:00",
      "symbol": "EURUSD",
      "side": "SELL",
-     "result": -0.07,
-     "status": "open"
+     "result": -1,
+     "status": "stop"
     },
     {
      "time": "13:00",
      "symbol": "BTCUSD",
      "side": "BUY",
-     "result": 0.01,
-     "status": "open"
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "13:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "14:00",
+     "symbol": "XAUUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "14:00",
+     "symbol": "XAGUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "14:00",
+     "symbol": "EURUSD",
+     "side": "SELL",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "14:00",
+     "symbol": "GBPUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "15:00",
+     "symbol": "XAGUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "15:00",
+     "symbol": "XAUUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "15:30",
+     "symbol": "USDCAD",
+     "side": "BUY",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "15:30",
+     "symbol": "USDCHF",
+     "side": "BUY",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "16:30",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "17:00",
+     "symbol": "EURUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "17:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "17:00",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "19:30",
+     "symbol": "EURUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "21:00",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "21:30",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "23:00",
+     "symbol": "USDCAD",
+     "side": "BUY",
+     "result": 2.99,
+     "status": "target"
     }
    ]
   }
  ],
  "health": {
   "denied_rows_24h": 0,
-  "last_bar_row_hkt": "2026-12-09 13:00",
+  "last_bar_row_hkt": "2026-12-10 09:00",
   "log4h_last_row_hkt": "2026-12-07 22:00",
   "log4h_stale": true,
   "unscored_signals": 0
