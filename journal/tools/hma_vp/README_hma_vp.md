@@ -15,3 +15,6 @@ Rules used (assumptions, not alert rules):
 - Pips: JPY pairs and XAGUSD 0.01, XAUUSD and BTCUSD 0.1, others 0.0001.
 - Pips: HMA pips = result in ATR x alert ATR in pips. VP pips = R x risk in pips.
 - Times in the CSVs are Hong Kong time.
+
+## Candle cache (added 10 Dec)
+`journal/data/candles_cache.json` holds the 30m highs and lows already fetched. The nightly run only fetches the last 60 bars per symbol from TradingView (ohlcv, interval 30m, count 60), writes them as NEW.json, runs `merge_candles.py journal/data/candles_cache.json NEW.json`, then passes the cache to score_hma_vp.py and daily_report.py as the candles file. A symbol that is new to the cache needs count 200 once.
