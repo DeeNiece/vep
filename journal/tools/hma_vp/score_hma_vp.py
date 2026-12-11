@@ -79,6 +79,51 @@ for r in hma_rows:
 with open(hf, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, hcols); w.writeheader()
     for k in sorted(old): w.writerow(old[k])
+# ---------- HMA+CVD (MA+HMA+CVD indicator, tab r_hmacvd; scored from 11 Dec 13:30 HKT)
+cf = os.path.join(outdir, "hmacvd_signals.csv")
+ccols = ["signal_hkt","symbol","tf","side","price","atr_pips","delay_bars","scored","result_ATR","pips","status","note"]
+oldc = read_old(cf, lambda r: (r["signal_hkt"], r["symbol"], r["tf"], r["side"]))
+def atr_map(tab):
+    m = {}
+    if tab in wb.sheetnames:
+        for r in rows(tab):
+            try: m[(r[2], int(round(ts(str(r[0])) / 1800)))] = float(r[11])
+            except Exception: pass
+    return m
+ATRM = {"30": atr_map("r_bars30"), "120": atr_map("r_bars2h"), "240": atr_map("r_bars4h")}   # the VEPS ATR for the same bar
+CSTART = "2026-12-11T05:30"        # 13:30 HKT
+crows = rows("r_hmacvd") if "r_hmacvd" in wb.sheetnames else []
+for r in crows:
+    recv, sym, tf, ev = str(r[0]), r[2], str(int(float(r[3]))), str(r[4])
+    if recv[:16] < CSTART or ("BUY" not in ev and "SELL" not in ev): continue     # MA cross and plain HMA rows are not scored
+    t = ts(recv); side = 1 if "BUY" in ev else -1; price = float(r[5])
+    shown = hk(int(round(t / 1800)) * 1800)
+    dm = re.search(r"(\d+) bars? after the turn", str(r[15] or "")); delay = dm.group(1) if dm else ""
+    key = (shown, sym, tf, "BUY" if side > 0 else "SELL")
+    bk = int(round(t / 1800)); atrp = ATRM.get(tf, {}).get((sym, bk)); atr_note = ""
+    if not atrp:      # the bar-close row for this bar is missing: use the closest earlier ATR from the last 2 hours
+        for back in range(1, 5):
+            atrp = ATRM.get(tf, {}).get((sym, bk - back))
+            if atrp: atr_note = "ATR from %d bar(s) earlier" % back; break
+    scope = "yes" if tf in ("30", "120", "240") and atrp else "no"
+    note = "2H" if tf == "120" else ("4H" if tf == "240" else "")
+    if atr_note: note = (note + "; " if note else "") + atr_note
+    if not atrp: note = "no ATR in the sheet for this bar"
+    if tf == "240" and any(str(q[2]) == sym and str(int(float(q[3]))) == "120" and abs(ts(str(q[0])) - t) < 120 and (("BUY" in str(q[4])) == (side > 0)) for q in crows):
+        scope = "no"; note = "same alert as the 2H row"
+    res = pips = status = ""
+    if scope == "yes":
+        pts = window(sym, int(t // 1800) * 1800)
+        if pts:
+            a = atrp * pip(sym)
+            v, status = hma_sim(pts, side, price, a, pip(sym))
+            res = round(v, 2); pips = round(v * atrp, 1)
+        elif key in oldc:
+            res, pips, status = oldc[key]["result_ATR"], oldc[key]["pips"], oldc[key]["status"]
+    oldc[key] = dict(zip(ccols, [shown, sym, tf, key[3], price, atrp or "", delay, scope, res, pips, status, note]))
+with open(cf, "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, ccols); w.writeheader()
+    for k in sorted(oldc): w.writerow(oldc[k])
 # ---------- VP
 vf = os.path.join(outdir, "vp_signals.csv")
 vcols = ["signal_hkt","symbol","tf","side","setup","entry","sl","tp","risk_pips","zone","cvd","d1","max_run_R","status","closed_hkt","result_R_or_open_R","result_pips"]
@@ -113,4 +158,4 @@ for r in rows("r_vp"):
 with open(vf, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, vcols); w.writeheader()
     for k in sorted(oldv): w.writerow(oldv[k])
-print("HMA rows", len(old), "VP rows", len(oldv))
+print("HMA rows", len(old), "HMA+CVD rows", len(oldc), "VP rows", len(oldv))

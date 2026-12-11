@@ -18,3 +18,14 @@ Rules used (assumptions, not alert rules):
 
 ## Candle cache (added 10 Dec)
 `journal/data/candles_cache.json` holds the 30m highs and lows already fetched. The nightly run only fetches the last 60 bars per symbol from TradingView (ohlcv, interval 30m, count 60), writes them as NEW.json, runs `merge_candles.py journal/data/candles_cache.json NEW.json`, then passes the cache to score_hma_vp.py and daily_report.py as the candles file. A symbol that is new to the cache needs count 200 once.
+
+
+## HMA + CVD (hmacvd_signals.csv)
+
+Source: the sheet tab `r_hmacvd`, filled by the MA+HMA+CVD indicator (events "HMA+CVD BUY" and "HMA+CVD SELL"). The MA cross and plain HMA rows in that tab are logged but not scored.
+- Scored from 11 Dec 2026 13:30 HK onwards.
+- Same rule as the HMA table: stop 2 ATR, target 3 ATR, 1.5 ATR live trailing stop, break-even (+2 pips after +1 ATR), 30m wicks.
+- The alert has no ATR, so the ATR comes from the VEPS bar-close row of the same symbol and bar (`r_bars30`, `r_bars2h`, `r_bars4h`). If that row is missing, the closest earlier ATR within 2 hours is used and the note says so.
+- `delay_bars` is how many bars after the HMA turn the CVD agreed (0 = on the turn bar).
+- The same signal received twice is counted once. A 4H row at the same time as a 2H row is not counted again.
+- `daily_report.py` scores the same rows into the report tables "HMA+CVD M30" and "HMA+CVD 2H and 4H".

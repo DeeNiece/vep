@@ -1,0 +1,7 @@
+signal_hkt,symbol,tf,side,price,atr_pips,delay_bars,scored,result_ATR,pips,status,note
+2026-12-11 13:30,XAGUSD,30,BUY,42.797,32.6,0,yes,0.44,14.3,open,
+2026-12-11 14:30,AUDUSD,30,BUY,0.64924,8.1,0,yes,0.32,2.6,open,
+2026-12-11 14:30,CADJPY,30,SELL,112.111,9.8,0,yes,0.39,3.8,open,ATR from 2 bar(s) earlier
+2026-12-11 14:30,GBPJPY,30,SELL,208.472,17.4,0,yes,0.33,5.8,open,
+2026-12-11 14:30,USDJPY,30,SELL,161.462,11.4,0,yes,0.43,4.9,open,
+2026-12-11 15:00,USDCAD,30,SELL,1.44022,9.1,0,yes,-0.14,-1.2,open,
