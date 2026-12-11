@@ -11,18 +11,11 @@
   "From the 30m candles over the HK day: EURUSD about 1.0879 to 1.0793, GBPUSD 1.3046 to 1.2947, BTCUSD 50,700 to 47,450."
  ],
  "market": [
-  "USD: Fed raised the target range 25 bp to 4.00-4.25% (second hike this year) at 03:00 HKT, as forecast, vote 12-0 (stored page). November CPI at 21:30 HKT was all as expected: 3.7% y/y, -0.1% m/m, core 2.9% y/y, core 0.2% m/m. Jobless claims 193K vs 191K forecast. EURUSD, GBPUSD and AUDUSD fell from that half hour into midnight.",
-  "EUR: no high-impact release and no ECB decision. Germany final November CPI came out at 15:00 HKT (medium impact), index 125.9 vs 126.4 before.",
-  "GBP: no high-impact release. RICS house price balance for November was -41 vs -38 forecast (08:01 HKT, medium impact).",
-  "JPY: no high-impact release. Only weekly foreign investment flows (07:50 HKT).",
-  "CHF: SNB held its policy rate at 0% at 16:30 HKT, as forecast (stored page).",
-  "CAD: no Canadian release on the calendar this HK day.",
-  "AUD and NZD: nothing high-impact in the HK day.",
-  "Gold: XAUUSD ranged 3,718 to 3,854 over the HK day (low 03:00, high 05:00). It dipped about $55 in the first 30 minutes after the Fed hike, then recovered during Chair Warsh's press conference. US gold futures closed up about 2% and silver about 4% on the day. Kitco's read: the hike was already priced in, and the dot plot pointing to more hikes in 2027 added no new pressure. FXStreet: Treasury yields and the dollar rose after the decision, which capped gold (both stored pages).",
-  "BTC: BTCUSD ranged 47,145 to 51,046 over the HK day (high 01:00, low 23:30). I did not find a verified news driver for the 10 Dec swings. Background from 8 Dec (stored page): fears about cryptography after AI findings, about $1.8B of net outflows from US spot Bitcoin ETFs in the last week ($7.78B over six weeks), $9.24B of liquidations, and the Fear and Greed Index at 3 (extreme fear).",
-  "Next 24 hours (HKT, 11 Dec): US monthly budget statement 03:00; New Zealand Business PMI 05:30; UK October GDP 15:00 (forecast +0.1% m/m, previous +0.2%) with industrial and services output.",
-  "Coming up: BoE decision 17 Dec 20:00 (forecast hold at 4.00%); ECB decision 17 Dec 21:15 (forecast main rate 2.90%); BoJ decision 18 Dec about 10:30 (forecast 1.50%). Keep M30 entries clear of these times.",
-  "Other news: I did not find a verified high-impact headline outside the calendar for this day."
+  "Central banks and data: Fed raised its range 25 bp to 4.00-4.25% at 03:00 HKT, vote 12-0, with a dot plot pointing to more hikes in 2027. US November CPI at 21:30 HKT was as expected (3.7% y/y, core 2.9%). SNB held at 0% at 16:30 HKT. Nothing major for EUR, GBP, JPY, CAD, AUD or NZD.",
+  "Gold: ranged 3,718 to 3,854. It dipped about $55 after the Fed hike, then recovered during Warsh's press conference and closed about 2% higher. Kitco says the hike was already priced in (stored pages).",
+  "BTC: ranged 47,145 to 51,046. No verified news driver found for the day. Background from 8 Dec: ETF outflows, liquidations and extreme fear (stored page).",
+  "Other major news: none found for this day.",
+  "Next 24 hours (HKT): US budget statement 03:00, NZ Business PMI 05:30, UK October GDP 15:00. Coming up: BoE 17 Dec 20:00, ECB 17 Dec 21:15, BoJ 18 Dec about 10:30."
  ],
  "sources": [
   {
