@@ -58,7 +58,7 @@ def levels(d):
     return [float(g(k).group(1)) if g(k) else None for k in ("Entry", "(?:PSL|SL)", "(?:PTP|TP)")]
 def hk(r): return (utc(r[0]) + HK).strftime("%H:%M")
 cats = collections.OrderedDict((k, dict(unit=u, trades=[])) for k, u in [
-    ("HMA M30", "ATR"), ("HMA 2H and 4H", "ATR"), ("VP M30", "R"), ("VP 2H and 4H", "R"),
+    ("HMA M30", "ATR"), ("HMA 2H and 4H", "ATR"), ("HMA+CVD M30", "ATR"), ("HMA+CVD 2H and 4H", "ATR"), ("VP M30", "R"), ("VP 2H and 4H", "R"),
     ("Tier 1 M30", "R"), ("Tier 2 M30", "R"), ("Tier 3 M30", "R")])
 unscored = 0; seen = set()
 def add(cat, r, sym, side, v, st):
@@ -74,6 +74,29 @@ for r in rows("r_hma"):
     if not p: unscored += 1; continue
     v, st = hma_sim(p, side, float(r[5]), float(r[12]) * pip(sym), pip(sym))
     add("HMA M30" if tf == 30 else "HMA 2H and 4H", r, sym, side, v, st)
+def atr_map(tab):
+    m = {}
+    for r in rows(tab):
+        try: m[(r[2], int(round((utc(r[0]) - dt.datetime(1970, 1, 1)).total_seconds() / 1800)))] = float(r[11])
+        except Exception: pass
+    return m
+ATRM = {30: atr_map("r_bars30"), 120: atr_map("r_bars2h"), 240: atr_map("r_bars4h")}
+cvd_rows = rows("r_hmacvd") if "r_hmacvd" in wb.sheetnames else []
+cseen = set()
+for r in cvd_rows:
+    t = utc(r[0]); ev = str(r[4])
+    if not (start <= t < end) or ("BUY" not in ev and "SELL" not in ev): continue
+    sym, tf, side = r[2], int(float(r[3])), (1 if "BUY" in ev else -1)
+    key = (sym, hk(r), side, tf)
+    if key in cseen: continue                    # the same signal received twice
+    cseen.add(key)
+    if tf == 240 and (sym, hk(r), side, 120) in cseen: continue      # same alert as the 2H row
+    bk = int(round((t - dt.datetime(1970, 1, 1)).total_seconds() / 1800))
+    atrp = next((ATRM[tf][(sym, bk - b)] for b in range(0, 5) if (sym, bk - b) in ATRM.get(tf, {})), None)   # missing bar-close row: closest earlier ATR (2 hours at most)
+    p = pts_for(sym, t)
+    if not p or not atrp: unscored += 1; continue
+    v, st = hma_sim(p, side, float(r[5]), atrp * pip(sym), pip(sym))
+    add("HMA+CVD M30" if tf == 30 else "HMA+CVD 2H and 4H", r, sym, side, v, st)
 for n, label in (("r_vp", "VP"), ("r_signals30", "Tier")):
     for r in rows(n):
         t = utc(r[0])
