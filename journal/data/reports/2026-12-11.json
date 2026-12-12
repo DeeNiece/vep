@@ -2,12 +2,12 @@
  "date": "2026-12-11",
  "window_hkt": "2026-12-11 00:00 to 24:00",
  "partial": false,
- "generated_hkt": "2026-12-12 00:12",
+ "generated_hkt": "2026-12-12 13:26",
  "headline": "Short timeframes worked and 2H/4H lost: Tier 3 M30 made +20.4R and HMA M30 +13.78 ATR, while HMA 2H and 4H lost 9.75 ATR.",
  "why": [
   "Tier 3 M30 made +20.4R over 23 signals (19 sells +16.4R). USDCAD was best at +8.45R. 11 trades are still open, so results are floating.",
   "HMA M30 made +13.78 ATR over 25 signals (16 in profit): buys +9.45, sells +4.33. XAGUSD, GBPUSD and XAUUSD led, CADJPY was weakest at -3.46.",
-  "HMA+CVD M30 shows +21.23 ATR over 18 signals. One of them (AUDUSD 13:00 buy, +3.00) is before the 13:30 start; without it, +18.23 over 17.",
+  "HMA+CVD M30 shows +18.23 ATR over 17 signals, scored from 13:30 HKT on 11 Dec. 12 of them were in profit.",
   "2H and 4H lost: HMA -9.75 ATR (2 of 12 in profit), HMA+CVD -7.89 ATR (1 of 9). VP lost on M30 (-3.52R) and on 2H and 4H (-2.74R)."
  ],
  "market": [
@@ -331,12 +331,12 @@
   {
    "name": "HMA+CVD M30",
    "unit": "ATR",
-   "signals": 18,
-   "in_profit": 13,
-   "net": 21.23,
+   "signals": 17,
+   "in_profit": 12,
+   "net": 18.23,
    "status": {
     "be": 2,
-    "target": 7,
+    "target": 6,
     "trail": 5,
     "open": 4
    },
@@ -407,13 +407,6 @@
     {
      "time": "13:30",
      "symbol": "XAGUSD",
-     "side": "BUY",
-     "result": 3.0,
-     "status": "target"
-    },
-    {
-     "time": "13:00",
-     "symbol": "AUDUSD",
      "side": "BUY",
      "result": 3.0,
      "status": "target"
@@ -959,8 +952,8 @@
   }
  ],
  "health": {
-  "denied_rows_24h": 80,
-  "last_bar_row_hkt": "2026-12-12 00:00",
+  "denied_rows_24h": 1,
+  "last_bar_row_hkt": "2026-12-12 13:00",
   "log4h_last_row_hkt": "2026-12-07 22:00",
   "log4h_stale": true,
   "unscored_signals": 0
