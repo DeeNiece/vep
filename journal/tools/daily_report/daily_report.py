@@ -86,6 +86,7 @@ cseen = set()
 for r in cvd_rows:
     t = utc(r[0]); ev = str(r[4])
     if not (start <= t < end) or ("BUY" not in ev and "SELL" not in ev): continue
+    if t < dt.datetime(2026, 12, 11, 5, 30): continue                # HMA+CVD scoring starts at 13:30 HKT on 11 Dec, as on the journal tab
     sym, tf, side = r[2], int(float(r[3])), (1 if "BUY" in ev else -1)
     key = (sym, hk(r), side, tf)
     if key in cseen: continue                    # the same signal received twice
@@ -121,7 +122,7 @@ for k, c in cats.items():
                        net=round(sum(x["result"] for x in T), 2), status=dict(collections.Counter(x["status"] for x in T)), trades=T))
 # health
 now = max(utc(r[0]) for r in rows("r_bars30"))
-errs = [r for r in rows("errors") if utc(r[0]) >= now - dt.timedelta(hours=24) and str(r[1]).startswith("denied")]
+errs = [r for r in rows("errors") if utc(r[0]) >= now - dt.timedelta(hours=24) and str(r[1]).startswith("denied") and not (len(r) > 3 and str(r[3]) == "replayed")]   # rows already moved back by replayErrors are not a live problem
 l4 = rows("r_log4h"); l4last = utc(l4[-1][0]) if l4 else None
 health = dict(denied_rows_24h=len(errs), last_bar_row_hkt=(now + HK).strftime("%Y-%m-%d %H:%M"),
               log4h_last_row_hkt=(l4last + HK).strftime("%Y-%m-%d %H:%M") if l4last else None,
