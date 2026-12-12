@@ -1,0 +1,196 @@
+{
+ "date": "2026-12-12",
+ "window_hkt": "2026-12-12 00:00 to 23:01",
+ "partial": true,
+ "generated_hkt": "2026-12-13 00:13",
+ "headline": "Quiet Saturday: HMA+CVD made +6.23 ATR over 9 signals and HMA lost 0.92 ATR over 5 (data to 23:00 HKT).",
+ "why": [
+  "HMA+CVD M30 made +4.56 ATR over 8 signals (5 in profit). A BTCUSD buy at 06:30 hit target (+3.00) and the 18:30 BTCUSD buy was floating +2.12.",
+  "BTCUSD sells failed: HMA at 16:00 lost 0.97 ATR and HMA+CVD at 05:00 lost 1.18 ATR. An early HMA buy at 01:30 also lost 0.65.",
+  "Most trades are still open (10 of 14). The FX and silver ones are floating over the weekend. There were no VP or tier alerts."
+ ],
+ "market": [
+  "Central banks and data: no major central bank decision or high-impact release (weekend).",
+  "Gold: ranged 3,691 to 3,732 before the weekend close, low around 00:00 and high around 05:30 HKT. A stored page links Friday's rise to a softer dollar and lower US yields.",
+  "BTC: ranged 46,358 to 48,198, low around 05:00 and high around 22:00 HKT (candles to about 23:00). No verified reason found for the rise.",
+  "Other major news: US stocks ended Friday mixed (S&P 500 +0.28%, Nasdaq +1.09%, Dow -0.31%). Worries over AI financing had the S&P 500 on track for a weekly loss of more than 2% early Friday (stored pages).",
+  "Next 24 hours (HKT): no high-impact events (weekend). Coming up: BoE 17 Dec 20:00, ECB 17 Dec 21:15, BoJ 18 Dec about 10:30."
+ ],
+ "sources": [
+  {
+   "title": "TradingView economic calendar",
+   "url": "https://www.tradingview.com/economic-calendar/"
+  },
+  {
+   "title": "Rio Times: tech stocks and gold rebound, 12 Dec",
+   "url": "https://www.riotimesonline.com/global-economy-briefing-december-12-2026"
+  },
+  {
+   "title": "FinancialMarkets.com: Saturday Review, 12 Dec",
+   "url": "https://www.financialmarkets.com/article/financial-market-news-saturday-review-0194"
+  },
+  {
+   "title": "Cryptonomist: bitcoin daily trend, 12 Dec",
+   "url": "https://en.cryptonomist.ch/2026/12/12/bitcoin-price-can-clear-daily-trend-stays-december-12-2026/"
+  }
+ ],
+ "tables": [
+  {
+   "name": "HMA M30",
+   "unit": "ATR",
+   "signals": 3,
+   "in_profit": 1,
+   "net": -1.4,
+   "status": {
+    "trail": 2,
+    "open": 1
+   },
+   "trades": [
+    {
+     "time": "01:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": -0.65,
+     "status": "trail"
+    },
+    {
+     "time": "04:30",
+     "symbol": "GBPJPY",
+     "side": "BUY",
+     "result": 0.22,
+     "status": "open"
+    },
+    {
+     "time": "16:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": -0.97,
+     "status": "trail"
+    }
+   ]
+  },
+  {
+   "name": "HMA 2H and 4H",
+   "unit": "ATR",
+   "signals": 2,
+   "in_profit": 1,
+   "net": 0.48,
+   "status": {
+    "open": 2
+   },
+   "trades": [
+    {
+     "time": "01:00",
+     "symbol": "XAGUSD",
+     "side": "BUY",
+     "result": 0.5,
+     "status": "open"
+    },
+    {
+     "time": "02:00",
+     "symbol": "USDJPY",
+     "side": "SELL",
+     "result": -0.02,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD M30",
+   "unit": "ATR",
+   "signals": 8,
+   "in_profit": 5,
+   "net": 4.56,
+   "status": {
+    "open": 6,
+    "trail": 1,
+    "target": 1
+   },
+   "trades": [
+    {
+     "time": "03:00",
+     "symbol": "XAGUSD",
+     "side": "BUY",
+     "result": 0.33,
+     "status": "open"
+    },
+    {
+     "time": "04:00",
+     "symbol": "CADJPY",
+     "side": "BUY",
+     "result": -0.19,
+     "status": "open"
+    },
+    {
+     "time": "05:00",
+     "symbol": "AUDUSD",
+     "side": "BUY",
+     "result": 0.39,
+     "status": "open"
+    },
+    {
+     "time": "05:00",
+     "symbol": "EURUSD",
+     "side": "BUY",
+     "result": 0.19,
+     "status": "open"
+    },
+    {
+     "time": "05:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": -1.18,
+     "status": "trail"
+    },
+    {
+     "time": "05:30",
+     "symbol": "GBPUSD",
+     "side": "BUY",
+     "result": -0.1,
+     "status": "open"
+    },
+    {
+     "time": "06:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "18:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 2.12,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD 2H and 4H",
+   "unit": "ATR",
+   "signals": 1,
+   "in_profit": 1,
+   "net": 1.67,
+   "status": {
+    "open": 1
+   },
+   "trades": [
+    {
+     "time": "08:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 1.67,
+     "status": "open"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "denied_rows_24h": 0,
+  "last_bar_row_hkt": "2026-12-12 23:01",
+  "log4h_last_row_hkt": "2026-12-07 22:00",
+  "log4h_stale": true,
+  "unscored_signals": 0
+ },
+ "method": "HMA scored with a stop of 2 ATR, target 3 ATR, a 1.5 ATR live trailing stop and break-even (+2 pips after +1 ATR). VP and tier alerts use the alert's own SL and TP, with the stop moved to entry after +1R. 30m wicks count. Open trades show the floating result at the time of the report."
+}
