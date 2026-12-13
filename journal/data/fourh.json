@@ -2,7 +2,7 @@
  "meta": {
   "window": "2026-11-16 10:00 to 2026-12-11 18:00 HK",
   "price_end": "Fri 20 Nov 09:05 HK (4H chart close prices, read from screenshots)",
-  "generated": "2026-12-12 23:00 HK (automatic update from the sheet log)",
+  "generated": "2026-12-14 00:00 HK (automatic update from the sheet log)",
   "verified": "Alerts read from the TradingView alert log (4H chart alerts only). Prices are 1-minute bars. Entry is the first 1-minute price after the alert. For metals I count 1 pip as $1.00 for gold and $0.10 for silver, so they sit on a similar scale to forex pips. That scale is my choice, not a market standard. The 11 alerts from 16-17 Nov keep their original entry prices. The 3 newer alerts use the open of the first 1-minute bar after the alert, which can differ from the original method by up to about 2 pips. A stop counts as reached if any 1-minute high or low touched it. The table itself keeps each alert running until the opposite alert, so it does not stop trades out. The EURUSD row (19 Nov 02:00) uses the highest high and lowest low of the 02:00, 06:00 and 10:00 4H candles, read by hand from the chart, and the price at 10:55 HK, so it is less exact than the others. The GBPUSD row (18 Nov 10:00) also uses hand-read highs and lows from the seven 4H candles since the alert, and the price at 11:34 HK. | UPDATE 19 Nov 20:08 HK: Now / at close refreshed from the chart price on the 20:06-20:08 screenshots. For older rows, best and worst were only widened where the new price went past them, so they are lower bounds. The five new CAUTION rows use the exact entry, stop and target from the Discord alerts, and best/worst from the live 4H candle. Forex 4H bars close at 02, 06, 10, 14, 18, 22 HK; gold and silver close one hour later (03, 07, 11, 15, 19, 23). | UPDATE 19 Nov 22:08 HK: Now / at close refreshed again from the 22:06-22:08 screenshots; best and worst are still lower bounds. No new 4H alert showed on any forex dashboard at the 22:00 close. | UPDATE 20 Nov 09:05 HK: Now / at close refreshed from the 09:04-09:05 screenshots. Best and worst were widened with the high and low of the current 06:00 4H candle only, so they are still lower bounds (the 22:00, 02:00 and 06:00 candles are not all read). A row counts as stopped if that widened worst move reached the alert stop. | AUTO: alerts from 30 Nov on come from the sheet log and are scored on M30 closes only (no highs or lows), so best and worst can be too small. 20 to 29 Nov has no data in the sheet. The findings below were written on 20 Nov and are not updated automatically."
  },
  "alerts": [
@@ -1130,13 +1130,13 @@
    "sl": 61275.23,
    "tp": 52895.98,
    "stop_pips": 2094.8,
-   "mv_flip": 11039.8,
+   "mv_flip": 11363.2,
    "mfe_flip": 17935.7,
    "mae_flip": 278.2,
    "mae_pre_flip": null,
    "flip_open": true,
    "flip_end": null,
-   "flip_hours": 233.0,
+   "flip_hours": 258.0,
    "h_peak_flip": null,
    "context": null,
    "source": "sheet log (M30 closes)"
@@ -1592,13 +1592,13 @@
    "sl": 43208.32,
    "tp": 57713.93,
    "stop_pips": 3626.4,
-   "mv_flip": 1305.9,
+   "mv_flip": 982.5,
    "mfe_flip": 4053.0,
    "mae_flip": 1158.2,
    "mae_pre_flip": null,
    "flip_open": true,
    "flip_end": null,
-   "flip_hours": 109.0,
+   "flip_hours": 134.0,
    "h_peak_flip": null,
    "context": null,
    "source": "sheet log (M30 closes)"

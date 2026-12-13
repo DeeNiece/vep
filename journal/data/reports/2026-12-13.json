@@ -1,0 +1,97 @@
+{
+ "date": "2026-12-13",
+ "window_hkt": "2026-12-13 00:00 to 24:00",
+ "partial": false,
+ "generated_hkt": "2026-12-14 00:13",
+ "headline": "Quiet Sunday, BTC only: HMA made +1.86 ATR over 2 signals and HMA+CVD +2.30 ATR over 2.",
+ "why": [
+  "All four trades were BTCUSD. The 11:00 buy hit the 3 ATR target in both HMA and HMA+CVD (one market move, counted in each table).",
+  "The other two were stopped by the trailing stop: the 03:30 HMA sell (-1.14 ATR) and the 06:01 HMA+CVD buy (-0.70 ATR).",
+  "FX, gold and silver were closed for the weekend. There were no VP or tier alerts."
+ ],
+ "market": [
+  "Central banks and data: no major central bank decision or high-impact release (Sunday).",
+  "Gold: market closed, so no range for 13 Dec. Last close about 3,729 (Saturday 06:00 HKT).",
+  "BTC: ranged 47,464 to 48,706, low about 07:30 and high about 13:00 HKT. No verified reason found.",
+  "Other major news (weekend, stored pages): Saudi-led forces said they intercepted two Houthi missiles fired at Riyadh on 12 Dec, and UKMTO reported a tanker hit by an unidentified projectile near Khasab on 11 Dec.",
+  "Next 24 hours (HKT): Japan Tankan 14 Dec 07:50 (forecast 26, previous 24), Canada CPI 14 Dec 21:30. Coming up: BoE 17 Dec 20:00, ECB 17 Dec 21:15, BoJ 18 Dec about 10:30."
+ ],
+ "sources": [
+  {
+   "title": "TradingView economic calendar",
+   "url": "https://www.tradingview.com/economic-calendar/"
+  },
+  {
+   "title": "Gulf News: Houthi missiles at Riyadh, tanker hit near Hormuz, 12 Dec",
+   "url": "https://gulfnews.com/uae/uae-residents-update-houthi-missiles-at-riyadh-tanker-hit-near-hormuz-and-eu-gcc-talks-1.500781503"
+  },
+  {
+   "title": "LB.ua: oil tanker struck by projectile off Oman, 12 Dec",
+   "url": "https://en.lb.ua/news/2026/12/12/54164_oil_tanker_hit_strait_hormuz.html"
+  }
+ ],
+ "tables": [
+  {
+   "name": "HMA M30",
+   "unit": "ATR",
+   "signals": 2,
+   "in_profit": 1,
+   "net": 1.86,
+   "status": {
+    "trail": 1,
+    "target": 1
+   },
+   "trades": [
+    {
+     "time": "03:30",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": -1.14,
+     "status": "trail"
+    },
+    {
+     "time": "11:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD M30",
+   "unit": "ATR",
+   "signals": 2,
+   "in_profit": 1,
+   "net": 2.3,
+   "status": {
+    "trail": 1,
+    "target": 1
+   },
+   "trades": [
+    {
+     "time": "06:01",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": -0.7,
+     "status": "trail"
+    },
+    {
+     "time": "11:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "denied_rows_24h": 0,
+  "last_bar_row_hkt": "2026-12-14 00:00",
+  "log4h_last_row_hkt": "2026-12-07 22:00",
+  "log4h_stale": true,
+  "unscored_signals": 0
+ },
+ "method": "HMA scored with a stop of 2 ATR, target 3 ATR, a 1.5 ATR live trailing stop and break-even (+2 pips after +1 ATR). VP and tier alerts use the alert's own SL and TP, with the stop moved to entry after +1R. 30m wicks count. Open trades show the floating result at the time of the report."
+}
