@@ -97,7 +97,7 @@ details.bn{background:var(--card);border:1px solid var(--line);border-radius:10p
 details.bn summary{cursor:pointer;font-weight:600;line-height:1.4}
 details.bn h3{font-size:13px;margin:12px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 details.bn ul{margin:0;padding-left:18px}details.bn li{margin:3px 0}
-#st-edge .wrap.scrolly{max-height:60vh;overflow-y:auto}details.sub2>summary{font-size:1.05em;font-weight:700;cursor:pointer;margin:14px 0 6px;padding:6px 0;border-bottom:1px solid var(--line)}details.sub>summary{font-weight:600;cursor:pointer;margin:10px 0 4px;padding:4px 0}details.sub{margin-left:6px;padding-left:10px;border-left:3px solid var(--line)}#st-edge button{font:inherit;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+#st-edge .wrap.scrolly{max-height:60vh;overflow-y:auto}#trLock{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 14px}#trLock input[type=password]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);width:min(260px,64%)}#trLock button{font:inherit;padding:8px 14px;margin-left:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}details.sub2>summary{font-size:1.05em;font-weight:700;cursor:pointer;margin:14px 0 6px;padding:6px 0;border-bottom:1px solid var(--line)}details.sub>summary{font-weight:600;cursor:pointer;margin:10px 0 4px;padding:4px 0}details.sub{margin-left:6px;padding-left:10px;border-left:3px solid var(--line)}#st-edge button{font:inherit;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -136,9 +136,12 @@ details.bn ul{margin:0;padding-left:18px}details.bn li{margin:3px 0}
 </section>
 <section id="tab-trades" data-panel hidden>
 <h2 style="margin-top:0">Trades</h2>
+<div id="trLock"><p class="note" style="margin:0 0 8px">The trade log is locked. Enter the password to see it.</p><form id="trForm" autocomplete="on"><input type="text" name="username" value="trade log" autocomplete="username" hidden><input type="password" id="trPw" name="password" autocomplete="current-password" placeholder="Password" aria-label="Password for the trade log"><button type="submit">Unlock</button></form><p class="err" id="trMsg" hidden></p></div>
+<div id="trOpen" hidden>
 <div class="tiles" id="tiles"></div>
 <h2>Trade log</h2>
 <div class="wrap cards"><table id="trades" class="cards"></table></div>
+</div>
 <h2>Analysis</h2>
 <p class="sub">Charts of how the alerts behave. Small sample: 22 alerts on 4H (mostly one USDJPY trend week) and about 500 on M30. Read the shapes, not the exact numbers.</p>
 <details class="sec"><summary>Riding a trend that already started (study, 17 Nov)</summary>
@@ -388,11 +391,7 @@ function cls(v){return esc(String(v).toLowerCase().split(' ')[0])}
 function table(el,cols,rows){
  el.innerHTML='<thead><tr>'+cols.map(c=>'<th>'+esc(c[1])+'</th>').join('')+'</tr></thead><tbody>'+
  (rows.length?rows.map(r=>'<tr>'+cols.map(c=>{const v=r[c[0]]||'';return '<td data-label="'+esc(c[1])+'"'+(c[2]?' class="'+cls(v)+'"':'')+'>'+esc(v)+'</td>'}).join('')+'</tr>').join(''):'<tr><td colspan="'+cols.length+'">No rows</td></tr>')+'</tbody>'}
-(async()=>{
- try{
-  const man=await (await fetch('data/manifest.json',{cache:'no-store'})).json();
-  const trades=await load('data/trades.csv');
-  const alerts=await load('data/alerts.csv');
+function renderTrades(trades){
   // tiles by latest trade day
   const days=[...new Set(trades.map(t=>t.date))].sort();
   const day=days[days.length-1]||'';
@@ -400,6 +399,26 @@ function table(el,cols,rows){
   const wins=today.filter(t=>t.result==='Win').length,losses=today.filter(t=>t.result==='Loss').length;
   const R=today.reduce((a,t)=>a+(parseFloat(t.r_multiple)||0),0);
   document.getElementById('tiles').innerHTML=[['Last trade day',day||'none'],['Entries (max 2)',today.length],['Wins',wins],['Losses',losses],['Total R',(R>=0?'+':'')+R.toFixed(2)]].map(x=>'<div class="tile"><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>').join('');
+  table(document.getElementById('trades'),[['date','Date'],['entry_time_hk','In'],['symbol','Symbol'],['dir','Dir',1],['tier','Tier'],['entry','Entry'],['stop','Stop'],['target','Target'],['exit_price','Exit'],['pips','Pips'],['r_multiple','R'],['result','Result',1],['notes','Notes']],trades.slice().reverse());
+}
+async function unlockTrades(pw){
+ const j=await (await fetch('data/trades.enc.json',{cache:'no-store'})).json();
+ const u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(j.salt),iterations:j.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(j.iv),additionalData:new TextEncoder().encode('veps-trades-v1')},key,u(j.ct));
+ return parseCSV(new TextDecoder().decode(pt));
+}
+(function(){const f=document.getElementById('trForm');if(!f)return;
+ f.addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('trMsg'),pw=document.getElementById('trPw').value;m.hidden=true;
+  if(!pw){m.textContent='Enter the password.';m.hidden=false;return}
+  try{if(!window.crypto||!crypto.subtle)throw new Error('nosubtle');renderTrades(await unlockTrades(pw));
+   document.getElementById('trLock').hidden=true;document.getElementById('trOpen').hidden=false;document.getElementById('trPw').value=''}
+  catch(x){m.textContent=x.message==='nosubtle'?'This browser cannot unlock the log here. Open the page over https.':'Wrong password.';m.hidden=false}})})();
+(async()=>{
+ try{
+  const man=await (await fetch('data/manifest.json',{cache:'no-store'})).json();
+  const alerts=await load('data/alerts.csv');
   // bias
   const bp=document.getElementById('biasPick');
   bp.innerHTML=man.bias.map(f=>'<option value="'+esc(f)+'">'+esc(f.replace('bias_','').replace('.csv','').replace('_',' '))+'</option>').join('');
@@ -435,8 +454,6 @@ function table(el,cols,rows){
    if(rows.length>cap){m.innerHTML='Showing '+cap+' of '+rows.length+'. <button id="alertAll" style="font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)">Show all</button>';document.getElementById('alertAll').onclick=()=>{alertAll=true;showAlerts()}}
    else m.textContent=rows.length+' alerts'}
   ad.onchange=()=>{alertAll=false;showAlerts()};asy.onchange=()=>{alertAll=false;showAlerts()};showAlerts();
-  // trades
-  table(document.getElementById('trades'),[['date','Date'],['entry_time_hk','In'],['symbol','Symbol'],['dir','Dir',1],['tier','Tier'],['entry','Entry'],['stop','Stop'],['target','Target'],['exit_price','Exit'],['pips','Pips'],['r_multiple','R'],['result','Result',1],['notes','Notes']],trades.slice().reverse());
  }catch(e){document.querySelector('main').insertAdjacentHTML('beforeend','<p class="err">Could not load data: '+esc(e.message)+'</p>')}
 })();
 </script>

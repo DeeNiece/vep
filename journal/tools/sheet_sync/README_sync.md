@@ -10,5 +10,5 @@ What it writes:
 - data/study_4h.json: 4H alerts scored on M30 closes from r_bars30 (first close beyond stop or target wins, stop counts first). Giveback 30% after +1R. Pips: gold 0.1, silver 0.01, JPY 0.01, forex 0.0001, BTC 1.0.
 - The Analysis charts read fourh.json and alerts.csv, so they update with them.
 
-Not automatic: the written findings and method text on the 4H and Study tabs (last written 20 Nov and 1 Dec), trades.csv, bias scans, BTC notes, fourh_recent.json, scorecard.csv and study_edge/study_stops.
+Not automatic: the written findings and method text on the 4H and Study tabs (last written 20 Nov and 1 Dec), trades.enc.json (locked, see tools/lock_trades/README.md), bias scans, BTC notes, fourh_recent.json, scorecard.csv and study_edge/study_stops.
 Limits: closes only, so a stop or target touched between two closes can be missed. The sheet starts on 30 Nov, so 20 to 29 Nov has no rows.
