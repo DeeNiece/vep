@@ -1,0 +1,981 @@
+{
+ "date": "2026-12-17",
+ "window_hkt": "2026-12-17 00:00 to 24:00",
+ "partial": false,
+ "generated_hkt": "2026-12-18 00:12",
+ "headline": "Bank of England held and ECB hiked; Tier 2 and 3 alerts did well (+20.48R together) while M30 HMA lost 3.55 ATR.",
+ "why": [
+  "Tier 3 M30: 6 of 8 in profit, +12.87R, 4 targets (USDCHF Sell twice, BTCUSD Buy, GBPJPY Sell). Tier 2 M30: 5 of 16 in profit, +7.61R, 3 targets.",
+  "HMA M30: 9 of 20 in profit, -3.55 ATR. All 8 signals from 16:00 HKT onward lost.",
+  "Higher timeframes were positive: HMA 2H/4H +2.98 ATR (7 of 11, 3 still open), HMA+CVD 2H/4H +2.64 ATR (6 of 12). HMA+CVD M30 was -7.46 ATR.",
+  "VP was negative: M30 -0.14R on 16 signals, 2H/4H -2.47R on 3 (two USDJPY buys stopped)."
+ ],
+ "market": [
+  "Central banks and data: Bank of England held at 4.00% (forecast 4.25%), reported as a 5-4 vote. ECB raised its deposit rate to 2.75% as forecast. US housing starts 1.19M vs 1.25M forecast, permits 1.19M vs 1.31M.",
+  "Gold: XAUUSD ranged 3,613 to 3,699 in the HK day. It bounced after Wednesday's losses, mainly on a softer US dollar (stored page).",
+  "BTC: BTCUSD ranged 42,433 to 46,242. It rebounded with risk appetite and short covering; no single confirmed headline. US spot ETFs had a fifth day of outflows on 16 Dec, 281.6M USD (stored page).",
+  "Other major news: shares and US futures rallied after the Bank of England hold; crude was up about 3% early in the US day (cause not verified).",
+  "Next 24 hours (HKT): Fri 18 Dec 07:30 Japan CPI, 10:30 Bank of Japan decision (forecast 1.50%), 15:00 UK retail sales (forecast -0.2%). Coming up: no other major central bank decision in the calendar to 1 Jan."
+ ],
+ "sources": [
+  {
+   "title": "Baltimore Chronicle: gold rebounds as US dollar retreats (17 Dec)",
+   "url": "https://baltimorechronicle.com/finances/gold-price-today-december-17-2026-bullion-rebounds-as-us-dollar-retreats-from-21-month-high/"
+  },
+  {
+   "title": "Invezz: bitcoin rebounds despite ETF outflows (17 Dec)",
+   "url": "https://invezz.com/news/2026/12/17/bitcoin-price-today-rebounds-highest-since-tuesday-despite-etf-outflows/"
+  },
+  {
+   "title": "SIA Wealth: markets rebound after Bank of England surprise (17 Dec)",
+   "url": "https://www.siawealth.com/2026/12/17/santa-claus-rally-hopes-build-as-bank-of-england-surprises-markets/"
+  },
+  {
+   "title": "TradingView economic calendar",
+   "url": "https://www.tradingview.com/economic-calendar/"
+  }
+ ],
+ "tables": [
+  {
+   "name": "HMA M30",
+   "unit": "ATR",
+   "signals": 20,
+   "in_profit": 9,
+   "net": -3.55,
+   "status": {
+    "target": 2,
+    "trail": 15,
+    "be": 3
+   },
+   "trades": [
+    {
+     "time": "03:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "03:30",
+     "symbol": "XAGUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "03:30",
+     "symbol": "XAUUSD",
+     "side": "BUY",
+     "result": 1.36,
+     "status": "trail"
+    },
+    {
+     "time": "04:30",
+     "symbol": "CADJPY",
+     "side": "BUY",
+     "result": -1.45,
+     "status": "trail"
+    },
+    {
+     "time": "05:30",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 1.01,
+     "status": "trail"
+    },
+    {
+     "time": "06:30",
+     "symbol": "CADJPY",
+     "side": "SELL",
+     "result": -1.28,
+     "status": "trail"
+    },
+    {
+     "time": "06:30",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": 0.9,
+     "status": "trail"
+    },
+    {
+     "time": "07:00",
+     "symbol": "USDJPY",
+     "side": "SELL",
+     "result": 1.02,
+     "status": "trail"
+    },
+    {
+     "time": "09:30",
+     "symbol": "GBPJPY",
+     "side": "SELL",
+     "result": -1.42,
+     "status": "trail"
+    },
+    {
+     "time": "14:00",
+     "symbol": "AUDJPY",
+     "side": "SELL",
+     "result": 0.17,
+     "status": "be"
+    },
+    {
+     "time": "14:30",
+     "symbol": "AUDUSD",
+     "side": "SELL",
+     "result": 0.29,
+     "status": "be"
+    },
+    {
+     "time": "15:00",
+     "symbol": "GBPUSD",
+     "side": "SELL",
+     "result": 0.27,
+     "status": "be"
+    },
+    {
+     "time": "16:00",
+     "symbol": "USDCAD",
+     "side": "BUY",
+     "result": -0.73,
+     "status": "trail"
+    },
+    {
+     "time": "16:30",
+     "symbol": "CADJPY",
+     "side": "SELL",
+     "result": -1.45,
+     "status": "trail"
+    },
+    {
+     "time": "16:30",
+     "symbol": "GBPJPY",
+     "side": "SELL",
+     "result": -1.5,
+     "status": "trail"
+    },
+    {
+     "time": "16:30",
+     "symbol": "XAUUSD",
+     "side": "SELL",
+     "result": -1.43,
+     "status": "trail"
+    },
+    {
+     "time": "19:30",
+     "symbol": "XAGUSD",
+     "side": "SELL",
+     "result": -1.31,
+     "status": "trail"
+    },
+    {
+     "time": "23:00",
+     "symbol": "USDCAD",
+     "side": "BUY",
+     "result": -1.38,
+     "status": "trail"
+    },
+    {
+     "time": "23:00",
+     "symbol": "EURUSD",
+     "side": "SELL",
+     "result": -1.33,
+     "status": "trail"
+    },
+    {
+     "time": "23:00",
+     "symbol": "USDCHF",
+     "side": "BUY",
+     "result": -1.29,
+     "status": "trail"
+    }
+   ]
+  },
+  {
+   "name": "HMA 2H and 4H",
+   "unit": "ATR",
+   "signals": 11,
+   "in_profit": 7,
+   "net": 2.98,
+   "status": {
+    "open": 3,
+    "trail": 7,
+    "target": 1
+   },
+   "trades": [
+    {
+     "time": "10:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 0.64,
+     "status": "open"
+    },
+    {
+     "time": "11:00",
+     "symbol": "XAGUSD",
+     "side": "BUY",
+     "result": 0.72,
+     "status": "trail"
+    },
+    {
+     "time": "12:00",
+     "symbol": "AUDJPY",
+     "side": "BUY",
+     "result": -1.09,
+     "status": "trail"
+    },
+    {
+     "time": "12:00",
+     "symbol": "AUDUSD",
+     "side": "BUY",
+     "result": 0.83,
+     "status": "trail"
+    },
+    {
+     "time": "14:00",
+     "symbol": "CADJPY",
+     "side": "BUY",
+     "result": -0.72,
+     "status": "trail"
+    },
+    {
+     "time": "14:00",
+     "symbol": "GBPJPY",
+     "side": "BUY",
+     "result": -0.7,
+     "status": "trail"
+    },
+    {
+     "time": "16:00",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": 0.47,
+     "status": "trail"
+    },
+    {
+     "time": "18:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": -0.54,
+     "status": "trail"
+    },
+    {
+     "time": "18:00",
+     "symbol": "USDJPY",
+     "side": "SELL",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "22:00",
+     "symbol": "AUDUSD",
+     "side": "BUY",
+     "result": 0.03,
+     "status": "open"
+    },
+    {
+     "time": "22:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 0.34,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD M30",
+   "unit": "ATR",
+   "signals": 31,
+   "in_profit": 14,
+   "net": -7.46,
+   "status": {
+    "trail": 22,
+    "be": 6,
+    "target": 2,
+    "open": 1
+   },
+   "trades": [
+    {
+     "time": "00:00",
+     "symbol": "USDCAD",
+     "side": "BUY",
+     "result": 0.3,
+     "status": "trail"
+    },
+    {
+     "time": "00:00",
+     "symbol": "GBPJPY",
+     "side": "SELL",
+     "result": -0.81,
+     "status": "trail"
+    },
+    {
+     "time": "00:30",
+     "symbol": "USDJPY",
+     "side": "BUY",
+     "result": -0.7,
+     "status": "trail"
+    },
+    {
+     "time": "00:30",
+     "symbol": "GBPUSD",
+     "side": "SELL",
+     "result": -1.49,
+     "status": "trail"
+    },
+    {
+     "time": "03:30",
+     "symbol": "AUDJPY",
+     "side": "BUY",
+     "result": -0.93,
+     "status": "trail"
+    },
+    {
+     "time": "04:00",
+     "symbol": "XAGUSD",
+     "side": "BUY",
+     "result": 0.32,
+     "status": "trail"
+    },
+    {
+     "time": "04:30",
+     "symbol": "CADJPY",
+     "side": "BUY",
+     "result": -1.45,
+     "status": "trail"
+    },
+    {
+     "time": "06:30",
+     "symbol": "EURUSD",
+     "side": "BUY",
+     "result": 0.28,
+     "status": "be"
+    },
+    {
+     "time": "06:30",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": 0.9,
+     "status": "trail"
+    },
+    {
+     "time": "07:30",
+     "symbol": "USDJPY",
+     "side": "SELL",
+     "result": 0.23,
+     "status": "be"
+    },
+    {
+     "time": "09:30",
+     "symbol": "GBPJPY",
+     "side": "SELL",
+     "result": -1.42,
+     "status": "trail"
+    },
+    {
+     "time": "10:30",
+     "symbol": "CADJPY",
+     "side": "BUY",
+     "result": -0.65,
+     "status": "trail"
+    },
+    {
+     "time": "12:30",
+     "symbol": "USDCHF",
+     "side": "BUY",
+     "result": 0.33,
+     "status": "be"
+    },
+    {
+     "time": "15:00",
+     "symbol": "EURUSD",
+     "side": "SELL",
+     "result": -1.39,
+     "status": "trail"
+    },
+    {
+     "time": "16:00",
+     "symbol": "USDCAD",
+     "side": "BUY",
+     "result": -0.73,
+     "status": "trail"
+    },
+    {
+     "time": "16:30",
+     "symbol": "EURUSD",
+     "side": "BUY",
+     "result": 1.47,
+     "status": "trail"
+    },
+    {
+     "time": "16:30",
+     "symbol": "GBPJPY",
+     "side": "SELL",
+     "result": -1.5,
+     "status": "trail"
+    },
+    {
+     "time": "17:00",
+     "symbol": "USDJPY",
+     "side": "SELL",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "17:00",
+     "symbol": "GBPUSD",
+     "side": "BUY",
+     "result": 0.23,
+     "status": "be"
+    },
+    {
+     "time": "17:30",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": -1.5,
+     "status": "trail"
+    },
+    {
+     "time": "17:30",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 0.23,
+     "status": "be"
+    },
+    {
+     "time": "17:30",
+     "symbol": "CADJPY",
+     "side": "BUY",
+     "result": -1.5,
+     "status": "trail"
+    },
+    {
+     "time": "17:30",
+     "symbol": "AUDUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "18:00",
+     "symbol": "AUDJPY",
+     "side": "BUY",
+     "result": -1.01,
+     "status": "trail"
+    },
+    {
+     "time": "18:30",
+     "symbol": "GBPJPY",
+     "side": "BUY",
+     "result": 0.14,
+     "status": "be"
+    },
+    {
+     "time": "19:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 0.1,
+     "status": "trail"
+    },
+    {
+     "time": "20:30",
+     "symbol": "XAGUSD",
+     "side": "BUY",
+     "result": 0.16,
+     "status": "trail"
+    },
+    {
+     "time": "21:00",
+     "symbol": "XAUUSD",
+     "side": "BUY",
+     "result": -0.52,
+     "status": "trail"
+    },
+    {
+     "time": "22:30",
+     "symbol": "AUDJPY",
+     "side": "SELL",
+     "result": -1.13,
+     "status": "trail"
+    },
+    {
+     "time": "23:00",
+     "symbol": "USDCHF",
+     "side": "BUY",
+     "result": -1.29,
+     "status": "trail"
+    },
+    {
+     "time": "23:30",
+     "symbol": "XAUUSD",
+     "side": "SELL",
+     "result": -0.13,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD 2H and 4H",
+   "unit": "ATR",
+   "signals": 12,
+   "in_profit": 6,
+   "net": 2.64,
+   "status": {
+    "trail": 7,
+    "be": 3,
+    "target": 2
+   },
+   "trades": [
+    {
+     "time": "11:00",
+     "symbol": "XAGUSD",
+     "side": "BUY",
+     "result": 0.72,
+     "status": "trail"
+    },
+    {
+     "time": "12:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 0.0,
+     "status": "be"
+    },
+    {
+     "time": "13:00",
+     "symbol": "XAUUSD",
+     "side": "BUY",
+     "result": -0.51,
+     "status": "trail"
+    },
+    {
+     "time": "14:00",
+     "symbol": "GBPJPY",
+     "side": "BUY",
+     "result": -0.7,
+     "status": "trail"
+    },
+    {
+     "time": "14:00",
+     "symbol": "GBPUSD",
+     "side": "BUY",
+     "result": 0.1,
+     "status": "be"
+    },
+    {
+     "time": "16:00",
+     "symbol": "AUDUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "16:00",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": 0.47,
+     "status": "trail"
+    },
+    {
+     "time": "18:00",
+     "symbol": "USDJPY",
+     "side": "SELL",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "18:00",
+     "symbol": "AUDJPY",
+     "side": "BUY",
+     "result": -1.27,
+     "status": "trail"
+    },
+    {
+     "time": "18:00",
+     "symbol": "EURUSD",
+     "side": "BUY",
+     "result": 0.13,
+     "status": "be"
+    },
+    {
+     "time": "22:00",
+     "symbol": "CADJPY",
+     "side": "SELL",
+     "result": -1.31,
+     "status": "trail"
+    },
+    {
+     "time": "22:00",
+     "symbol": "GBPJPY",
+     "side": "SELL",
+     "result": -0.99,
+     "status": "trail"
+    }
+   ]
+  },
+  {
+   "name": "VP M30",
+   "unit": "R",
+   "signals": 16,
+   "in_profit": 3,
+   "net": -0.14,
+   "status": {
+    "be": 6,
+    "stop": 6,
+    "target": 2,
+    "open": 2
+   },
+   "trades": [
+    {
+     "time": "07:00",
+     "symbol": "AUDJPY",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "10:30",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "11:00",
+     "symbol": "XAGUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "14:30",
+     "symbol": "XAGUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "15:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "16:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "18:00",
+     "symbol": "GBPUSD",
+     "side": "SELL",
+     "result": 2.99,
+     "status": "target"
+    },
+    {
+     "time": "19:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "19:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "20:00",
+     "symbol": "USDJPY",
+     "side": "BUY",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "20:30",
+     "symbol": "EURUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "20:30",
+     "symbol": "AUDUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "21:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "21:30",
+     "symbol": "USDCAD",
+     "side": "BUY",
+     "result": 0.35,
+     "status": "open"
+    },
+    {
+     "time": "22:00",
+     "symbol": "USDCHF",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "23:00",
+     "symbol": "EURUSD",
+     "side": "SELL",
+     "result": -0.48,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "VP 2H and 4H",
+   "unit": "R",
+   "signals": 3,
+   "in_profit": 0,
+   "net": -2.47,
+   "status": {
+    "stop": 2,
+    "open": 1
+   },
+   "trades": [
+    {
+     "time": "02:00",
+     "symbol": "USDJPY",
+     "side": "BUY",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "06:00",
+     "symbol": "USDJPY",
+     "side": "BUY",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "22:00",
+     "symbol": "CADJPY",
+     "side": "SELL",
+     "result": -0.47,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "Tier 2 M30",
+   "unit": "R",
+   "signals": 16,
+   "in_profit": 5,
+   "net": 7.61,
+   "status": {
+    "open": 4,
+    "be": 5,
+    "stop": 4,
+    "target": 3
+   },
+   "trades": [
+    {
+     "time": "06:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 1.89,
+     "status": "open"
+    },
+    {
+     "time": "06:30",
+     "symbol": "GBPJPY",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "07:00",
+     "symbol": "GBPJPY",
+     "side": "BUY",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "07:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "07:30",
+     "symbol": "XAUUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "07:30",
+     "symbol": "GBPUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "08:00",
+     "symbol": "AUDJPY",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "09:00",
+     "symbol": "AUDUSD",
+     "side": "BUY",
+     "result": 1.46,
+     "status": "open"
+    },
+    {
+     "time": "09:30",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 2.99,
+     "status": "target"
+    },
+    {
+     "time": "10:30",
+     "symbol": "USDJPY",
+     "side": "SELL",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "11:30",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": 0,
+     "status": "be"
+    },
+    {
+     "time": "17:00",
+     "symbol": "USDCHF",
+     "side": "BUY",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "17:30",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "21:00",
+     "symbol": "CADJPY",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "22:30",
+     "symbol": "GBPUSD",
+     "side": "SELL",
+     "result": -0.57,
+     "status": "open"
+    },
+    {
+     "time": "23:00",
+     "symbol": "XAUUSD",
+     "side": "SELL",
+     "result": -0.16,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "Tier 3 M30",
+   "unit": "R",
+   "signals": 8,
+   "in_profit": 6,
+   "net": 12.87,
+   "status": {
+    "open": 2,
+    "target": 4,
+    "stop": 2
+   },
+   "trades": [
+    {
+     "time": "06:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 1.98,
+     "status": "open"
+    },
+    {
+     "time": "06:31",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 3.01,
+     "status": "target"
+    },
+    {
+     "time": "08:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "16:30",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "20:30",
+     "symbol": "GBPUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "20:30",
+     "symbol": "GBPJPY",
+     "side": "SELL",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "21:00",
+     "symbol": "GBPUSD",
+     "side": "BUY",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "21:00",
+     "symbol": "CADJPY",
+     "side": "SELL",
+     "result": 0.88,
+     "status": "open"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "denied_rows_24h": 0,
+  "last_bar_row_hkt": "2026-12-18 00:00",
+  "log4h_last_row_hkt": "2026-12-17 23:00",
+  "log4h_stale": false,
+  "unscored_signals": 0
+ },
+ "method": "HMA scored with a stop of 2 ATR, target 3 ATR, a 1.5 ATR live trailing stop and break-even (+2 pips after +1 ATR). VP and tier alerts use the alert's own SL and TP, with the stop moved to entry after +1R. 30m wicks count. Open trades show the floating result at the time of the report."
+}
