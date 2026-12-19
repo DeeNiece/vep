@@ -1,0 +1,268 @@
+{
+ "date": "2026-12-19",
+ "window_hkt": "2026-12-19 00:00 to 24:00",
+ "partial": false,
+ "generated_hkt": "2026-12-20 00:12",
+ "headline": "Saturday 19 Dec HK: FX and gold shut, BTC alerts mostly lost on M30 (HMA M30 net -4.5 ATR).",
+ "why": [
+  "HMA M30: 8 signals, net -4.5 ATR. HMA 2H and 4H: 1 signal, +0.61 ATR.",
+  "HMA+CVD M30: 11 signals, net -1.94 ATR. HMA+CVD 2H and 4H: 2 signals, +1.97 ATR. VP M30: 1 signal, -0.28 R.",
+  "FX and gold were closed for the weekend, so the day's signals are mostly BTC (BTC range 44981.74 to 47437.87)."
+ ],
+ "market": [
+  "Central banks and data: no high-impact releases for USD, EUR, GBP, JPY, CHF, CAD, AUD or NZD in the HK day (calendar empty, weekend). Last big item was the BoJ on 18 Dec: hike of 25bps to 1.50%, vote 7-2 (from a stored Newsquawk page, headline only).",
+  "Gold: XAUUSD HK-day range 3635.55 to 3663.71 (candle cache, last bar Sat 05:30 HKT, market closed after). Driver not verified.",
+  "BTC: BTCUSD HK-day range 44981.74 to 47437.87 (candle cache). Driver for the day not verified; 17 Dec Motley Fool (stored copy) said BTC rose on a tech rally and softer dollar but saw 5 days of spot ETF outflows.",
+  "Other major news: XTB 17 Dec (stored copy) said Brent near 86 after a tanker was hit in the Strait of Hormuz; nothing dated 19 Dec found.",
+  "Next 24 hours (HKT): no high-impact events in the calendar (Sunday). Coming up: no central bank decisions found in the money calendar to 3 Jan; Mon 21 Dec has only AU and CH money supply data."
+ ],
+ "sources": [
+  {
+   "title": "Newsquawk BoJ preview (stored page)",
+   "url": "https://www.newsquawk.com/headlines/preview-boj-rate-decision-scheduled-for-friday-18th-december-2026-anytime-after-0230gmt2130est"
+  },
+  {
+   "title": "Motley Fool: Why Bitcoin Is Up Today",
+   "url": "https://www.fool.com/investing/2026/12/17/why-bitcoin-is-up-today/"
+  },
+  {
+   "title": "XTB Morning Wrap 17 Dec 2026",
+   "url": "https://www.xtb.com/int/market-analysis/news-and-research/morning-wrap-central-banks-decisions-day-wall-street-rebound-and-rising-oil"
+  }
+ ],
+ "tables": [
+  {
+   "name": "HMA M30",
+   "unit": "ATR",
+   "signals": 8,
+   "in_profit": 3,
+   "net": -4.5,
+   "status": {
+    "open": 2,
+    "trail": 5,
+    "be": 1
+   },
+   "trades": [
+    {
+     "time": "00:00",
+     "symbol": "GBPJPY",
+     "side": "SELL",
+     "result": -0.13,
+     "status": "open"
+    },
+    {
+     "time": "00:30",
+     "symbol": "XAGUSD",
+     "side": "BUY",
+     "result": 0.34,
+     "status": "trail"
+    },
+    {
+     "time": "01:00",
+     "symbol": "XAUUSD",
+     "side": "BUY",
+     "result": 0.02,
+     "status": "be"
+    },
+    {
+     "time": "02:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": -1.25,
+     "status": "trail"
+    },
+    {
+     "time": "03:00",
+     "symbol": "EURUSD",
+     "side": "BUY",
+     "result": -1.21,
+     "status": "trail"
+    },
+    {
+     "time": "03:30",
+     "symbol": "GBPUSD",
+     "side": "BUY",
+     "result": -1.33,
+     "status": "trail"
+    },
+    {
+     "time": "05:30",
+     "symbol": "AUDJPY",
+     "side": "SELL",
+     "result": 0.06,
+     "status": "open"
+    },
+    {
+     "time": "17:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": -1.0,
+     "status": "trail"
+    }
+   ]
+  },
+  {
+   "name": "HMA 2H and 4H",
+   "unit": "ATR",
+   "signals": 1,
+   "in_profit": 1,
+   "net": 0.61,
+   "status": {
+    "open": 1
+   },
+   "trades": [
+    {
+     "time": "02:00",
+     "symbol": "CADJPY",
+     "side": "BUY",
+     "result": 0.61,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD M30",
+   "unit": "ATR",
+   "signals": 11,
+   "in_profit": 4,
+   "net": -1.94,
+   "status": {
+    "trail": 4,
+    "open": 6,
+    "be": 1
+   },
+   "trades": [
+    {
+     "time": "00:00",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": 0.2,
+     "status": "trail"
+    },
+    {
+     "time": "00:00",
+     "symbol": "GBPJPY",
+     "side": "SELL",
+     "result": -0.13,
+     "status": "open"
+    },
+    {
+     "time": "00:00",
+     "symbol": "AUDJPY",
+     "side": "BUY",
+     "result": 0.17,
+     "status": "be"
+    },
+    {
+     "time": "00:30",
+     "symbol": "AUDUSD",
+     "side": "BUY",
+     "result": -1.17,
+     "status": "trail"
+    },
+    {
+     "time": "02:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": -1.25,
+     "status": "trail"
+    },
+    {
+     "time": "05:00",
+     "symbol": "EURUSD",
+     "side": "SELL",
+     "result": -0.05,
+     "status": "open"
+    },
+    {
+     "time": "05:00",
+     "symbol": "GBPUSD",
+     "side": "SELL",
+     "result": -0.47,
+     "status": "open"
+    },
+    {
+     "time": "05:00",
+     "symbol": "USDJPY",
+     "side": "BUY",
+     "result": -0.52,
+     "status": "open"
+    },
+    {
+     "time": "05:56",
+     "symbol": "USDCHF",
+     "side": "BUY",
+     "result": 0.04,
+     "status": "open"
+    },
+    {
+     "time": "09:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 1.29,
+     "status": "trail"
+    },
+    {
+     "time": "21:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": -0.05,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD 2H and 4H",
+   "unit": "ATR",
+   "signals": 2,
+   "in_profit": 2,
+   "net": 1.97,
+   "status": {
+    "open": 2
+   },
+   "trades": [
+    {
+     "time": "04:00",
+     "symbol": "USDCAD",
+     "side": "SELL",
+     "result": 0.12,
+     "status": "open"
+    },
+    {
+     "time": "04:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 1.85,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "VP M30",
+   "unit": "R",
+   "signals": 1,
+   "in_profit": 0,
+   "net": -0.28,
+   "status": {
+    "open": 1
+   },
+   "trades": [
+    {
+     "time": "00:00",
+     "symbol": "GBPUSD",
+     "side": "BUY",
+     "result": -0.28,
+     "status": "open"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "denied_rows_24h": 0,
+  "last_bar_row_hkt": "2026-12-20 00:00",
+  "log4h_last_row_hkt": "2026-12-19 22:00",
+  "log4h_stale": false,
+  "unscored_signals": 0
+ },
+ "method": "HMA scored with a stop of 2 ATR, target 3 ATR, a 1.5 ATR live trailing stop and break-even (+2 pips after +1 ATR). VP and tier alerts use the alert's own SL and TP, with the stop moved to entry after +1R. 30m wicks count. Open trades show the floating result at the time of the report."
+}
