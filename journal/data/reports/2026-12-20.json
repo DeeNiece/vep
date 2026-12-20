@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-20",
+ "window_hkt": "2026-12-20 00:00 to 24:00",
+ "partial": false,
+ "generated_hkt": "2026-12-21 00:12",
+ "headline": "Sunday 20 Dec: weekend, only BTC traded; 4 HMA+CVD signals on BTCUSD (net -1.32 ATR on M30), no M30, HMA or VP alerts.",
+ "why": [
+  "HMA+CVD M30: 3 BTCUSD signals, 1 in profit, net -1.32 ATR (BUY 05:30 -1.04, SELL 11:00 +0.91, BUY 16:30 -1.19), all closed by trailing stop.",
+  "HMA+CVD 2H and 4H: 1 BTCUSD SELL at 10:00, closed at break-even (0.0 ATR).",
+  "No new alerts in r_hma, r_vp, r_signals30 or r_signals4h after Friday 18 Dec; FX and gold closed, no candles for the day."
+ ],
+ "market": [
+  "Central banks and data: weekend, no major decisions or high-impact releases in the calendar for USD, EUR, GBP, JPY, CHF, CAD, AUD, NZD.",
+  "Gold: market closed, no XAUUSD candles for the HK day. Last bar in the cache is Fri 18 Dec 21:30 UTC (high 3658.55, low 3651.58). No driver to report.",
+  "BTC: HK-day range 45788.50 to 47377.25 (BTCUSD, from the candle cache). I could not verify a reason; the BTC articles found were dated 7 and 12 Dec, not 20 Dec.",
+  "Other major news: none found. Search headlines (pages not opened) say the BoJ raised its rate to 1.5% on 18 Dec.",
+  "Next 24 hours (HKT): no high-impact events in the calendar. Coming up: no central bank rate decision found in the calendar for the next 14 days (only money supply and balance sheet data)."
+ ],
+ "sources": [
+  {
+   "title": "babypips: BoJ hiked to 1.5% (headline only, 18 Dec 2026)",
+   "url": "https://babypips.com/news/headline-boj-hiked-150-ueda-mum-future-tightening-2026-12-18"
+  },
+  {
+   "title": "CryptoTicker: Nine losing weeks in a row (12 Dec 2026, stored page)",
+   "url": "https://cryptoticker.io/en/bitcoin-nine-losing-weeks-weekly-close-47500/"
+  }
+ ],
+ "tables": [
+  {
+   "name": "HMA+CVD M30",
+   "unit": "ATR",
+   "signals": 3,
+   "in_profit": 1,
+   "net": -1.32,
+   "status": {
+    "trail": 3
+   },
+   "trades": [
+    {
+     "time": "05:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": -1.04,
+     "status": "trail"
+    },
+    {
+     "time": "11:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": 0.91,
+     "status": "trail"
+    },
+    {
+     "time": "16:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": -1.19,
+     "status": "trail"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD 2H and 4H",
+   "unit": "ATR",
+   "signals": 1,
+   "in_profit": 0,
+   "net": 0.0,
+   "status": {
+    "be": 1
+   },
+   "trades": [
+    {
+     "time": "10:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": 0.0,
+     "status": "be"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "denied_rows_24h": 0,
+  "last_bar_row_hkt": "2026-12-21 00:00",
+  "log4h_last_row_hkt": "2026-12-20 22:00",
+  "log4h_stale": false,
+  "unscored_signals": 0
+ },
+ "method": "HMA scored with a stop of 2 ATR, target 3 ATR, a 1.5 ATR live trailing stop and break-even (+2 pips after +1 ATR). VP and tier alerts use the alert's own SL and TP, with the stop moved to entry after +1R. 30m wicks count. Open trades show the floating result at the time of the report."
+}
