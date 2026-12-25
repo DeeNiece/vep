@@ -257,7 +257,7 @@ function saveSettings(){
 }
 function whyFailed(e){
   var m=String(e&&e.message||e);
-  if(m==='denied')return 'The script rejected the secret. It must match the TOKEN line in the script exactly. After changing the script, deploy a new version.';
+  if(m==='denied')return 'The script rejected the secret.'+(e.hint?' Script says: '+e.hint+'.':' It must match the TOKEN line in the script exactly. After changing the script, deploy a new version.');
   if(m==='not connected')return 'Enter the script URL and secret, then tap Save and sync.';
   return 'Could not reach the script. The URL must end in /exec, and Who has access must be Anyone. After changing the script, deploy a new version.';
 }
@@ -277,7 +277,7 @@ function syncAll(){
   if(!connected()){setSync('','Local only');return Promise.resolve()}
   setSync('','Syncing...');
   return api({action:'list'}).then(function(r){
-    if(!r.ok)throw new Error(r.error||'denied');
+    if(!r.ok){var er=new Error(r.error||'denied');er.hint=r.hint;throw er}
     var remote=(r.trades||[]).map(function(x){x.synced=true;return x});
     var ids={},pids={};remote.forEach(function(x){ids[x.id]=1;pids[x.pid]=1});
     var local=trades.filter(function(x){return !ids[x.id]&&!x.synced&&!pids[x.pid]});
