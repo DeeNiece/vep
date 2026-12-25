@@ -1,0 +1,157 @@
+{
+ "date": "2026-12-25",
+ "window_hkt": "2026-12-25 00:00 to 24:00",
+ "partial": false,
+ "generated_hkt": "2026-12-26 00:11",
+ "headline": "25 Dec (HK): Christmas holiday, thin market. HMA M30 had 5 signals (+1.54 ATR floating, 4 still open), HMA+CVD M30 1 signal (+0.57 ATR), VP 2H and 4H -0.56 R.",
+ "why": [
+  "HMA M30: 5 signals, 4 in profit, +1.54 ATR net; GBPJPY sell +0.74 and AUDUSD sell +0.47 lead. 4 are still open and BTCUSD sell closed at break-even.",
+  "HMA+CVD M30: 1 signal, GBPUSD sell +0.57 ATR, still open. VP 2H and 4H: 3 signals, 1 in profit, -0.56 R net, all open. Tier 2 M30: 2 signals, -1 R.",
+  "Forex and gold candles end near 02:30 HKT on 25 Dec (holiday close), so open FX results are floating at that last price, not final."
+ ],
+ "market": [
+  "Central banks and data: no central bank decisions and no high-impact releases in the TradingView calendar for the HK day (USD, EUR, GBP, JPY, CHF, CAD, AUD, NZD). Christmas Day holiday.",
+  "Gold: XAUUSD range 3627.53 to 3640.44 (candle cache, HK day; only 6 bars before the holiday close). I could not verify a 25 Dec driver: the search results were 2025 articles or other dates.",
+  "BTC: BTCUSD range 48161.25 to 50665.61 (candle cache, HK day). I could not verify a driver for 25 Dec; no 2026 article dated that day was found.",
+  "Other major news: none found dated 25 Dec 2026 (search returned 2025 pages and items dated 18 to 21 Dec only).",
+  "Next 24 hours (HKT): no high-impact events in the calendar. Coming up: no central bank rate decisions in the calendar for the next 14 days (to 9 Jan); only balance sheet, reserves and money supply data (Fed balance sheet 29 Dec 05:30 HKT, EU M3 30 Dec 17:00 HKT)."
+ ],
+ "sources": [],
+ "tables": [
+  {
+   "name": "HMA M30",
+   "unit": "ATR",
+   "signals": 5,
+   "in_profit": 4,
+   "net": 1.54,
+   "status": {
+    "open": 4,
+    "be": 1
+   },
+   "trades": [
+    {
+     "time": "02:00",
+     "symbol": "AUDUSD",
+     "side": "SELL",
+     "result": 0.47,
+     "status": "open"
+    },
+    {
+     "time": "02:00",
+     "symbol": "CADJPY",
+     "side": "SELL",
+     "result": 0.24,
+     "status": "open"
+    },
+    {
+     "time": "03:00",
+     "symbol": "USDCAD",
+     "side": "BUY",
+     "result": 0.09,
+     "status": "open"
+    },
+    {
+     "time": "03:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": 0.0,
+     "status": "be"
+    },
+    {
+     "time": "03:30",
+     "symbol": "GBPJPY",
+     "side": "SELL",
+     "result": 0.74,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD M30",
+   "unit": "ATR",
+   "signals": 1,
+   "in_profit": 1,
+   "net": 0.57,
+   "status": {
+    "open": 1
+   },
+   "trades": [
+    {
+     "time": "04:01",
+     "symbol": "GBPUSD",
+     "side": "SELL",
+     "result": 0.57,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "VP 2H and 4H",
+   "unit": "R",
+   "signals": 3,
+   "in_profit": 1,
+   "net": -0.56,
+   "status": {
+    "open": 3
+   },
+   "trades": [
+    {
+     "time": "00:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": 0.1,
+     "status": "open"
+    },
+    {
+     "time": "02:00",
+     "symbol": "USDCHF",
+     "side": "SELL",
+     "result": -0.17,
+     "status": "open"
+    },
+    {
+     "time": "18:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": -0.49,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "Tier 2 M30",
+   "unit": "R",
+   "signals": 2,
+   "in_profit": 0,
+   "net": -1,
+   "status": {
+    "stop": 1,
+    "be": 1
+   },
+   "trades": [
+    {
+     "time": "07:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": -1,
+     "status": "stop"
+    },
+    {
+     "time": "09:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 0,
+     "status": "be"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "denied_rows_24h": 0,
+  "last_bar_row_hkt": "2026-12-26 00:00",
+  "log4h_last_row_hkt": "2026-12-25 22:00",
+  "log4h_stale": false,
+  "unscored_signals": 1
+ },
+ "method": "HMA scored with a stop of 2 ATR, target 3 ATR, a 1.5 ATR live trailing stop and break-even (+2 pips after +1 ATR). VP and tier alerts use the alert's own SL and TP, with the stop moved to entry after +1R. 30m wicks count. Open trades show the floating result at the time of the report."
+}

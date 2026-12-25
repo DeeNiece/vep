@@ -1261,3 +1261,5 @@ date,fired_hk,tier,symbol,dir,entry,stop,target,note
 2026-12-24,14:30,T2,USDJPY,Buy,161.882,161.752,162.273,from sheet log
 2026-12-24,20:00,T3,USDCHF,Sell,0.86519,0.86635,0.86171,from sheet log
 2026-12-24,20:30,T2,EURUSD,Sell,1.06933,1.0706,1.06552,from sheet log
+2026-12-25,07:00,T2,BTCUSD,Sell,49036.72,49892.23,46470.19,from sheet log
+2026-12-25,09:00,T2,BTCUSD,Buy,49323.9,48555.78,51628.25,from sheet log
