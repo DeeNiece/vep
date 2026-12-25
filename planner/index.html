@@ -39,6 +39,9 @@ button.pill{font:12px var(--sans);cursor:pointer}
 .card h3{font-size:13px;color:var(--mute);font-weight:500;margin-bottom:8px}
 .stack{display:flex;flex-direction:column;gap:16px;min-width:0}
 .note{color:var(--mute);font-size:12px;margin:8px 0 0}
+[hidden]{display:none!important}
+button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:12px var(--sans);padding:6px 0}
 .card h2,.card h3{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
 .card h2::before,.card h3::before{content:'\25BE';color:var(--gold);font-size:14px;width:14px;flex:none}
 .card.collapsed h2::before,.card.collapsed h3::before{content:'\25B8'}
@@ -61,6 +64,9 @@ button.pill{font:12px var(--sans);cursor:pointer}
 <aside class="stack" id="rail">
   <section class="card" id="conn">
     <h2>Sync to your Google Sheet</h2>
+    <div class="field" id="c-coderow"><label for="c-code">Access code</label><input id="c-code" type="password" autocomplete="off"></div>
+    <div class="tools" style="margin-bottom:8px"><button class="btn" id="c-unlock" type="button">Unlock</button><button class="btn ghost" id="c-lock" type="button" hidden>Lock</button><button class="linkbtn" id="c-reset" type="button" hidden>Forgot code? Reset</button></div>
+    <p class="note" id="c-lmsg" style="margin:0 0 12px"></p>
     <div class="field"><label for="c-url">Script URL</label><input id="c-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></div>
     <div class="field"><label for="c-token">Secret token</label><input id="c-token" type="password" autocomplete="off"></div>
     <div class="tools"><button class="btn" id="c-save" type="button">Save and sync</button><button class="btn ghost" id="c-now" type="button">Sync now</button></div>
@@ -237,8 +243,82 @@ function loadLocal(){
 }
 function saveLocal(){try{localStorage.setItem('gp_s',JSON.stringify(S));localStorage.setItem('gp_t',JSON.stringify(trades))}catch(e){}}
 var CFG={url:'',token:''};
-function loadCfg(){try{var c=JSON.parse(localStorage.getItem('gp_cfg')||'null');if(c&&c.url)CFG=c}catch(e){}}
-function saveCfg(){try{localStorage.setItem('gp_cfg',JSON.stringify(CFG))}catch(e){}}
+/* Access code: the script URL and secret are stored encrypted (AES-GCM, key from PBKDF2 of the code). */
+var VAULT='gp_vault',DAYS30=30*24*3600*1000,cryptoKey=null;
+function isLocked(){return !cryptoKey}
+function b64(buf){var a=new Uint8Array(buf),t='';for(var i=0;i<a.length;i++)t+=String.fromCharCode(a[i]);return btoa(t)}
+function unb64(t){var q=atob(t),a=new Uint8Array(q.length);for(var i=0;i<q.length;i++)a[i]=q.charCodeAt(i);return a}
+function getVault(){try{return JSON.parse(localStorage.getItem(VAULT)||'null')}catch(e){return null}}
+function deriveKey(code,salt){
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']).then(function(km){
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  });
+}
+function sealCfg(key,saltB64,cfg){
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(cfg))).then(function(ct){
+    localStorage.setItem(VAULT,JSON.stringify({salt:saltB64,iv:b64(iv),data:b64(ct)}));
+  });
+}
+function openCfg(key,v){
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(v.iv)},key,unb64(v.data)).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))});
+}
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('gp_keys',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function keyPut(key){return idb().then(function(db){return new Promise(function(res,rej){var t=db.transaction('k','readwrite');t.objectStore('k').put({key:key,exp:Date.now()+DAYS30},'main');t.oncomplete=res;t.onerror=function(){rej(t.error)}})})}
+function keyGet(){return idb().then(function(db){return new Promise(function(res,rej){var q=db.transaction('k').objectStore('k').get('main');q.onsuccess=function(){res(q.result||null)};q.onerror=function(){rej(q.error)}})})}
+function keyDel(){return idb().then(function(db){return new Promise(function(res){var t=db.transaction('k','readwrite');t.objectStore('k').delete('main');t.oncomplete=res;t.onerror=res})}).catch(function(){})}
+function plainCfg(){try{var c=JSON.parse(localStorage.getItem('gp_cfg')||'null');if(c&&typeof c==='object')return {url:c.url||'',token:c.token||''}}catch(e){}return {url:'',token:''}}
+function setLmsg(t){$('c-lmsg').textContent=t}
+function updateLockUI(){
+  var v=getVault(),locked=isLocked();
+  $('c-coderow').hidden=!locked;
+  $('c-unlock').hidden=!locked;$('c-unlock').textContent=v?'Unlock':'Set code';
+  $('c-lock').hidden=locked;$('c-reset').hidden=!(locked&&v);
+  ['c-url','c-token','c-save','c-now'].forEach(function(id){$(id).disabled=locked});
+  var add=$('tform').querySelector('button[type=submit]');if(add)add.disabled=locked;
+  $('c-url').value=locked?'':(CFG.url||'');$('c-token').value=locked?'':(CFG.token||'');
+  if(locked){
+    setLmsg(v?'Locked. Enter your access code to sync and to add or delete trades.':'Set an access code (at least 6 characters) to turn on sync. It protects the saved script URL and secret on this device.');
+    setSync('','Locked');
+  }else setLmsg('Unlocked on this device for 30 days. Tap Lock to lock it now.');
+}
+function afterLockChange(){updateLockUI();render();if(!isLocked())syncAll()}
+function setCode(code){
+  if(code.length<6){setLmsg('The access code must have at least 6 characters.');return Promise.resolve()}
+  var salt=crypto.getRandomValues(new Uint8Array(16)),cfg=plainCfg();
+  return deriveKey(code,salt).then(function(k){
+    return sealCfg(k,b64(salt),cfg).then(function(){
+      localStorage.removeItem('gp_cfg');cryptoKey=k;CFG=cfg;$('c-code').value='';
+      return keyPut(k).catch(function(){});
+    });
+  }).then(afterLockChange).catch(function(){setLmsg('This browser cannot use the access code.')});
+}
+function unlock(code){
+  var v=getVault();if(!v)return Promise.resolve();
+  return deriveKey(code,unb64(v.salt)).then(function(k){
+    return openCfg(k,v).then(function(cfg){
+      cryptoKey=k;CFG={url:cfg.url||'',token:cfg.token||''};$('c-code').value='';
+      return keyPut(k).catch(function(){});
+    });
+  }).then(afterLockChange).catch(function(){setLmsg('Wrong access code.')});
+}
+function lockNow(){cryptoKey=null;CFG={url:'',token:''};keyDel().then(afterLockChange)}
+function resetLock(){
+  localStorage.removeItem(VAULT);localStorage.removeItem('gp_cfg');cryptoKey=null;CFG={url:'',token:''};
+  keyDel().then(afterLockChange);
+}
+function autoUnlock(){
+  var v=getVault();updateLockUI();
+  if(!v||!window.crypto||!crypto.subtle||!window.indexedDB)return Promise.resolve();
+  return keyGet().then(function(rec){
+    if(!rec||rec.exp<Date.now()){return keyDel()}
+    return openCfg(rec.key,v).then(function(cfg){cryptoKey=rec.key;CFG={url:cfg.url||'',token:cfg.token||''};afterLockChange()}).catch(function(){return keyDel()});
+  }).catch(function(){});
+}
+function saveCfg(){
+  var v=getVault();if(!v||!cryptoKey)return Promise.resolve();
+  return sealCfg(cryptoKey,v.salt,CFG);
+}
 function connected(){return !!(CFG.url&&CFG.token)}
 function api(body){
   if(!connected())return Promise.reject(new Error('not connected'));
@@ -274,7 +354,7 @@ function pushTrade(t){
   });
 }
 function syncAll(){
-  if(!connected()){setSync('','Local only');return Promise.resolve()}
+  if(!connected()){setSync('',isLocked()?'Locked':'Local only');return Promise.resolve()}
   setSync('','Syncing...');
   return api({action:'list'}).then(function(r){
     if(!r.ok){var er=new Error(r.error||'denied');er.hint=r.hint;throw er}
@@ -430,7 +510,7 @@ function renderJournal(list_){
     td(usd(r.b,2),'num');
     var c=el('td');var tag=el('span','tag '+(x.result>0?'win':x.result<0?'loss':'even'),x.result>0?'Win':x.result<0?'Loss':'Even');c.appendChild(tag);tr.appendChild(c);
     var del=el('td');
-    if(!demo){var b=el('button','x','\u00d7');b.type='button';b.setAttribute('aria-label','Delete trade');b.addEventListener('click',function(){var keep=trades.slice();trades=trades.filter(function(t){return t.id!==x.id});deleteTrade(x.id).then(function(ok){if(!ok){trades=keep;saveLocal();render();msg('Delete failed. Check your connection and try again.')}});render()});del.appendChild(b)}
+    if(!demo&&!isLocked()){var b=el('button','x','\u00d7');b.type='button';b.setAttribute('aria-label','Delete trade');b.addEventListener('click',function(){var keep=trades.slice();trades=trades.filter(function(t){return t.id!==x.id});deleteTrade(x.id).then(function(ok){if(!ok){trades=keep;saveLocal();render();msg('Delete failed. Check your connection and try again.')}});render()});del.appendChild(b)}
     tr.appendChild(del);tb.appendChild(tr);
   });
 }
@@ -589,6 +669,7 @@ function initForm(){
   function newId(){try{var a=new Uint32Array(2);crypto.getRandomValues(a);return Date.now().toString(36)+a[0].toString(36)+a[1].toString(36)}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
   $('tform').addEventListener('submit',function(e){
     e.preventDefault();
+    if(isLocked()){msg('Unlock with your access code first. Use the Access code box in the sync panel.');return}
     if(demo){demo=false}
     var t={id:newId(),pid:$('t-pid').value.trim(),date:$('t-date').value||todayStr(),pair:$('t-pair').value,side:$('t-side').value,
       lots:parseFloat($('t-lots').value),pips:parseFloat($('t-pips').value),result:parseFloat($('t-res').value),synced:false};
@@ -614,11 +695,23 @@ function initForm(){
 
 /* ---------- connect panel ---------- */
 function initConn(){
-  $('c-url').value=CFG.url||'';$('c-token').value=CFG.token||'';
+  if(!window.crypto||!crypto.subtle){$('c-unlock').disabled=true;setLmsg('This browser cannot use the access code. Open the page over https in Safari or Chrome.')}
+  $('c-unlock').addEventListener('click',function(){
+    var c=$('c-code').value;if(!c){setLmsg('Enter your access code.');return}
+    if(getVault())unlock(c);else setCode(c);
+  });
+  $('c-code').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('c-unlock').click()}});
+  $('c-lock').addEventListener('click',lockNow);
+  $('c-reset').addEventListener('click',function(){
+    if($('c-reset').dataset.sure!=='1'){$('c-reset').dataset.sure='1';$('c-reset').textContent='Tap again to erase the saved URL and secret';return}
+    $('c-reset').dataset.sure='';$('c-reset').textContent='Forgot code? Reset';resetLock();
+  });
   $('c-save').addEventListener('click',function(){
+    if(isLocked())return;
     var u=$('c-url').value.trim(),t=$('c-token').value.trim();
     if(u&&u.indexOf('https://script.google.com/')!==0){$('c-msg').textContent='The URL must start with https://script.google.com/';return}
-    CFG={url:u,token:t};saveCfg();$('c-msg').textContent=u&&t?'Saved on this device. Syncing...':'Cleared. Working locally.';syncAll();
+    CFG={url:u,token:t};
+    saveCfg().then(function(){$('c-msg').textContent=u&&t?'Saved (encrypted) on this device. Syncing...':'Cleared. Working locally.';syncAll()});
   });
   $('c-now').addEventListener('click',syncAll);
   $('sync').addEventListener('click',syncAll);
@@ -666,11 +759,11 @@ function initFold(){
 }
 
 /* ---------- start ---------- */
-loadLocal();loadCfg();
+loadLocal();
 initInputs();initForm();initCharts();initConn();
 render();runSim();
 initFold();window.__foldReady=true;decorate();
-syncAll();
+autoUnlock();
 })();
 </script>
 </body>
