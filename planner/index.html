@@ -255,6 +255,12 @@ function saveSettings(){
     api({action:'saveSettings',settings:S}).catch(function(){});
   },800);
 }
+function whyFailed(e){
+  var m=String(e&&e.message||e);
+  if(m==='denied')return 'The script rejected the secret. It must match the TOKEN line in the script exactly. After changing the script, deploy a new version.';
+  if(m==='not connected')return 'Enter the script URL and secret, then tap Save and sync.';
+  return 'Could not reach the script. The URL must end in /exec, and Who has access must be Anyone. After changing the script, deploy a new version.';
+}
 function hhmm(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
 function msg(txt){var m=$('t-msg');m.textContent=txt||'';m.hidden=!txt}
 function pushTrade(t){
@@ -279,8 +285,8 @@ function syncAll(){
     if(r.settings&&typeof r.settings==='object'){S=Object.assign({},DEF,r.settings);pushInputs(false)}
     saveLocal();render();runSim();
     return Promise.all(local.map(function(t){return pushTrade(t).catch(function(){})}));
-  }).then(function(){render();setSync('ok','Synced '+hhmm())}).catch(function(e){
-    setSync('err','Sync failed. Tap to retry');
+  }).then(function(){render();setSync('ok','Synced '+hhmm());$('c-msg').textContent='Connected. Stored on this device only.'}).catch(function(e){
+    setSync('err','Sync failed. Tap to retry');$('c-msg').textContent=whyFailed(e);
   });
 }
 function deleteTrade(id){
@@ -595,7 +601,7 @@ function initForm(){
     trades.push(t);saveLocal();
     $('t-pid').value='';$('t-lots').value='';$('t-pips').value='';$('t-res').value='';touched=false;
     render();runSim();
-    if(connected()){pushTrade(t).then(function(){render();setSync('ok','Synced '+hhmm())}).catch(function(){setSync('err','Not synced yet. Tap to retry')})}
+    if(connected()){pushTrade(t).then(function(){render();setSync('ok','Synced '+hhmm())}).catch(function(e){setSync('err','Not synced yet. Tap to retry');$('c-msg').textContent=whyFailed(e)})}
   });
   $('b-demo').addEventListener('click',function(){demo=!demo;render();runSim()});
   $('b-csv').addEventListener('click',function(){
