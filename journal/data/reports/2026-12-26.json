@@ -1,0 +1,98 @@
+{
+ "date": "2026-12-26",
+ "window_hkt": "2026-12-26 00:00 to 23:30",
+ "partial": true,
+ "generated_hkt": "2026-12-27 00:26",
+ "headline": "26 Dec (HK): Saturday, only BTC traded. HMA 2H and 4H had 2 BTCUSD sell signals (-0.58 ATR net), HMA+CVD M30 2 BTCUSD buys (+1.77 ATR net); no M30 HMA, VP or tier alerts.",
+ "why": [
+  "HMA 2H and 4H: 2 BTCUSD SELL signals, none in profit, -0.58 ATR net; one closed at break-even, one still open.",
+  "HMA+CVD M30: 2 BTCUSD BUY signals, +1.77 ATR net; one hit the 3 ATR target (+3.00), the other was stopped by the trail (-1.23).",
+  "BTCUSD ranged 48604.95 to 50231.66 on the HK day, so the sells lost ground and the CVD buys mostly worked. Forex and metals were closed.",
+  "Report is marked partial because the sheet's last bar row is 23:30 HKT (no 24:00 row arrived); the window is otherwise complete."
+ ],
+ "market": [
+  "Central banks and data: no central bank decisions and no high-impact releases in the TradingView calendar for the HK day (USD, EUR, GBP, JPY, CHF, CAD, AUD, NZD). Saturday after Christmas.",
+  "Gold: no XAUUSD bars on the HK day (market closed since 25 Dec 02:30 HKT); last bar high 3640.44, low 3635.70 on 24 Dec. Last verified driver, from a stored USAGOLD page of 24 Dec: sticky inflation and about 85% priced chance of a Fed hike in January; the dip bounce was called holiday positioning. No driver for 26 Dec could be verified.",
+  "BTC: BTCUSD range 48604.95 to 50231.66 on the HK day (candle cache). I could not verify a driver for 26 Dec. Earlier, Cointelegraph (24 Dec) tied BTC near 50K to eased Iran tensions, the US-China trade truce extension and a Christmas Day options expiry of about 9.5B.",
+  "Other major news: none found dated 26 Dec 2026. Cointelegraph of 24 Dec reported the US and China extended their trade truce by six months to 10 Jul 2027 and oil fell for a second day.",
+  "Next 24 hours (HKT): no high-impact events in the calendar (Sunday 27 Dec). Coming up: no central bank decisions in the next 14 days in the TradingView money calendar; only minor releases (Fed balance sheet 29 Dec, ECB money data 30 Dec 17:00 HKT)."
+ ],
+ "sources": [
+  {
+   "title": "USAGOLD daily precious metals report, 24 Dec 2026 (stored page)",
+   "url": "https://www.usagold.com/daily-precious-metals-market-report-december-24-2026/"
+  },
+  {
+   "title": "Cointelegraph: Bitcoin nears 50K as global tensions ease (24 Dec 2026)",
+   "url": "https://cointelegraph.com/news/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks"
+  },
+  {
+   "title": "BBN Times: BTC slips to 47,000 before Christmas options expiry (24 Dec 2026, stored page)",
+   "url": "https://www.bbntimes.com/financial/bitcoin-price-today-btc-47000-christmas-options-expiry"
+  }
+ ],
+ "tables": [
+  {
+   "name": "HMA 2H and 4H",
+   "unit": "ATR",
+   "signals": 2,
+   "in_profit": 0,
+   "net": -0.58,
+   "status": {
+    "be": 1,
+    "open": 1
+   },
+   "trades": [
+    {
+     "time": "02:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": 0.0,
+     "status": "be"
+    },
+    {
+     "time": "18:00",
+     "symbol": "BTCUSD",
+     "side": "SELL",
+     "result": -0.58,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD M30",
+   "unit": "ATR",
+   "signals": 2,
+   "in_profit": 1,
+   "net": 1.77,
+   "status": {
+    "target": 1,
+    "trail": 1
+   },
+   "trades": [
+    {
+     "time": "05:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    },
+    {
+     "time": "17:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": -1.23,
+     "status": "trail"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "denied_rows_24h": 0,
+  "last_bar_row_hkt": "2026-12-26 23:30",
+  "log4h_last_row_hkt": "2026-12-26 22:00",
+  "log4h_stale": false,
+  "unscored_signals": 0
+ },
+ "method": "HMA scored with a stop of 2 ATR, target 3 ATR, a 1.5 ATR live trailing stop and break-even (+2 pips after +1 ATR). VP and tier alerts use the alert's own SL and TP, with the stop moved to entry after +1R. 30m wicks count. Open trades show the floating result at the time of the report."
+}

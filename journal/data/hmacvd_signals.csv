@@ -417,4 +417,6 @@ signal_hkt,symbol,tf,side,price,atr_pips,delay_bars,scored,result_ATR,pips,statu
 2026-12-24 22:30,USDJPY,30,SELL,161.86,5.5,0,yes,-1.28,-7.1,trail,
 2026-12-24 23:30,XAGUSD,30,BUY,42.654,20.2,0,yes,-1.29,-26.0,trail,
 2026-12-25 04:00,GBPUSD,30,SELL,1.27949,8.7,0,yes,0.57,4.9,open,
-2026-12-25 05:00,USDJPY,30,BUY,161.918,5.8,0,yes,,,,
+2026-12-25 05:00,USDJPY,30,BUY,161.918,5.8,0,yes,-0.8,-4.6,open,
+2026-12-26 05:00,BTCUSD,30,BUY,49362.57,2677.5,0,yes,3.0,8032.5,target,
+2026-12-26 17:30,BTCUSD,30,BUY,49059.04,2402.0,0,yes,-1.23,-2961.5,trail,
