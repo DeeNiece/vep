@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-27",
+ "window_hkt": "2026-12-27 00:00 to 24:00",
+ "partial": false,
+ "generated_hkt": "2026-12-28 15:19",
+ "headline": "27 Dec (HK): Sunday, only BTC traded. HMA+CVD had 2 BTCUSD buys (+3.21 ATR net, both in profit); no HMA, VP or M30 tier alerts.",
+ "why": [
+  "HMA+CVD M30: 1 BTCUSD BUY at 12:30, hit the 3 ATR target (+3.00).",
+  "HMA+CVD 2H and 4H: 1 BTCUSD BUY at 12:00, closed by the trailing stop at +0.21 ATR.",
+  "BTCUSD ranged 48911.21 to 50139.73 on the HK day (candle cache); forex and metals were closed.",
+  "Health: 35 receiver rows with reason denied (wrong or missing token) in the last 24 hours."
+ ],
+ "market": [
+  "Central banks and data: no central bank decisions and no high-impact releases in the TradingView calendar for the HK day (USD, EUR, GBP, JPY, CHF, CAD, AUD, NZD). Sunday.",
+  "Gold: no XAUUSD bars on the HK day (market closed for the weekend). I could not verify a driver for 27 Dec.",
+  "BTC: BTCUSD range 48911.21 to 50139.73 on the HK day (candle cache). I could not verify a driver for 27 Dec; the web search returned mostly 2025 pages and no dated 27 Dec 2026 article I could check.",
+  "Other major news: none found dated 27 Dec 2026.",
+  "Next 24 hours (HKT): no high-impact events in the TradingView calendar for 28 Dec 15:17 to 29 Dec 15:17. Coming up: no central bank decisions in the next 14 days in the money calendar; only minor releases (Fed balance sheet 29 Dec 05:30 HKT, ECB money data 30 Dec 17:00 HKT)."
+ ],
+ "sources": [],
+ "tables": [
+  {
+   "name": "HMA+CVD M30",
+   "unit": "ATR",
+   "signals": 1,
+   "in_profit": 1,
+   "net": 3.0,
+   "status": {
+    "target": 1
+   },
+   "trades": [
+    {
+     "time": "12:30",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 3.0,
+     "status": "target"
+    }
+   ]
+  },
+  {
+   "name": "HMA+CVD 2H and 4H",
+   "unit": "ATR",
+   "signals": 1,
+   "in_profit": 1,
+   "net": 0.21,
+   "status": {
+    "trail": 1
+   },
+   "trades": [
+    {
+     "time": "12:00",
+     "symbol": "BTCUSD",
+     "side": "BUY",
+     "result": 0.21,
+     "status": "trail"
+    }
+   ]
+  }
+ ],
+ "health": {
+  "denied_rows_24h": 35,
+  "last_bar_row_hkt": "2026-12-28 15:00",
+  "log4h_last_row_hkt": "2026-12-28 15:00",
+  "log4h_stale": false,
+  "unscored_signals": 0
+ },
+ "method": "HMA scored with a stop of 2 ATR, target 3 ATR, a 1.5 ATR live trailing stop and break-even (+2 pips after +1 ATR). VP and tier alerts use the alert's own SL and TP, with the stop moved to entry after +1R. 30m wicks count. Open trades show the floating result at the time of the report."
+}
