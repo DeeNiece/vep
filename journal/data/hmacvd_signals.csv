@@ -428,18 +428,56 @@ signal_hkt,symbol,tf,side,price,atr_pips,delay_bars,scored,result_ATR,pips,statu
 2026-12-28 09:00,XAGUSD,30,BUY,42.711,20.6,0,yes,-1.5,-30.9,trail,
 2026-12-28 09:30,CADJPY,30,BUY,112.926,8.2,0,yes,0.24,2.0,be,
 2026-12-28 09:30,XAGUSD,30,SELL,42.477,22.9,0,yes,3.0,68.7,target,
-2026-12-28 10:00,AUDUSD,120,SELL,0.64993,11.2,1,yes,1.23,13.8,open,2H
+2026-12-28 10:00,AUDUSD,120,SELL,0.64993,11.2,1,yes,0.63,7.0,trail,2H
 2026-12-28 11:00,USDCHF,30,BUY,0.86372,7.7,2,yes,0.53,4.0,trail,
-2026-12-28 11:00,XAGUSD,120,SELL,41.733,46.1,0,yes,-0.22,-10.0,open,2H
+2026-12-28 11:00,XAGUSD,120,SELL,41.733,46.1,0,yes,-0.18,-8.4,open,2H
 2026-12-28 11:00,XAUUSD,120,SELL,3593.04,185.8,0,yes,-1.08,-201.5,trail,2H; ATR from 4 bar(s) earlier
 2026-12-28 12:30,CADJPY,15,BUY,112.996,,0,no,,,,no ATR in the sheet for this bar
-2026-12-28 12:30,GBPUSD,120,SELL,1.27635,17.1,0,yes,-0.16,-2.8,open,2H
+2026-12-28 12:30,GBPUSD,120,SELL,1.27635,17.1,0,yes,-0.8,-13.7,trail,2H
 2026-12-28 12:30,USDCAD,120,BUY,1.43594,,0,no,,,,no ATR in the sheet for this bar
 2026-12-28 13:00,AUDJPY,30,BUY,105.426,11.8,0,yes,0.17,2.0,be,
 2026-12-28 13:00,GBPJPY,30,BUY,207.159,15.6,0,yes,3.0,46.8,target,
 2026-12-28 13:00,XAGUSD,15,BUY,42.186,,0,no,,,,no ATR in the sheet for this bar
 2026-12-28 14:00,GBPJPY,15,BUY,207.292,,3,no,,,,no ATR in the sheet for this bar
-2026-12-28 14:00,USDCHF,120,BUY,0.86521,12.9,0,yes,-0.67,-8.6,open,2H
+2026-12-28 14:00,USDCHF,120,BUY,0.86521,12.9,0,yes,-0.85,-11.0,trail,2H
 2026-12-28 14:30,AUDNZD,15,SELL,1.20858,,1,no,,,,no ATR in the sheet for this bar
 2026-12-28 14:30,BTCUSD,15,BUY,48369.26,,0,no,,,,no ATR in the sheet for this bar
 2026-12-28 15:30,AUDUSD,15,SELL,0.64812,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 15:30,GBPUSD,30,BUY,1.27705,10.1,0,yes,-1.5,-15.1,trail,
+2026-12-28 15:30,XAUUSD,15,SELL,3599.11,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 16:00,AUDJPY,15,SELL,105.491,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 16:00,EURUSD,15,SELL,1.06802,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 16:00,EURUSD,30,SELL,1.06802,9.5,0,yes,-0.64,-6.0,trail,
+2026-12-28 16:30,AUDJPY,15,BUY,105.547,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 16:30,GBPUSD,15,SELL,1.27563,,2,no,,,,no ATR in the sheet for this bar
+2026-12-28 16:30,USDCAD,15,BUY,1.4363,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 16:30,USDCAD,30,BUY,1.43664,10.1,0,yes,-0.67,-6.7,trail,
+2026-12-28 16:30,USDCHF,15,BUY,0.86535,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 17:00,AUDNZD,15,BUY,1.20963,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 17:30,BTCUSD,15,BUY,48140.18,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 18:00,AUDJPY,120,BUY,105.763,19.7,0,yes,-0.08,-1.5,open,2H
+2026-12-28 18:00,XAGUSD,30,BUY,41.804,22.6,0,yes,-1.24,-28.0,trail,
+2026-12-28 18:30,EURUSD,15,BUY,1.06892,,1,no,,,,no ATR in the sheet for this bar
+2026-12-28 18:30,EURUSD,30,BUY,1.06892,9.8,0,yes,-1.43,-14.0,trail,
+2026-12-28 18:30,GBPUSD,15,BUY,1.27738,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 18:30,GBPUSD,30,BUY,1.27738,11.0,0,yes,-1.19,-13.1,trail,
+2026-12-28 18:30,XAGUSD,15,BUY,41.748,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 19:00,AUDNZD,15,SELL,1.20838,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 19:30,EURUSD,30,SELL,1.06751,9.7,0,yes,-0.84,-8.2,trail,
+2026-12-28 20:00,XAUUSD,30,SELL,3596.91,86.9,0,yes,0.25,22.2,trail,
+2026-12-28 20:30,AUDUSD,15,SELL,0.64942,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 20:30,USDCAD,15,BUY,1.43736,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 20:30,USDCHF,15,BUY,0.86563,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 20:30,USDCHF,30,BUY,0.86542,9.1,0,yes,-0.97,-8.8,trail,ATR from 1 bar(s) earlier
+2026-12-28 21:00,XAGUSD,15,SELL,41.609,,1,no,,,,no ATR in the sheet for this bar
+2026-12-28 21:00,XAGUSD,30,BUY,41.81,20.7,0,yes,-1.43,-29.7,trail,
+2026-12-28 21:30,BTCUSD,15,BUY,48290.41,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 21:30,XAGUSD,30,SELL,41.533,21.4,0,yes,-1.38,-29.5,trail,
+2026-12-28 22:00,CADJPY,15,BUY,113.339,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 22:30,GBPUSD,15,SELL,1.27727,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 23:00,GBPUSD,15,BUY,1.27803,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 23:30,AUDJPY,15,BUY,105.795,,0,no,,,,no ATR in the sheet for this bar
+2026-12-28 23:30,GBPUSD,15,SELL,1.27747,,0,no,,,,no ATR in the sheet for this bar
+2026-12-29 00:00,CADJPY,15,SELL,113.263,,0,no,,,,no ATR in the sheet for this bar
+2026-12-29 00:00,GBPUSD,15,BUY,1.27779,,0,no,,,,no ATR in the sheet for this bar
+2026-12-29 00:00,USDCAD,15,BUY,1.43611,,0,no,,,,no ATR in the sheet for this bar
