@@ -679,9 +679,117 @@ signal_hkt,symbol,tf,side,price,atr_pips,delay_bars,scored,result_ATR,pips,statu
 2026-12-30 22:30,USDJPY,15,SELL,162.429,,0,no,,,,no ATR in the sheet for this bar
 2026-12-30 22:30,XAUUSD,15,BUY,3546.48,,0,no,,,,no ATR in the sheet for this bar
 2026-12-30 23:00,GBPJPY,15,SELL,206.449,,0,no,,,,no ATR in the sheet for this bar
-2026-12-30 23:00,USDJPY,30,SELL,162.286,9.3,0,yes,-0.08,-0.7,open,
+2026-12-30 23:00,USDJPY,30,SELL,162.286,9.3,0,yes,-0.81,-7.6,trail,
 2026-12-30 23:00,XAGUSD,30,BUY,41.333,23.6,0,yes,-1.46,-34.4,trail,
 2026-12-30 23:30,AUDUSD,30,BUY,0.64815,5.7,0,yes,0.35,2.0,be,
 2026-12-30 23:30,USDCAD,30,SELL,1.44063,9.6,2,yes,0.21,2.0,be,
-2026-12-31 00:00,USDCHF,120,SELL,0.86641,14.1,0,yes,-0.34,-4.8,open,2H
+2026-12-31 00:00,USDCHF,120,SELL,0.86641,14.1,0,yes,-1.44,-20.2,trail,2H
 2026-12-31 00:00,XAGUSD,15,SELL,40.813,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 00:30,AUDJPY,15,SELL,105.132,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 00:30,AUDNZD,15,BUY,1.20954,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 00:30,EURUSD,15,SELL,1.06056,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 00:30,GBPJPY,15,SELL,206.418,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 00:30,XAUUSD,15,SELL,3526.78,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 01:00,AUDUSD,15,SELL,0.64744,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 01:00,CADJPY,15,SELL,112.579,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 01:00,GBPJPY,30,SELL,206.376,19.4,0,yes,0.71,13.8,trail,
+2026-12-31 01:00,USDCAD,15,BUY,1.44285,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 01:00,USDJPY,15,BUY,162.433,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 01:00,XAGUSD,30,SELL,40.363,25.3,1,yes,-1.08,-27.3,trail,
+2026-12-31 01:00,XAUUSD,30,SELL,3519.72,104.6,0,yes,-0.91,-95.3,trail,
+2026-12-31 02:00,CADJPY,30,SELL,112.596,9.8,0,yes,0.2,2.0,be,
+2026-12-31 02:30,USDCAD,30,BUY,1.44321,11.4,0,yes,-1.32,-15.0,trail,
+2026-12-31 03:00,AUDNZD,15,SELL,1.20917,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 03:30,USDCHF,15,SELL,0.8681,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 03:30,USDJPY,15,SELL,162.27,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 04:30,AUDUSD,15,BUY,0.64716,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 04:30,EURUSD,15,SELL,1.0599,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 05:00,BTCUSD,15,BUY,48276.85,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 05:00,USDJPY,15,BUY,162.392,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 05:00,USDJPY,30,BUY,162.392,10.1,0,yes,-0.89,-8.9,trail,
+2026-12-31 05:30,BTCUSD,15,BUY,48386.34,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 06:00,BTCUSD,30,BUY,48770.93,2959.8,0,yes,3.0,8879.4,target,
+2026-12-31 06:00,XAUUSD,15,SELL,3524.14,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 06:30,GBPJPY,15,BUY,206.2,,3,no,,,,no ATR in the sheet for this bar
+2026-12-31 07:00,GBPUSD,15,BUY,1.27001,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 07:30,CADJPY,30,BUY,112.595,8.4,0,yes,-1.27,-10.7,trail,
+2026-12-31 07:30,XAGUSD,15,SELL,40.401,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 08:00,AUDUSD,30,BUY,0.64713,4.8,2,yes,0.42,2.0,be,
+2026-12-31 08:00,GBPJPY,30,BUY,206.291,13.4,0,yes,-1.5,-20.1,trail,
+2026-12-31 08:00,USDCAD,15,BUY,1.4427,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 08:00,USDCHF,15,BUY,0.86904,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 08:30,AUDUSD,15,BUY,0.6472,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 09:00,AUDNZD,15,BUY,1.21032,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 09:00,CADJPY,15,SELL,112.535,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 09:00,EURUSD,30,BUY,1.05988,5.9,0,yes,-1.18,-6.9,trail,
+2026-12-31 09:00,USDJPY,15,SELL,162.313,,1,no,,,,no ATR in the sheet for this bar
+2026-12-31 09:30,GBPJPY,30,SELL,206.07,13.4,0,yes,-0.58,-7.8,trail,
+2026-12-31 09:30,USDJPY,30,SELL,162.31,9.0,0,yes,-0.89,-8.0,trail,
+2026-12-31 09:30,XAGUSD,30,BUY,40.382,19.7,3,yes,3.0,59.1,target,
+2026-12-31 09:30,XAUUSD,30,BUY,3525.83,93.3,3,yes,3.0,279.9,target,
+2026-12-31 10:00,AUDJPY,15,SELL,105.054,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 10:00,EURUSD,15,SELL,1.05928,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 10:00,XAUUSD,15,BUY,3531.57,,1,no,,,,no ATR in the sheet for this bar
+2026-12-31 10:30,EURUSD,30,SELL,1.05896,6.3,1,yes,-1.5,-9.4,trail,
+2026-12-31 10:30,XAGUSD,15,BUY,40.478,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 11:00,AUDJPY,15,BUY,105.431,,3,no,,,,no ATR in the sheet for this bar
+2026-12-31 11:00,CADJPY,15,BUY,112.593,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 11:00,USDJPY,15,BUY,162.395,,1,no,,,,no ATR in the sheet for this bar
+2026-12-31 11:00,XAGUSD,120,BUY,41.677,50.4,0,yes,0.04,2.0,be,2H
+2026-12-31 11:00,XAUUSD,120,BUY,3568.39,210.1,0,yes,0.01,2.0,be,2H
+2026-12-31 11:30,GBPJPY,15,BUY,206.204,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 11:30,USDCAD,15,SELL,1.44152,,2,no,,,,no ATR in the sheet for this bar
+2026-12-31 12:00,EURUSD,15,SELL,1.05919,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 12:30,USDJPY,30,BUY,162.399,8.7,0,yes,3.0,26.1,target,
+2026-12-31 13:00,GBPJPY,30,BUY,206.191,13.6,0,yes,-0.95,-12.9,trail,
+2026-12-31 13:30,GBPUSD,30,SELL,1.26932,7.6,0,yes,0.64,4.9,trail,
+2026-12-31 14:00,AUDJPY,120,BUY,105.486,19.7,0,yes,1.11,21.8,open,2H
+2026-12-31 14:00,AUDNZD,15,BUY,1.215,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 14:00,CADJPY,120,BUY,112.668,15.2,0,yes,-0.95,-14.5,trail,2H
+2026-12-31 14:00,EURUSD,15,SELL,1.05886,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 14:00,GBPUSD,15,SELL,1.2692,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 14:00,USDCAD,15,BUY,1.44186,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 15:00,BTCUSD,30,SELL,50921.52,3913.3,0,yes,3.0,11739.9,target,
+2026-12-31 15:00,GBPUSD,15,SELL,1.26947,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 15:30,AUDJPY,15,SELL,105.392,,1,no,,,,no ATR in the sheet for this bar
+2026-12-31 15:30,XAGUSD,15,BUY,42.27,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 16:00,GBPJPY,15,SELL,206.078,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 16:00,GBPJPY,30,SELL,205.956,13.6,0,yes,-1.5,-20.4,trail,
+2026-12-31 16:00,GBPUSD,30,SELL,1.26792,8.1,0,yes,-1.5,-12.1,trail,
+2026-12-31 16:00,USDCAD,15,BUY,1.44214,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 16:00,USDCAD,30,BUY,1.44277,7.9,0,yes,0.47,3.7,trail,
+2026-12-31 17:00,GBPJPY,15,BUY,206.393,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 17:00,GBPJPY,30,BUY,206.393,16.8,0,yes,1.08,18.1,trail,
+2026-12-31 17:00,XAGUSD,15,BUY,42.207,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 17:30,EURUSD,15,BUY,1.05969,,1,no,,,,no ATR in the sheet for this bar
+2026-12-31 17:30,GBPUSD,15,BUY,1.27058,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 17:30,XAGUSD,15,BUY,42.275,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 18:00,EURUSD,30,BUY,1.0604,9.4,0,yes,-1.31,-12.3,trail,
+2026-12-31 18:00,GBPJPY,120,BUY,206.775,36.6,0,yes,-0.23,-8.5,open,2H
+2026-12-31 18:00,GBPUSD,30,BUY,1.27224,11.3,1,yes,-1.37,-15.5,trail,
+2026-12-31 18:30,USDCHF,15,BUY,0.87191,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 19:00,XAUUSD,15,SELL,3553.51,,1,no,,,,no ATR in the sheet for this bar
+2026-12-31 19:30,AUDJPY,15,BUY,105.448,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 19:30,BTCUSD,15,BUY,50977.87,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 19:30,CADJPY,15,BUY,112.666,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 20:00,EURUSD,15,SELL,1.05863,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 20:00,GBPJPY,15,SELL,206.54,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 20:30,AUDJPY,30,BUY,105.468,10.1,0,yes,0.2,2.0,be,
+2026-12-31 20:30,CADJPY,30,BUY,112.674,7.5,0,yes,-0.85,-6.4,trail,
+2026-12-31 20:30,GBPUSD,15,SELL,1.27108,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 20:30,USDJPY,15,BUY,162.564,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 21:30,AUDNZD,15,BUY,1.21477,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 21:30,EURUSD,30,SELL,1.0578,9.8,0,yes,-0.78,-7.6,trail,
+2026-12-31 21:30,USDCAD,15,BUY,1.44384,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 22:00,AUDJPY,15,BUY,105.437,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 22:00,AUDNZD,15,BUY,1.21487,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 22:00,USDCHF,15,BUY,0.87155,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 22:00,XAGUSD,15,BUY,42.329,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 22:00,XAUUSD,15,BUY,3564.62,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 22:30,USDCHF,15,BUY,0.87056,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 22:30,XAGUSD,30,BUY,42.954,31.4,0,yes,-0.71,-22.2,trail,
+2026-12-31 23:00,AUDUSD,15,BUY,0.64927,,0,no,,,,no ATR in the sheet for this bar
+2026-12-31 23:00,AUDUSD,30,BUY,0.64927,7.4,0,yes,-0.64,-4.7,trail,
+2026-12-31 23:00,GBPJPY,15,BUY,206.74,,0,no,,,,no ATR in the sheet for this bar
+2027-01-01 00:00,USDCAD,15,SELL,1.44212,,1,no,,,,no ATR in the sheet for this bar
+2027-01-01 00:00,USDCHF,30,BUY,0.87277,10.6,0,yes,0.16,1.6,open,
