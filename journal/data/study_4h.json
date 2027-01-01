@@ -1,5 +1,5 @@
 {
- "asof": "01 Jan 2027 00:00 HK (automatic update)",
+ "asof": "02 Jan 2027 00:00 HK (automatic update)",
  "alerts": [
   {
    "sym": "AUDJPY",
@@ -2254,11 +2254,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "CAUTION counter-trend. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "CAUTION counter-trend. From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 2.71,
-   "now": 0.28,
-   "pips": 15.1
+   "now": 0.69,
+   "pips": 37.0
   },
   {
    "sym": "XAGUSD",
@@ -2552,11 +2552,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 2.77,
    "now": 2.21,
-   "pips": 2136.9
+   "pips": 2139.6
   },
   {
    "sym": "CADJPY",
@@ -2950,11 +2950,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 2.77,
-   "now": 2.62,
-   "pips": 159.0
+   "peak": 2.93,
+   "now": 2.93,
+   "pips": 177.6
   },
   {
    "sym": "CADJPY",
@@ -3008,11 +3008,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 2.3,
-   "now": -0.05,
-   "pips": -2.6
+   "now": 0.35,
+   "pips": 19.3
   },
   {
    "sym": "XAUUSD",
@@ -3086,11 +3086,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 2.79,
-   "now": 0.49,
-   "pips": 24.5
+   "now": 0.86,
+   "pips": 43.2
   },
   {
    "sym": "EURUSD",
@@ -3144,11 +3144,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 2.89,
-   "now": 0.04,
-   "pips": 3.4
+   "now": 0.27,
+   "pips": 22.0
   },
   {
    "sym": "EURUSD",
@@ -3302,11 +3302,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 2.87,
-   "now": 1.66,
-   "pips": 164.9
+   "now": 1.93,
+   "pips": 191.0
   },
   {
    "sym": "CADJPY",
@@ -3360,11 +3360,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 2.26,
-   "now": 2.12,
-   "pips": 133.4
+   "peak": 2.42,
+   "now": 2.42,
+   "pips": 152.0
   },
   {
    "sym": "XAGUSD",
@@ -3418,11 +3418,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 1.94,
-   "now": 1.82,
-   "pips": 132.4
+   "peak": 2.08,
+   "now": 2.08,
+   "pips": 151.0
   },
   {
    "sym": "AUDJPY",
@@ -3436,11 +3436,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 2.22,
-   "now": 1.49,
-   "pips": 99.9
+   "now": 1.21,
+   "pips": 81.3
   },
   {
    "sym": "CADJPY",
@@ -3474,11 +3474,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 1.39,
-   "now": -0.02,
-   "pips": -2.4
+   "now": -0.25,
+   "pips": -28.5
   },
   {
    "sym": "CADJPY",
@@ -3492,11 +3492,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 2.21,
-   "now": 1.24,
-   "pips": 66.0
+   "now": 0.83,
+   "pips": 44.1
   },
   {
    "sym": "CADJPY",
@@ -3510,11 +3510,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 2.19,
-   "now": 1.2,
-   "pips": 62.7
+   "now": 0.78,
+   "pips": 40.8
   },
   {
    "sym": "GBPUSD",
@@ -3528,11 +3528,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 1.38,
-   "now": 1.09,
-   "pips": 66.6
+   "peak": 1.59,
+   "now": 1.59,
+   "pips": 97.5
   },
   {
    "sym": "GBPUSD",
@@ -3566,11 +3566,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 1.44,
-   "now": -0.16,
-   "pips": -15.7
+   "now": -0.42,
+   "pips": -41.8
   },
   {
    "sym": "BTCUSD",
@@ -3584,11 +3584,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 2.39,
-   "now": 1.48,
-   "pips": 3009.2
+   "now": 1.21,
+   "pips": 2460.3
   },
   {
    "sym": "GBPJPY",
@@ -3622,11 +3622,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 1.42,
-   "now": 1.1,
-   "pips": 62.9
+   "peak": 1.64,
+   "now": 1.64,
+   "pips": 93.8
   },
   {
    "sym": "GBPUSD",
@@ -3640,11 +3640,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 1.49,
-   "now": 1.17,
-   "pips": 67.0
+   "peak": 1.71,
+   "now": 1.71,
+   "pips": 97.9
   },
   {
    "sym": "USDJPY",
@@ -3658,11 +3658,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 2.28,
-   "now": 2.11,
-   "pips": 108.8
+   "peak": 2.47,
+   "now": 2.47,
+   "pips": 127.4
   },
   {
    "sym": "USDJPY",
@@ -3676,11 +3676,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 2.12,
-   "now": 1.94,
-   "pips": 94.8
+   "peak": 2.32,
+   "now": 2.32,
+   "pips": 113.4
   },
   {
    "sym": "GBPUSD",
@@ -3754,11 +3754,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 1.99,
-   "now": 1.65,
-   "pips": 87.2
+   "peak": 2.23,
+   "now": 2.23,
+   "pips": 118.1
   },
   {
    "sym": "AUDUSD",
@@ -3772,11 +3772,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 1.42,
-   "now": 0.64,
-   "pips": 20.0
+   "now": 1.23,
+   "pips": 38.7
   },
   {
    "sym": "GBPUSD",
@@ -3810,11 +3810,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 1.96,
-   "now": 1.51,
-   "pips": 67.2
+   "peak": 2.51,
+   "now": 2.51,
+   "pips": 111.6
   },
   {
    "sym": "XAUUSD",
@@ -3908,11 +3908,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 1.2,
-   "now": 0.3,
-   "pips": 16.4
+   "now": -0.04,
+   "pips": -2.2
   },
   {
    "sym": "GBPUSD",
@@ -3926,11 +3926,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 2.03,
-   "now": 1.69,
-   "pips": 90.2
+   "peak": 2.26,
+   "now": 2.26,
+   "pips": 121.1
   },
   {
    "sym": "GBPUSD",
@@ -3944,11 +3944,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
-   "peak": 2.04,
-   "now": 1.7,
-   "pips": 91.0
+   "peak": 2.27,
+   "now": 2.27,
+   "pips": 121.9
   },
   {
    "sym": "AUDUSD",
@@ -3962,11 +3962,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 1.33,
-   "now": 0.59,
-   "pips": 19.8
+   "now": 1.15,
+   "pips": 38.5
   },
   {
    "sym": "XAGUSD",
@@ -4000,11 +4000,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 1.03,
-   "now": 0.25,
-   "pips": 24.6
+   "now": 0.52,
+   "pips": 50.7
   },
   {
    "sym": "CADJPY",
@@ -4018,11 +4018,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 0.61,
-   "now": -0.24,
-   "pips": -11.5
+   "now": 0.22,
+   "pips": 10.4
   },
   {
    "sym": "AUDJPY",
@@ -4036,11 +4036,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 0.72,
-   "now": -0.47,
-   "pips": -27.7
+   "now": -0.16,
+   "pips": -9.1
   },
   {
    "sym": "GBPJPY",
@@ -4054,11 +4054,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 0.45,
-   "now": -0.33,
-   "pips": -32.1
+   "now": -0.06,
+   "pips": -6.0
   },
   {
    "sym": "CADJPY",
@@ -4072,11 +4072,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 0.24,
-   "now": -0.62,
-   "pips": -29.4
+   "now": -0.16,
+   "pips": -7.5
   },
   {
    "sym": "BTCUSD",
@@ -4090,11 +4090,11 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 0.86,
-   "now": -0.12,
-   "pips": -218.2
+   "now": -0.43,
+   "pips": -767.1
   },
   {
    "sym": "BTCUSD",
@@ -4107,12 +4107,14 @@
    "sl": 49555.21,
    "src": "log",
    "tradable": true,
-   "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "out": "stop",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 0.0,
-   "now": -0.99,
-   "pips": -1764.5
+   "pips": -1790.0,
+   "r": -1.0,
+   "gb30": -1.0,
+   "gb30k": "stop"
   },
   {
    "sym": "XAGUSD",
@@ -4126,11 +4128,47 @@
    "src": "log",
    "tradable": true,
    "out": "open",
-   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 01 Jan 00:00 HK.",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
    "scored": true,
    "peak": 0.0,
-   "now": -0.25,
-   "pips": -39.0
+   "now": -0.39,
+   "pips": -59.6
+  },
+  {
+   "sym": "BTCUSD",
+   "t": "1 Jan 02:00",
+   "tier": "T3",
+   "dir": "sell",
+   "lag": "after 4 candles",
+   "entry": 49425.63,
+   "tp": 43632.62,
+   "sl": 51356.63,
+   "src": "log",
+   "tradable": true,
+   "out": "open",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
+   "scored": true,
+   "peak": 0.3,
+   "now": 0.2,
+   "pips": 393.8
+  },
+  {
+   "sym": "XAGUSD",
+   "t": "1 Jan 03:00",
+   "tier": "T3",
+   "dir": "sell",
+   "lag": "after 1 candles",
+   "entry": 42.464,
+   "tp": 37.781,
+   "sl": 44.025,
+   "src": "log",
+   "tradable": true,
+   "out": "open",
+   "note": "From the sheet log. Scored on M30 closes only (no highs or lows), so a touch between closes can be missed. Re-marked 02 Jan 00:00 HK.",
+   "scored": true,
+   "peak": 0.18,
+   "now": 0.18,
+   "pips": 28.7
   }
  ],
  "findings": [
